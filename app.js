@@ -14,7 +14,7 @@ const CONFIG = {
   freePrice: 0,
   singlePrice: 0.99,
   premiumPrice: 4.99,
-  monthlyPrice: 8.99
+  monthlyPrice: 4.99
 };
 
 /* Currency symbols for display. Add more as needed. */
