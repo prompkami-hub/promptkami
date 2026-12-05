@@ -437,3 +437,25 @@ section[id] { scroll-margin-top: 88px; }
 .catalog-filter:focus-visible, .catalog-reset:focus-visible { outline:2px solid #d8b77d; outline-offset:3px; }
 .catalog-reset { width:fit-content; min-height:44px; padding:.35rem 0; color:var(--muted); border:0; background:transparent; font:inherit; font-size:.875rem; text-decoration:underline; cursor:pointer; }
 #catalog-empty { color:var(--muted); font-size:1rem; }
+/* Reusable Premium product treatment; category remains explicit in data-tags. */
+.archive .pack-card-premium {
+  border:1px solid #d9af65;
+  background:linear-gradient(145deg,#282217 0%,#1b1916 55%,#242017 100%);
+  box-shadow:0 0 0 1px #d9af651a,0 8px 24px #0003;
+  position:relative;
+}
+.premium-badge { position:absolute; top:.6rem; left:.6rem; z-index:2; display:inline-flex; gap:.35rem; align-items:center; padding:.4rem .55rem; background:#e7c78b; color:#241a0c; border:1px solid #f4dfb3; border-radius:5px; font:600 .75rem/1.1 var(--sans, sans-serif); letter-spacing:.08em; box-shadow:0 3px 10px #0005; }
+.archive .pack-card-premium .premium-eyebrow { color:#e7c78b; font-size:.7rem; letter-spacing:.1em; font-weight:600; min-height:0; }
+.archive .pack-card-premium .premium-included { color:#e3c68f; font-size:.875rem; line-height:1.4; margin-top:.35rem; -webkit-line-clamp:unset; }
+.archive .premium-price { display:flex; flex-direction:column; gap:.2rem; }
+.archive .premium-price .price { color:#f2d59d; font-size:1.4rem; }
+.premium-price-note { color:var(--muted); font-size:.75rem; }
+.premium-details summary { cursor:pointer; display:flex; align-items:center; justify-content:center; min-height:44px; border-radius:8px; padding:.6rem .5rem; background:#dfbd7e; color:#231b10; font-size:.875rem; font-weight:600; list-style:none; }
+.premium-details summary::-webkit-details-marker { display:none; }
+.premium-details summary:focus-visible { outline:2px solid #f5dfb6; outline-offset:3px; }
+.premium-details-body { padding-top:.8rem; font-size:.875rem; line-height:1.5; }
+.archive .premium-details-body p { margin:.6rem 0; display:block; }
+.premium-details-body .btn { display:block; }
+.archive .premium-details-body .premium-checkout-note { font-size:.75rem; color:var(--muted); }
+.catalog-filter-premium { border-color:#d9af65; color:#e7c78b; }
+@media(max-width:400px) { .premium-badge { top:.4rem; left:.4rem; font-size:.65rem; padding:.35rem .4rem; } }

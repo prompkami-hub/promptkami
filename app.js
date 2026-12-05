@@ -13,6 +13,7 @@ const CONFIG = {
   currency: 'USD',
   freePrice: 0,
   singlePrice: 0.99,
+  premiumPrice: 4.99,
   monthlyPrice: 4.99
 };
 
@@ -33,6 +34,7 @@ function renderPrices() {
   const map = {
     free: CONFIG.freePrice,
     single: CONFIG.singlePrice,
+    premium: CONFIG.premiumPrice,
     monthly: CONFIG.monthlyPrice
   };
   document.querySelectorAll('[data-price]').forEach(el => {
