@@ -1,0 +1,9 @@
+{
+  "date_la": "2026-12-04",
+  "model": "latest_feature_plus_paid_pack_library",
+  "large_history_sections_removed": 10,
+  "catalog_product_cards": 25,
+  "new_checkout_activation": false,
+  "full_guide_delivery": "original Google Apps Script authorization pending; incomplete products cannot accept payment",
+  "rule": "On each new Daily Drop, move prior featured item into product catalog by stable work ID, deduplicate, and enable paid purchase only after matching full guide and fulfillment verification."
+}

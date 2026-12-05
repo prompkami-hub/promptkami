@@ -1112,3 +1112,11 @@ es: {
   footer_rights: "Todos los derechos reservados."
 }
 };
+
+Object.assign(I18N.en,{"archive_title": "The full-pack library", "archive_sub": "Daily inspiration becomes a lasting collection. Find the complete workflow behind a story, style or effect.", "nav_pricing": "Pack library", "hero_cta_pricing": "Explore full packs", "catalog_buy": "Buy full pack", "catalog_preparing": "Full pack · preparing delivery", "catalog_full": "COMPLETE PROMPT PACK", "catalog_language": "See each pack for its source language and included files.", "catalog_search_label": "Find a prompt pack", "catalog_search": "Search stories, styles and effects"});
+
+Object.assign(I18N.zh,{"archive_title": "完整版提示词商品库", "archive_sub": "每日灵感，沉淀为完整创作流程。按故事、风格和效果，找到你需要的提示词包。", "nav_pricing": "完整版商品库", "hero_cta_pricing": "浏览完整版", "catalog_buy": "购买完整版", "catalog_preparing": "完整版交付准备中", "catalog_full": "完整版提示词包", "catalog_language": "具体语言与所含文件以各商品说明为准。", "catalog_search_label": "查找提示词包", "catalog_search": "搜索故事、风格或效果"});
+
+Object.assign(I18N.ja,{"archive_title": "完全版プロンプトライブラリ", "archive_sub": "毎日のアイデアを、使い続けられる制作ガイドに。物語・スタイル・効果から探せます。", "nav_pricing": "完全版ライブラリ", "hero_cta_pricing": "完全版を見る", "catalog_buy": "完全版を購入", "catalog_preparing": "完全版の配信を準備中", "catalog_full": "完全版プロンプトパック", "catalog_language": "収録ファイルと言語は各商品の説明をご確認ください。", "catalog_search_label": "プロンプトパックを探す", "catalog_search": "物語・スタイル・効果を検索"});
+
+Object.assign(I18N.es,{"archive_title": "Biblioteca de packs completos", "archive_sub": "La inspiración diaria se convierte en una colección duradera. Encuentra el flujo de trabajo de cada historia, estilo o efecto.", "nav_pricing": "Biblioteca de packs", "hero_cta_pricing": "Explorar packs completos", "catalog_buy": "Comprar pack completo", "catalog_preparing": "Pack completo · entrega en preparación", "catalog_full": "PACK DE PROMPTS COMPLETO", "catalog_language": "Consulta el idioma y los archivos incluidos en cada pack.", "catalog_search_label": "Encuentra un pack", "catalog_search": "Buscar historias, estilos y efectos"});

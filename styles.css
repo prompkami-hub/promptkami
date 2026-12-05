@@ -364,3 +364,20 @@ section[id] { scroll-margin-top: 88px; }
   transition: transform .2s ease, background .2s ease;
 }
 .preview-link:hover .play-badge { transform: scale(1.12); background: rgba(200,30,30,.85); }
+
+/* Catalog-first storefront: one featured release, one searchable library. */
+.archive .section-head { max-width: 760px; }
+.catalog-toolbar { display:grid; gap:.65rem; margin:1.8rem 0; max-width:36rem; }
+.catalog-toolbar label { font-size:1rem; font-weight:600; }
+.catalog-toolbar input { width:100%; padding:1rem 1.15rem; border:1px solid #65543d; border-radius:12px; background:#171719; color:#faf5ed; font:inherit; font-size:1rem; }
+.catalog-toolbar input:focus { outline:2px solid #d4ac70; outline-offset:3px; }
+#catalog-count { margin:0; color:#b8afa4; font-size:.9rem; }
+.catalog-label { color:#dab779; font-size:.78rem; letter-spacing:.09em; font-weight:600; }
+.catalog-status { color:#c6b69f; font-size:.9rem; line-height:1.5; }
+.catalog-alias { display:none; }
+.pack-card[hidden] { display:none !important; }
+.archive .pack-card { display:flex; flex-direction:column; }
+.archive .pack-body { display:flex; flex-direction:column; flex:1; }
+.archive .pack-foot { margin-top:auto; padding-top:1rem; flex-wrap:wrap; gap:.8rem; }
+.archive .preview img { width:100%; height:100%; object-fit:cover; }
+@media(max-width:600px) { .archive .card-grid { grid-template-columns:1fr; } }
