@@ -48,6 +48,11 @@
     button.addEventListener('click',()=>open(card,button));
     card.appendChild(button);
   });
+  document.querySelectorAll('[data-open-membership]').forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    const card = cards.find(card => card.dataset.tags.split(' ').includes('premium')) || cards[0];
+    open(card, link);
+  }));
   document.getElementById('product-close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=> {
     if (e.target!==dialog) return;
