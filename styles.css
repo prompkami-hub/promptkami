@@ -380,4 +380,48 @@ section[id] { scroll-margin-top: 88px; }
 .archive .pack-body { display:flex; flex-direction:column; flex:1; }
 .archive .pack-foot { margin-top:auto; padding-top:1rem; flex-wrap:wrap; gap:.8rem; }
 .archive .preview img { width:100%; height:100%; object-fit:cover; }
-@media(max-width:600px) { .archive .card-grid { grid-template-columns:1fr; } }
+/* Keep the library compact: two columns even on portrait phones. */
+.archive .card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  align-items: stretch;
+}
+.archive .pack-card { min-width: 0; overflow: hidden; }
+.archive .pack-card .preview {
+  aspect-ratio: 16 / 10;
+  min-height: 0;
+  height: auto;
+  overflow: hidden;
+}
+.archive .pack-card .preview-link { display: block; }
+.archive .pack-card .preview img { display: block; }
+.archive .pack-body { padding: .8rem; gap: .35rem; }
+.archive .pack-body h3 {
+  font-size: 1rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.archive .pack-body p { min-height: 0; margin: 0; font-size: .875rem; line-height: 1.45; }
+.archive .pack-body > p:not(.catalog-label) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.archive .pack-body .catalog-label { font-size: .75rem; letter-spacing: .04em; }
+.archive .pack-foot { flex-direction: column; align-items: stretch; gap: .5rem; padding-top: .6rem; }
+.archive .pack-foot .price { font-size: 1rem; }
+.archive .pack-foot .btn { padding: .65rem .5rem; min-height: 44px; font-size: .875rem; text-align: center; white-space: normal; }
+.archive .catalog-status { font-size: .875rem; }
+.archive .play-badge { width: 38px; height: 38px; font-size: 15px; }
+@media (min-width: 640px) {
+  .archive .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+}
+@media (min-width: 960px) {
+  .archive .card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .archive .card-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
