@@ -428,3 +428,12 @@ section[id] { scroll-margin-top: 88px; }
 @media (orientation: landscape) and (min-width: 480px) and (max-width: 959px) {
   .archive .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+.catalog-toolbar { max-width: none; }
+.catalog-toolbar > input { max-width: 36rem; }
+.catalog-filters { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.35rem; }
+.catalog-filter { min-height:44px; padding:.55rem .9rem; border:1px solid #65543d; border-radius:999px; background:transparent; color:var(--text, #f1ece1); font:inherit; font-size:.875rem; cursor:pointer; }
+.catalog-filter:hover { border-color:var(--gold); }
+.catalog-filter[aria-pressed="true"] { background:#d8b77d; border-color:#d8b77d; color:#191714; }
+.catalog-filter:focus-visible, .catalog-reset:focus-visible { outline:2px solid #d8b77d; outline-offset:3px; }
+.catalog-reset { width:fit-content; min-height:44px; padding:.35rem 0; color:var(--muted); border:0; background:transparent; font:inherit; font-size:.875rem; text-decoration:underline; cursor:pointer; }
+#catalog-empty { color:var(--muted); font-size:1rem; }
