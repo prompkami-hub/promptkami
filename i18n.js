@@ -6,7 +6,19 @@
    ============================================================ */
 const I18N = {
 en: {
-  current017_label: "Today’s drop · #17",
+  new034_label: "Latest published · #34",
+  new034_title: "The Screen Gave It Away.",
+  new034_desc: "Their fake-dating deal survived the party. A screen-casting mistake tested the story.",
+  new033_label: "Published Dec 4 · #33",
+  new033_title: "He Ruined Every Date.",
+  new033_desc: "Every blind date had the same problem: him. Then she returned the favor.",
+  new_drop_language: "AI-generated fiction. Chinese dialogue and source-language captions are retained; English packaging is not a dialogue translation.",
+  new_drop_starter: "Try a free English scene exercise",
+  new_drop_download: "Download free starter",
+  new_drop_pending: "The free starter is a new scene-planning exercise, not the full original Chinese guide. The full guide is not available to purchase for this drop yet.",
+  video032_unavailable: "YouTube playback is currently unavailable for this video. The free scene exercise remains available.",
+
+  current017_label: "Previous drop · #17",
   current017_title: "Surrounded. Still Time for a Drink.",
   current017_desc: "One fighter, a field of enemies and a blade that becomes a storm of petals. Study the contrast between action and a quiet drink.",
   current017_starter: "Try the free English starter",
@@ -178,8 +190,8 @@ en: {
   hero_cta_pricing: "See pricing",
   hero_cta_download: "Download my packs",
 
-  free_strip_title: "Today's free pack",
-  free_strip_desc: "Today's lite prompt — free forever, new daily.",
+  free_strip_title: "Latest free starter",
+  free_strip_desc: "Plan a fake-date reveal with a free English scene exercise.",
   free_nocard: "No credit card required",
   free_form_ph: "you@example.com",
   free_form_cta: "Send to my inbox",
@@ -219,7 +231,7 @@ en: {
   preview_aria: "Effect preview image",
 
   archive_title: "Recent drops",
-  archive_sub: "Missed a day? Every past pack is still available.",
+  archive_sub: "Revisit past videos and the guides currently available.",
   card1_title: "MJ Ink Dance",
   card1_desc: "One sentence becomes a minute-long MJ moonwalk in ink.",
   card2_title: "Rainy Konbini 3D Scene",
@@ -273,7 +285,19 @@ en: {
   footer_rights: "All rights reserved."
 },
 zh: {
-  current017_label: "今日掉落 · #17",
+  new034_label: "最新公开 · #34",
+  new034_title: "投屏让秘密曝光。",
+  new034_desc: "假扮情侣的约定熬过了宴会，却没躲过一次投屏失误。",
+  new033_label: "12月4日公开 · #33",
+  new033_title: "每场相亲，都被他搅黄。",
+  new033_desc: "每次相亲都遇到同一个麻烦：他。这次，她决定以牙还牙。",
+  new_drop_language: "AI生成虚构剧情。保留中文对白与原语言字幕；英文包装并非对白翻译。",
+  new_drop_starter: "试用免费英文场景练习",
+  new_drop_download: "下载免费入门说明",
+  new_drop_pending: "免费入门说明为新编场景规划练习，并非完整中文原稿。此作品的完整指南暂未开放购买。",
+  video032_unavailable: "这条视频目前无法在YouTube播放，免费场景练习仍可下载。",
+
+  current017_label: "往期掉落 · #17",
   current017_title: "身陷重围，仍有闲情饮酒。",
   current017_desc: "一位剑客、四周敌阵，剑锋化作花瓣风暴。观察动作与静静饮酒之间的节奏反差。",
   current017_starter: "试用免费英文入门提示词",
@@ -441,8 +465,8 @@ zh: {
   hero_cta_pricing: "查看价格",
   hero_cta_download: "下载我的提示词包",
 
-  free_strip_title: "今日免费版",
-  free_strip_desc: "今日精简版免费领，永久免费·每天上新。",
+  free_strip_title: "最新免费入门说明",
+  free_strip_desc: "用免费英文场景练习，设计一次假扮情侣的反转。",
   free_nocard: "无需信用卡",
   free_form_ph: "you@example.com",
   free_form_cta: "发送到我的邮箱",
@@ -482,7 +506,7 @@ zh: {
   preview_aria: "效果预览图",
 
   archive_title: "往期掉落",
-  archive_sub: "错过哪天？往期每一套都还能买。",
+  archive_sub: "回看往期视频与当前可用的创作指南。",
   card1_title: "MJ水墨舞蹈",
   card1_desc: "一句话生成约一分钟 MJ 太空步水墨动画。",
   card2_title: "雨夜便利店3D场景",
@@ -536,7 +560,22 @@ zh: {
   footer_rights: "版权所有。"
 },
 ja: {
-  current017_label: "本日のドロップ · #17",
+  dl_pack20_title: "10万ドルのキス、彼女の値段は100万ドル",
+  dl_pack20_desc: "破産した令嬢と宿敵：39ショットの甘い恋愛ドラマ。",
+
+  new034_label: "最新公開 · #34",
+  new034_title: "画面に映って、秘密がばれた。",
+  new034_desc: "偽恋人の約束はパーティーを乗り切った。画面共有のミスで話が変わる。",
+  new033_label: "12月4日公開 · #33",
+  new033_title: "彼がすべてのデートを邪魔した。",
+  new033_desc: "お見合いのたびに現れる彼。今度は彼女が仕返しする。",
+  new_drop_language: "AI生成のフィクション。中国語の台詞と元の字幕を保持。英語の紹介文は台詞の翻訳ではありません。",
+  new_drop_starter: "無料の英語シーン練習を試す",
+  new_drop_download: "無料スターターをダウンロード",
+  new_drop_pending: "無料スターターは新しいシーン構成の練習で、中国語の完全な原稿ではありません。この作品の完全ガイドはまだ購入できません。",
+  video032_unavailable: "この動画は現在YouTubeで再生できません。無料のシーン練習は引き続き利用できます。",
+
+  current017_label: "過去のドロップ · #17",
   current017_title: "包囲されても、一杯の余裕。",
   current017_desc: "一人の剣士、敵の陣、花びらの嵐に変わる剣。アクションと静かな一杯の対比を学びます。",
   current017_starter: "無料の英語スターターを試す",
@@ -702,8 +741,8 @@ ja: {
   hero_cta_pricing: "料金を見る",
   hero_cta_download: "パックをダウンロード",
 
-  free_strip_title: "今日の無料版",
-  free_strip_desc: "今日のライト版を無料で — 永久無料・毎日更新。",
+  free_strip_title: "最新の無料スターター",
+  free_strip_desc: "無料の英語シーン練習で、偽恋人の物語の逆転を組み立てる。",
   free_nocard: "クレジットカード不要",
   free_form_ph: "you@example.com",
   free_form_cta: "メールで受け取る",
@@ -743,7 +782,7 @@ ja: {
   preview_aria: "エフェクトプレビュー画像",
 
   archive_title: "過去のドロップ",
-  archive_sub: "見逃した日があっても大丈夫。過去のパックも購入できます。",
+  archive_sub: "過去の動画と、現在利用できるガイドをご覧ください。",
   card1_title: "MJインクダンス",
   card1_desc: "一文で約1分のMJムーンウォークを水墨で。",
   card2_title: "雨のコンビニ3Dシーン",
@@ -797,7 +836,22 @@ ja: {
   footer_rights: "All rights reserved."
 },
 es: {
-  current017_label: "Drop de hoy · #17",
+  dl_pack20_title: "Un beso por 100.000 dólares… Ella pidió un millón",
+  dl_pack20_desc: "Heredera en bancarrota contra su rival: romance de 39 planos.",
+
+  new034_label: "Última publicación · #34",
+  new034_title: "La pantalla reveló el secreto.",
+  new034_desc: "Su acuerdo de pareja falsa sobrevivió a la fiesta. Un error al compartir pantalla puso la historia a prueba.",
+  new033_label: "Publicado el 4 de diciembre · #33",
+  new033_title: "Él arruinó todas sus citas.",
+  new033_desc: "Cada cita tenía el mismo problema: él. Entonces ella le devolvió el favor.",
+  new_drop_language: "Ficción generada con IA. Se conservan el diálogo chino y los subtítulos originales; el texto en inglés no es una traducción del diálogo.",
+  new_drop_starter: "Prueba un ejercicio de escena gratuito en inglés",
+  new_drop_download: "Descargar guía inicial gratuita",
+  new_drop_pending: "Esta guía gratuita es un nuevo ejercicio de planificación de escenas, no la guía original completa en chino. La guía completa de este drop todavía no está a la venta.",
+  video032_unavailable: "Este video no está disponible actualmente en YouTube. El ejercicio de escena gratuito sigue disponible.",
+
+  current017_label: "Drop anterior · #17",
   current017_title: "Rodeado. Aún hay tiempo para beber.",
   current017_desc: "Un luchador, un campo de enemigos y una espada que se vuelve una tormenta de pétalos. Estudia el contraste entre la acción y una pausa tranquila.",
   current017_starter: "Prueba la guía inicial gratuita en inglés",
@@ -963,8 +1017,8 @@ es: {
   hero_cta_pricing: "Ver precios",
   hero_cta_download: "Descargar mis packs",
 
-  free_strip_title: "Pack gratis de hoy",
-  free_strip_desc: "El prompt lite de hoy — gratis para siempre, nuevo cada día.",
+  free_strip_title: "Última guía inicial gratuita",
+  free_strip_desc: "Diseña un giro de pareja falsa con un ejercicio de escena gratuito en inglés.",
   free_nocard: "Sin tarjeta de crédito",
   free_form_ph: "you@example.com",
   free_form_cta: "Enviar a mi correo",
@@ -1004,7 +1058,7 @@ es: {
   preview_aria: "Vista previa del efecto",
 
   archive_title: "Drops anteriores",
-  archive_sub: "¿Te perdiste un día? Todos los packs anteriores siguen disponibles.",
+  archive_sub: "Vuelve a los videos anteriores y a las guías disponibles actualmente.",
   card1_title: "Baile de tinta de MJ",
   card1_desc: "Una frase se convierte en un moonwalk de MJ en tinta.",
   card2_title: "Tienda 3D bajo la lluvia",
