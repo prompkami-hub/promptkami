@@ -425,3 +425,6 @@ section[id] { scroll-margin-top: 88px; }
 @media (min-width: 1280px) {
   .archive .card-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
+@media (orientation: landscape) and (min-width: 480px) and (max-width: 959px) {
+  .archive .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
