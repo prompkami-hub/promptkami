@@ -29,12 +29,17 @@
     preview.hidden = !video;
     if (video) preview.href = video;
     buyPrice.textContent = formatPrice(premium ? CONFIG.premiumPrice : CONFIG.singlePrice);
-    const checkout = card.querySelector('.pack-foot a[href^="https://buy.stripe.com/"]');
-    buy.hidden = !checkout;
-    document.getElementById('product-buy-pending').hidden = !!checkout;
-    if (checkout) buy.href = checkout.href;
-    availability.textContent = checkout ? 'One-time purchase of this complete pack.' :
-      'Individual checkout for this pack is being prepared.';
+    const existingPackCheckout = card.querySelector('.pack-foot a[href^="https://buy.stripe.com/"]');
+    // Owner confirmed the existing $0.99 Stripe link is open for standard packs.
+    // Never route a $4.99 Premium product to the $0.99 checkout.
+    const checkoutUrl = premium ? null : 'https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00';
+    buy.hidden = !checkoutUrl;
+    document.getElementById('product-buy-pending').hidden = !!checkoutUrl;
+    if (checkoutUrl) buy.href = checkoutUrl;
+    else buy.removeAttribute('href');
+    availability.textContent = premium ? 'Individual Premium checkout is being prepared.' :
+      existingPackCheckout ? 'One-time purchase · $0.99 via Stripe.' :
+      'One-time purchase · $0.99 via Stripe. Automatic download for this pack is not yet available.';
     dialog.showModal();
     document.body.classList.add('product-dialog-open');
   }
