@@ -187,8 +187,8 @@ en: {
   dl_pack26_desc: "You dare run: 17 shots, a gloomy boys moonlight, a fool she picks up, a blood sword, and a black robe that will not let her go.",
   dl_download_btn: "Download file",
 
-  hero_badge: "Fresh prompt pack every day",
-  hero_title: "One video effect. One prompt pack. Every day.",
+  hero_badge: "A new film every two days",
+  hero_title: "One story. One creative exercise. Every two days.",
   hero_sub: "We test AI prompts so you don't have to. Grab today's drop, paste it into your favorite AI tool, and get the exact effect you saw in the video.",
   hero_cta_free: "Get today's free pack",
   hero_cta_pricing: "See pricing",
@@ -252,7 +252,7 @@ en: {
   free_desc: "Taste today's drop",
   free_f1: "Lite version of the daily pack",
   free_f2: "Daily lite prompt, unlocked instantly",
-  free_f3: "A new drop every day",
+  free_f3: "A new film every two days",
   free_cta: "Download free",
 
   single_name: "Single Pack",
@@ -466,8 +466,8 @@ zh: {
   dl_pack26_desc: "你跑不掉的：17镜、白月光开局、捡到的傻子、血剑身份反转、你敢逃强留收尾。",
   dl_download_btn: "下载文件",
 
-  hero_badge: "每天掉落一套新提示词",
-  hero_title: "一个视频效果，一套提示词，每天更新。",
+  hero_badge: "每两天一部新短片",
+  hero_title: "一个故事，一次创作练习。每两天更新。",
   hero_sub: "我们替你测好 AI 提示词。拿走今天的掉落，粘贴进你常用的 AI 工具，视频里什么效果，你就得到什么效果。",
   hero_cta_free: "领取今日免费版",
   hero_cta_pricing: "查看价格",
@@ -531,7 +531,7 @@ zh: {
   free_desc: "先尝今日掉落",
   free_f1: "每日掉落的精简版",
   free_f2: "每日精简版提示词，即时解锁",
-  free_f3: "每天上新",
+  free_f3: "每两天一部新短片",
   free_cta: "免费下载",
 
   single_name: "单包",
@@ -746,8 +746,8 @@ ja: {
   dl_pack26_desc: "お前は逃げられない：17ショット、白月光の始まり、拾った愚か者、血剣の正体暴露、逃げられない結末。",
   dl_download_btn: "ファイルをダウンロード",
 
-  hero_badge: "毎日新しいプロンプトパック",
-  hero_title: "1つの映像効果。1つのプロンプトパック。毎日。",
+  hero_badge: "2日ごとに新しいショート作品",
+  hero_title: "ひとつの物語、ひとつの創作練習。2日ごとに。",
   hero_sub: "AIプロンプトは私たちがテスト済み。今日のドロップを手に入れて、お気に入りのAIツールに貼るだけ。動画と同じ効果が再現できます。",
   hero_cta_free: "今日の無料版を入手",
   hero_cta_pricing: "料金を見る",
@@ -811,7 +811,7 @@ ja: {
   free_desc: "今日のドロップをお試し",
   free_f1: "デイリーパックのライト版",
   free_f2: "毎日のライト版プロンプトを即時アンロック",
-  free_f3: "毎日更新",
+  free_f3: "2日ごとに新しい作品",
   free_cta: "無料ダウンロード",
 
   single_name: "単品パック",
@@ -1026,8 +1026,8 @@ es: {
   dl_pack26_desc: "No puedes huir: 17 planos, luz de luna sombría, un tonto recogido, una espada ensangrentada y una túnica negra que no la dejará ir.",
   dl_download_btn: "Descargar archivo",
 
-  hero_badge: "Nuevo pack de prompts cada día",
-  hero_title: "Un efecto de video. Un pack de prompts. Cada día.",
+  hero_badge: "Un nuevo corto cada dos días",
+  hero_title: "Una historia. Un ejercicio creativo. Cada dos días.",
   hero_sub: "Probamos los prompts de IA por ti. Toma el drop de hoy, pégalo en tu herramienta de IA favorita y obtén exactamente el efecto que viste en el video.",
   hero_cta_free: "Obtener el pack gratis de hoy",
   hero_cta_pricing: "Ver precios",
@@ -1091,7 +1091,7 @@ es: {
   free_desc: "Prueba el drop de hoy",
   free_f1: "Versión lite del pack diario",
   free_f2: "Prompt lite diario, desbloqueo instantáneo",
-  free_f3: "Un drop nuevo cada día",
+  free_f3: "Un nuevo corto cada dos días",
   free_cta: "Descargar gratis",
 
   single_name: "Pack individual",
