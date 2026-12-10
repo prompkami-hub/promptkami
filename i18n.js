@@ -6,6 +6,10 @@
    ============================================================ */
 const I18N = {
 en: {
+  new037_label: "Published Dec 10 · #37",
+  new037_title: "He Heard His Own Name.",
+  new037_desc: "She borrowed a notorious boy’s name to get out of trouble. Then he heard about it.",
+
   new034_label: "Latest published · #34",
   new034_title: "The Screen Gave It Away.",
   new034_desc: "Their fake-dating deal survived the party. A screen-casting mistake tested the story.",
@@ -285,6 +289,10 @@ en: {
   footer_rights: "All rights reserved."
 },
 zh: {
+  new037_label: "12月10日公开 · #37",
+  new037_title: "他听到了自己的名字。",
+  new037_desc: "她借用一个出名男生的名字脱身，没想到本人听说了。",
+
   new034_label: "最新公开 · #34",
   new034_title: "投屏让秘密曝光。",
   new034_desc: "假扮情侣的约定熬过了宴会，却没躲过一次投屏失误。",
@@ -560,6 +568,10 @@ zh: {
   footer_rights: "版权所有。"
 },
 ja: {
+  new037_label: "12月10日公開 · #37",
+  new037_title: "その名前、本人に届いた。",
+  new037_desc: "困った場面で彼の名前を借りた。ところが、その話が本人の耳に入る。",
+
   dl_pack20_title: "10万ドルのキス、彼女の値段は100万ドル",
   dl_pack20_desc: "破産した令嬢と宿敵：39ショットの甘い恋愛ドラマ。",
 
@@ -836,6 +848,10 @@ ja: {
   footer_rights: "All rights reserved."
 },
 es: {
+  new037_label: "Publicado el 10 de diciembre · #37",
+  new037_title: "Él escuchó su propio nombre.",
+  new037_desc: "Ella usó el nombre de un chico famoso para salir de un apuro. Entonces él se enteró.",
+
   dl_pack20_title: "Un beso por 100.000 dólares… Ella pidió un millón",
   dl_pack20_desc: "Heredera en bancarrota contra su rival: romance de 39 planos.",
 
