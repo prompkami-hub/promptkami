@@ -16,6 +16,8 @@
     sourceButton = button;
     const premium = card.dataset.tier === 'premium';
     title.textContent = card.querySelector('h3').textContent;
+    const inclusions = document.getElementById('product-inclusions-detail');
+    inclusions.textContent = card.dataset.inclusions || 'Original Chinese guide with 67 shots, character references, image prompts, motion directions and editing notes.';
     const paragraphs = [...card.querySelectorAll('.pack-body > p')].filter(p =>
       !p.matches('.catalog-label,.premium-eyebrow,.premium-included,.fine'));
     description.textContent = paragraphs.map(p=>p.textContent.trim()).join('\n\n');
@@ -67,6 +69,13 @@
     const card = cards.find(card => card.dataset.tags.split(' ').includes('premium')) || cards[0];
     open(card, link);
   }));
+  const openLinkedProduct = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const card = cards.find(card => card.id === id);
+    if (card) open(card, card.querySelector('.product-open'));
+  };
+  window.addEventListener('hashchange', openLinkedProduct);
+  openLinkedProduct();
   document.getElementById('product-close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=> {
     if (e.target!==dialog) return;
