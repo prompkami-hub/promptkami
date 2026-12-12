@@ -6,15 +6,19 @@
    - singlePrice / monthlyPrice: change these two numbers only.
      (Mapped from the owner's ¥6.9 single-pack / ¥10 monthly tiers.)
    - freePrice: keep at 0.
-   - Stripe Payment Links are NOT here — they live in index.html
-     as hrefs. Search index.html for "REPLACE_ME" to paste yours.
+   - checkout: verified public Stripe links; existing subscriptions are unchanged.
    ============================================================ */
 const CONFIG = {
   currency: 'USD',
   freePrice: 0,
   singlePrice: 0.99,
   premiumPrice: 4.99,
-  monthlyPrice: 4.99
+  monthlyPrice: 8.99,
+  checkout: {
+    standard: 'https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00',
+    premium: 'https://buy.stripe.com/9B64gy48vbah5ub7E6f7i04',
+    monthly: 'https://buy.stripe.com/3cI3cu48v7Y5aOv7E6f7i05'
+  }
 };
 
 /* Currency symbols for display. Add more as needed. */

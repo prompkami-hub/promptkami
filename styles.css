@@ -497,3 +497,7 @@ section[id] { scroll-margin-top: 88px; }
   .product-purchase-options { grid-template-columns:1fr; }
 }
 .product-dialog [hidden] { display:none !important; }
+
+/* Product tier and price remain visible in the compact portrait catalog. */
+.archive .pack-card .pack-body > .catalog-product-price { display:block; margin-top:.55rem; color:var(--muted); font-size:.875rem; }
+.archive .pack-card[data-tier="premium"] .catalog-product-price { color:#f2d59d; font-weight:600; }

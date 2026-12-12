@@ -14,7 +14,7 @@
   let sourceButton;
   function open(card, button) {
     sourceButton = button;
-    const premium = card.dataset.tags.split(' ').includes('premium');
+    const premium = card.dataset.tier === 'premium';
     title.textContent = card.querySelector('h3').textContent;
     const paragraphs = [...card.querySelectorAll('.pack-body > p')].filter(p =>
       !p.matches('.catalog-label,.premium-eyebrow,.premium-included,.fine'));
@@ -30,20 +30,29 @@
     if (video) preview.href = video;
     buyPrice.textContent = formatPrice(premium ? CONFIG.premiumPrice : CONFIG.singlePrice);
     const existingPackCheckout = card.querySelector('.pack-foot a[href^="https://buy.stripe.com/"]');
-    // Owner confirmed the existing $0.99 Stripe link is open for standard packs.
-    // Never route a $4.99 Premium product to the $0.99 checkout.
-    const checkoutUrl = premium ? null : 'https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00';
+    // Reference identifies the selected pack; it never grants download access.
+    const checkout = new URL(CONFIG.checkout[premium ? 'premium' : 'standard']);
+    checkout.searchParams.set('client_reference_id', card.id);
+    const checkoutUrl = checkout.href;
     buy.hidden = !checkoutUrl;
     document.getElementById('product-buy-pending').hidden = !!checkoutUrl;
     if (checkoutUrl) buy.href = checkoutUrl;
     else buy.removeAttribute('href');
-    availability.textContent = premium ? 'Individual Premium checkout is being prepared.' :
+    availability.textContent = premium ? 'One-time purchase · $4.99 for this Premium pack. Payment confirmation and download delivery are separate.' :
       existingPackCheckout ? 'One-time purchase · $0.99 via Stripe.' :
       'One-time purchase · $0.99 via Stripe. Automatic download for this pack is not yet available.';
     dialog.showModal();
     document.body.classList.add('product-dialog-open');
   }
   cards.forEach(card => {
+    // Explicit metadata takes precedence; legacy Premium tags remain compatible.
+    if (!card.dataset.tier) card.dataset.tier = (card.dataset.tags || '').split(' ').includes('premium') ? 'premium' : 'standard';
+    const premium = card.dataset.tier === 'premium';
+    card.dataset.price = String(premium ? CONFIG.premiumPrice : CONFIG.singlePrice);
+    const priceLabel = document.createElement('span');
+    priceLabel.className = 'catalog-product-price';
+    priceLabel.textContent = (premium ? '✦ PREMIUM · ' : '') + formatPrice(Number(card.dataset.price));
+    card.querySelector('.pack-body').appendChild(priceLabel);
     const source = card.querySelector('.preview-link');
     if (source) { source.dataset.video = source.getAttribute('href'); source.removeAttribute('href'); source.removeAttribute('tabindex'); }
     const button = document.createElement('button');
