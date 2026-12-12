@@ -10,9 +10,54 @@
   const buy = document.getElementById('product-buy');
   const buyPrice = document.getElementById('product-buy-price');
   const availability = document.getElementById('product-availability');
-  const preview = document.getElementById('product-video');
+  const playButton = document.getElementById('product-play');
+  const player = document.getElementById('product-preview-player');
+  const youtube = document.getElementById('product-youtube-player');
+  const previewStatus = document.getElementById('product-preview-status');
+  let activePreview;
+  function resolvePreview(value) {
+    if (!value) return null;
+    try {
+      const url = new URL(value, location.href);
+      if (!['http:', 'https:'].includes(url.protocol)) return null;
+      if (url.origin === location.origin && /\.mp4$/i.test(url.pathname)) return { type: 'mp4', url: url.href };
+      const host = url.hostname.replace(/^www\./, '');
+      let id;
+      if (host === 'youtu.be') id = url.pathname.split('/')[1];
+      else if (['youtube.com', 'm.youtube.com', 'youtube-nocookie.com'].includes(host)) {
+        id = url.pathname === '/watch' ? url.searchParams.get('v') : url.pathname.match(/^\/(?:shorts|embed)\/([^/]+)/)?.[1];
+      }
+      if (/^[A-Za-z0-9_-]{11}$/.test(id || '')) return { type: 'youtube', url: 'https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0' };
+    } catch (_) { /* Leave invalid or missing previews unavailable. */ }
+    return null;
+  }
+  function stopPreview() {
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+    player.hidden = true;
+    youtube.removeAttribute('src');
+    youtube.hidden = true;
+    playButton.hidden = false;
+  }
+  playButton.addEventListener('click', () => {
+    if (!activePreview) return;
+    playButton.hidden = true;
+    previewStatus.textContent = '';
+    if (activePreview.type === 'mp4') {
+      player.src = activePreview.url;
+      player.hidden = false;
+      player.focus();
+      player.play().catch(() => { previewStatus.textContent = 'Press play in the video controls to start.'; });
+    } else {
+      youtube.src = activePreview.url;
+      youtube.hidden = false;
+      youtube.focus();
+    }
+  });
   let sourceButton;
   function open(card, button) {
+    stopPreview();
     sourceButton = button;
     const premium = card.dataset.tier === 'premium';
     title.textContent = card.querySelector('h3').textContent;
@@ -27,9 +72,10 @@
     poster.hidden = !image;
     if (image) { poster.src = image.src; poster.alt = image.alt || title.textContent; }
     const source = card.querySelector('.preview-link');
-    const video = source?.dataset.video;
-    preview.hidden = !video;
-    if (video) preview.href = video;
+    activePreview = resolvePreview(source?.dataset.video);
+    playButton.disabled = !activePreview;
+    playButton.setAttribute('aria-label', 'Play preview: ' + title.textContent);
+    previewStatus.textContent = activePreview ? 'Tap the cover to play' : 'Video preview not available.';
     buyPrice.textContent = formatPrice(premium ? CONFIG.premiumPrice : CONFIG.singlePrice);
     const existingPackCheckout = card.querySelector('.pack-foot a[href^="https://buy.stripe.com/"]');
     // Reference identifies the selected pack; it never grants download access.
@@ -82,5 +128,5 @@
     const r=dialog.getBoundingClientRect();
     if (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close();
   });
-  dialog.addEventListener('close',()=> {document.body.classList.remove('product-dialog-open'); sourceButton?.focus();});
+  dialog.addEventListener('close',()=> {stopPreview(); document.body.classList.remove('product-dialog-open'); sourceButton?.focus();});
 })();

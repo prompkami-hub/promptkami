@@ -501,3 +501,13 @@ section[id] { scroll-margin-top: 88px; }
 /* Product tier and price remain visible in the compact portrait catalog. */
 .archive .pack-card .pack-body > .catalog-product-price { display:block; margin-top:.55rem; color:var(--muted); font-size:.875rem; }
 .archive .pack-card[data-tier="premium"] .catalog-product-price { color:#f2d59d; font-weight:600; }
+
+/* Play the product preview in place; never open a second preview window. */
+.product-preview-stage { width:100%; aspect-ratio:9/16; background:#101010; border-radius:10px; overflow:hidden; }
+.product-play { position:relative; display:block; width:100%; height:100%; padding:0; border:0; background:transparent; cursor:pointer; }
+.product-play:focus-visible { outline:3px solid #e7c78b; outline-offset:-4px; }
+.product-play:disabled { cursor:default; }
+.product-play:disabled .product-play-icon { display:none; }
+.product-play-icon { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:grid; place-items:center; width:64px; height:64px; border-radius:50%; color:white; background:#000a; border:1px solid #ffffff80; font-size:26px; padding-left:4px; }
+.product-preview-stage video,.product-preview-stage iframe { display:block; width:100%; height:100%; border:0; object-fit:contain; }
+.product-preview-status { margin:.65rem 0 0; text-align:center; color:#d9c49e; font-size:.875rem; }

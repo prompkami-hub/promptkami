@@ -62,7 +62,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261212-premium899">
+<link rel="stylesheet" href="styles.css?v=20261212-inline-preview">
 </head>
 <body>
 
@@ -925,7 +925,16 @@ Crea un breve anuncio de tipografía animada para una biblioteca ficticia Cangji
 <dialog id="product-dialog" class="product-dialog" aria-labelledby="product-title">
   <button type="button" id="product-close" class="product-close" aria-label="Close product details">×</button>
   <div class="product-layout">
-    <div class="product-media"><img id="product-poster" alt=""><a id="product-video" target="_blank" rel="noopener">Watch video preview</a></div>
+    <div class="product-media">
+      <div class="product-preview-stage">
+        <button id="product-play" class="product-play" type="button" aria-label="Play video preview">
+          <img id="product-poster" alt=""><span class="product-play-icon" aria-hidden="true">▶</span>
+        </button>
+        <video id="product-preview-player" controls playsinline preload="none" aria-label="Product video preview" hidden></video>
+        <iframe id="product-youtube-player" title="Product video preview" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+      </div>
+      <p id="product-preview-status" class="product-preview-status" role="status">Tap the cover to play</p>
+    </div>
     <div class="product-copy"><span id="product-tier" class="product-tier"></span><h2 id="product-title"></h2>
       <p id="product-description" class="product-description"></p>
       <div class="product-inclusions"><h3>What you get</h3><p>The complete guide for this product. Original source language and included files vary by pack.</p><p id="product-inclusions-detail" class="premium-only">For this Premium template: the original Chinese guide includes 67 shots, character references, image prompts, motion directions and editing notes.</p></div>
@@ -939,6 +948,6 @@ Crea un breve anuncio de tipografía animada para una biblioteca ficticia Cangji
   <script src="i18n.js?v=20261119peach"></script>
 <script src="app.js?v=20261212-premium899"></script>
 <script src="catalog.js?v=20261204-tags"></script>
-<script src="product-dialog.js?v=20261212-premium095096"></script>
+<script src="product-dialog.js?v=20261212-inline-preview"></script>
 </body>
 </html>
