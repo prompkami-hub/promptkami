@@ -6,6 +6,10 @@
    ============================================================ */
 const I18N = {
 en: {
+  new038_label: "Published Dec 12 · #38",
+  new038_title: "The Loan Request Changed the Mood.",
+  new038_desc: "One request to borrow money interrupts a couple’s time together. Watch the reaction do the storytelling.",
+
   new037_label: "Published Dec 10 · #37",
   new037_title: "He Heard His Own Name.",
   new037_desc: "She borrowed a notorious boy’s name to get out of trouble. Then he heard about it.",
@@ -289,6 +293,10 @@ en: {
   footer_rights: "All rights reserved."
 },
 zh: {
+  new038_label: "12月12日公开 · #38",
+  new038_title: "借钱电话，让气氛变了。",
+  new038_desc: "一通借钱电话打断两人的相处；看一个反应如何带出喜剧。",
+
   new037_label: "12月10日公开 · #37",
   new037_title: "他听到了自己的名字。",
   new037_desc: "她借用一个出名男生的名字脱身，没想到本人听说了。",
@@ -568,6 +576,10 @@ zh: {
   footer_rights: "版权所有。"
 },
 ja: {
+  new038_label: "12月12日公開 · #38",
+  new038_title: "借金のお願いで、空気が変わる。",
+  new038_desc: "お金を貸してほしいという電話で、二人の時間が中断。一つの反応が物語を動かす。",
+
   new037_label: "12月10日公開 · #37",
   new037_title: "その名前、本人に届いた。",
   new037_desc: "困った場面で彼の名前を借りた。ところが、その話が本人の耳に入る。",
@@ -848,6 +860,10 @@ ja: {
   footer_rights: "All rights reserved."
 },
 es: {
+  new038_label: "Publicado el 12 de diciembre · #38",
+  new038_title: "El préstamo cambió el ambiente.",
+  new038_desc: "Una petición de dinero interrumpe a la pareja. Una reacción cuenta el resto.",
+
   new037_label: "Publicado el 10 de diciembre · #37",
   new037_title: "Él escuchó su propio nombre.",
   new037_desc: "Ella usó el nombre de un chico famoso para salir de un apuro. Entonces él se enteró.",
