@@ -6,6 +6,10 @@
    ============================================================ */
 const I18N = {
 en: {
+  new040_label: "Published Dec 16 · #40",
+  new040_title: "A Kitchen Flirtation Meets a Firm Boundary.",
+  new040_desc: "An uncomfortable kitchen advance meets a clear refusal. Study the staging, the reaction and the shift in tone.",
+
   new039_label: "Published Dec 14 · #39",
   new039_title: "The School Called. The Couple Had Questions.",
   new039_desc: "A school call brings the couple together; the conversation takes a domestic-comedy detour.",
@@ -293,6 +297,10 @@ en: {
   footer_rights: "All rights reserved."
 },
 zh: {
+  new040_label: "12月16日已发布 · #40",
+  new040_title: "厨房里的越界试探，遇上明确拒绝。",
+  new040_desc: "一次厨房试探被直接拒绝。观察人物站位、反应镜头和语气变化。",
+
   new039_label: "12月14日公开 · #39",
   new039_title: "学校来电，两人各有问题。",
   new039_desc: "学校来电让两人聚到一起，谈话随后转向家庭喜剧。",
@@ -576,6 +584,10 @@ zh: {
   footer_rights: "版权所有。"
 },
 ja: {
+  new040_label: "12月16日公開 · #40",
+  new040_title: "キッチンの誘いに、はっきりした一線。",
+  new040_desc: "気まずい誘いとはっきりした拒否。立ち位置、反応、空気の変化を観察します。",
+
   new039_label: "12月14日公開 · #39",
   new039_title: "学校からの電話、二人の疑問。",
   new039_desc: "学校からの連絡で集まった二人。会話は家庭のコメディへ。",
@@ -860,6 +872,10 @@ ja: {
   footer_rights: "All rights reserved."
 },
 es: {
+  new040_label: "Publicado el 16 de diciembre · #40",
+  new040_title: "Un coqueteo en la cocina encuentra un límite claro.",
+  new040_desc: "Una insinuación incómoda recibe una negativa clara. Observa la puesta en escena, la reacción y el cambio de tono.",
+
   new039_label: "Publicado el 14 de diciembre · #39",
   new039_title: "La escuela llamó. La pareja tenía preguntas.",
   new039_desc: "Una llamada de la escuela reúne a la pareja; la conversación toma otro rumbo.",
