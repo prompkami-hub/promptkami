@@ -1403,6 +1403,24 @@
   @media (prefers-reduced-motion: reduce) {
     .login-cta, .acct-btn, #payCoinUnlock { transition: none; }
   }
+
+  /* ================= 修复（2026-12-25 大哥李反馈） =================
+     ① 观看人数标恢复到主界面：标签栏下方左侧常驻胶囊（原被收进菜单面板）。
+     ② 顶部标签避开刘海/挖孔摄像头：移动端 safe-area 兜底最小 26px，
+        很多安卓浏览器 env(safe-area-inset-top) 为 0 时也不会贴到摄像头。 */
+  :root { --sat: env(safe-area-inset-top, 0px); }
+  @media (max-width: 1019px) { :root { --sat: max(env(safe-area-inset-top, 0px), 26px); } }
+  #topbar { padding-top: calc(8px + var(--sat)); }
+  #menuPanel { top: calc(54px + var(--sat)); }
+  #viewers { position: absolute; z-index: 21; top: calc(54px + var(--sat)); left: 10px;
+    display: inline-flex; align-items: center; gap: 7px; max-width: calc(100% - 20px);
+    padding: 5px 11px 5px 9px; border-radius: 999px; pointer-events: none; white-space: nowrap;
+    font-size: 11.5px; font-weight: 700; color: var(--ink);
+    transition: opacity .45s ease, transform .45s ease; }
+  #phone.ui-hidden #viewers { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+  #dragLabel { top: calc(96px + var(--sat)); }
+  #ytFallback { top: calc(100px + var(--sat)); }
+  #lockOverlay { padding-top: calc(64px + var(--sat)); }
 </style>
 </head>
 <body data-lang="zh">
@@ -1423,15 +1441,15 @@
         <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>
       </button>
     </div>
+    <div class="chrome" id="viewers">
+        <span class="live-dot"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;flex:none"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>
+        <span id="viewersText"></span>
+      </div>
     <div id="menuPanel" role="menu">
       <div id="brand" aria-label="PromptKami">
         <svg id="brandLogo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PromptKami logo"><title>PromptKami</title><rect width="512" height="512" rx="118" fill="#FFF3DF"/><circle cx="256" cy="256" r="222" fill="none" stroke="#FFB59E" stroke-width="16"/><rect x="138" y="116" width="62" height="280" rx="31" fill="#E85D8F"/><path d="M222 258 L388 124 L388 258 Z" fill="#F59E6C" stroke="#F59E6C" stroke-width="26" stroke-linejoin="round"/><path d="M238 272 L382 396" fill="none" stroke="#F0764F" stroke-width="62" stroke-linecap="round"/><path d="M404 66l9.5 19.5L435 88l-15.5 15 3.7 21.2L404 114.4l-19.2 9.8L388.5 103 373 88l21.5-2.5z" fill="#FFC94D" stroke="#fff" stroke-width="7" stroke-linejoin="round"/></svg>
         <span class="brand-word">Prompt<em>Kami</em></span>
-      </div>
-      <div id="viewers">
-        <span class="live-dot"></span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;flex:none"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>
-        <span id="viewersText"></span>
       </div>
       <div id="catPos"></div>
       <div class="menu-rows">
