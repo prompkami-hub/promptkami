@@ -4,8 +4,15 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
 <meta name="color-scheme" content="dark" />
-<link rel="icon" href="data:," />
-<title>AI短剧刷刷版 Demo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20fill%3D%27%230a0a0f%27%2F%3E%3Ccircle%20cx%3D%27256%27%20cy%3D%27256%27%20r%3D%27232%27%20fill%3D%27none%27%20stroke%3D%27%23ff8a00%27%20stroke-width%3D%2710%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%27118%27%20width%3D%2760%27%20height%3D%27276%27%20rx%3D%2720%27%20fill%3D%27%23ffffff%27%2F%3E%3Cpath%20d%3D%27M218%20262%20L392%20118%20L392%20262%20Z%27%20fill%3D%27%23ff8a00%27%20stroke%3D%27%23ff8a00%27%20stroke-width%3D%2718%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M232%20266%20L388%20394%27%20fill%3D%27none%27%20stroke%3D%27%23ff8a00%27%20stroke-width%3D%2760%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20fill%3D%27%230a0a0f%27%2F%3E%3Ccircle%20cx%3D%27256%27%20cy%3D%27256%27%20r%3D%27232%27%20fill%3D%27none%27%20stroke%3D%27%23ff8a00%27%20stroke-width%3D%2710%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%27118%27%20width%3D%2760%27%20height%3D%27276%27%20rx%3D%2720%27%20fill%3D%27%23ffffff%27%2F%3E%3Cpath%20d%3D%27M218%20262%20L392%20118%20L392%20262%20Z%27%20fill%3D%27%23ff8a00%27%20stroke%3D%27%23ff8a00%27%20stroke-width%3D%2718%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M232%20266%20L388%20394%27%20fill%3D%27none%27%20stroke%3D%27%23ff8a00%27%20stroke-width%3D%2760%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E" />
+<meta name="theme-color" content="#0a0a0f" />
+<meta name="description" content="PromptKami — AI Short Dramas. Swipe up/down for dramas, left/right for episodes." />
+<meta property="og:site_name" content="PromptKami" />
+<meta property="og:title" content="PromptKami — AI Short Dramas" />
+<meta property="og:description" content="AI short dramas, one swipe at a time." />
+<meta property="og:type" content="website" />
+<title>PromptKami — AI Short Dramas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -524,6 +531,42 @@
     .rail-btn .disc { width: 42px; height: 42px; }
     #lockOverlay { padding-top: calc(96px + env(safe-area-inset-top, 0px)); padding-bottom: calc(56px + var(--sab)); }
   }
+
+  /* ---------- PromptKami brand: logo + wordmark ---------- */
+  #topbar { flex-wrap: wrap; row-gap: 2px; }
+  #brand { display: flex; align-items: center; gap: 9px; flex: none; min-height: 40px;
+    padding: 3px 14px 3px 3px; border-radius: 999px;
+    background: rgba(10,10,14,.45); border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(10px); }
+  #brandLogo { width: 34px; height: 34px; border-radius: 50%; flex: none; display: block; }
+  .brand-word { font-family: Archivo, "Noto Sans SC", sans-serif; font-size: 18px; font-weight: 800;
+    letter-spacing: -.02em; line-height: 1; color: #fff; white-space: nowrap; }
+  .brand-word em { font-style: normal; color: #ff8a00; }
+  #langBtn { margin-left: auto; }
+  #tabs { order: 3; flex: 1 1 100%; }
+  /* brand row pushes the floating chrome down one row */
+  #walletBtn { top: calc(102px + env(safe-area-inset-top, 0px)); }
+  #catPos { top: calc(104px + env(safe-area-inset-top, 0px)); }
+  #viewers { top: calc(142px + env(safe-area-inset-top, 0px)); }
+  #ytLink { top: calc(178px + env(safe-area-inset-top, 0px)); }
+  #dragLabel { top: calc(186px + env(safe-area-inset-top, 0px)); }
+  #ytFallback { top: calc(222px + env(safe-area-inset-top, 0px)); }
+  @media (max-width: 1019px) {
+    #brand { min-height: 38px; padding: 3px 12px 3px 3px; gap: 8px; }
+    #brandLogo { width: 32px; height: 32px; }
+    .brand-word { font-size: 17px; }
+    #walletBtn { top: calc(100px + env(safe-area-inset-top, 0px)); }
+    #catPos { top: calc(102px + env(safe-area-inset-top, 0px)); }
+    #viewers { top: calc(144px + env(safe-area-inset-top, 0px)); }
+    #ytLink { top: calc(144px + env(safe-area-inset-top, 0px)); }
+    #dragLabel { top: calc(184px + env(safe-area-inset-top, 0px)); }
+    #ytFallback { top: calc(186px + env(safe-area-inset-top, 0px)); }
+    #onboard { padding-top: calc(166px + env(safe-area-inset-top, 0px)); }
+    #lockOverlay { padding-top: calc(178px + env(safe-area-inset-top, 0px)); }
+  }
+  @media (max-height: 560px) and (max-width: 1019px) {
+    #onboard { padding-top: calc(96px + env(safe-area-inset-top, 0px)); }
+    #lockOverlay { padding-top: calc(140px + env(safe-area-inset-top, 0px)); }
+  }
 </style>
 </head>
 <body data-lang="zh">
@@ -539,6 +582,10 @@
     <div class="info" id="nextInfo"></div>
 
     <div class="chrome" id="topbar">
+      <div id="brand" aria-label="PromptKami">
+        <svg id="brandLogo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="PromptKami logo"><title>PromptKami</title><rect width="512" height="512" fill="#0a0a0f"/><circle cx="256" cy="256" r="232" fill="none" stroke="#ff8a00" stroke-width="10"/><rect x="140" y="118" width="60" height="276" rx="20" fill="#ffffff"/><path d="M218 262 L392 118 L392 262 Z" fill="#ff8a00" stroke="#ff8a00" stroke-width="18" stroke-linejoin="round"/><path d="M232 266 L388 394" fill="none" stroke="#ff8a00" stroke-width="60" stroke-linecap="round"/></svg>
+        <span class="brand-word">Prompt<em>Kami</em></span>
+      </div>
       <nav id="tabs"></nav>
       <button id="langBtn" type="button" aria-label="Language / 语言">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg>
@@ -886,7 +933,7 @@ zh: {
   muted:"静音中", sound:"有声", fsBtn:"全屏", fsExit:"退出全屏", fsUnsupported:"当前浏览器不支持元素全屏，点分享「添加到主屏幕」后打开就是全屏刷剧", memberActive:"包月中", walletAria:"充值与 VIP 会员",
   catPos:"上下刷 · <b>{cat}</b> 第 {a} / {b} 部",
   free:"免费看", unlock1:"$0.99 解锁", memberFree:"包月免费看", unlocked:"已解锁",
-  viewers:"<b>{total}</b> 人看过 · <b>{live}</b> 人正在看", langAuto:"自动（跟随系统）", docTitle:"AI短剧刷刷版", epTitle:"第 {n} 集 · {title}",
+  viewers:"<b>{total}</b> 人看过 · <b>{live}</b> 人正在看", langAuto:"自动（跟随系统）", docTitle:"PromptKami — AI 短剧", epTitle:"第 {n} 集 · {title}",
   obTitle:"两个方向，刷遍短剧",
   obBody:"<b>上下刷</b>　在同类型里换一部剧<br><b>左右刷</b>　看这部剧的前后集<br>点剧名选集，点 tag 跳同类<br><b>前 2 集免费</b>，之后 $0.99 解锁 1 集<br>VIP $8.99/月：无限看 + 全部提示词包<br>界面语言按系统自动识别，右上角可切换",
   startBtn:"开始刷 · 开声音",
@@ -922,12 +969,12 @@ zh: {
   walletMember:"包月无限已开通", walletMemberSub:"全站所有剧免费看，不用再买币",
   walletBal:"当前余额 <b>{coins} 币</b>", walletBalSub:"可解锁 {coins} 集 · 币不过期",
   buy:"去 Stripe 购买", openMember:"开通 VIP", owned:"已开通", memberOn:"包月中", paying:"支付中…",
-  resetWallet:"重置演示钱包（币清零 · 取消包月 · 重新锁定）",
+  resetWallet:"重置钱包（币清零 · 取消包月 · 重新锁定）",
   rechargeNote:"提示词包不再单独出售：只有 VIP 能下载全部提示词包。付款在 Stripe 安全完成，本页不会自动到账或解锁；付款后请用付款邮箱在领取页绑定 / 恢复权益，提示词包也在那里下载。",
   toastUnlockedBuy:"支付成功，已用 1 币解锁本集", toastUnlocked:"已解锁本集，扣 1 币",
   toastBalance:" · 余额 {coins} 币", toastMember:"包月开通成功，全站无限看",
   toastBought:"支付成功 +{coins} 币 · 余额 {bal} 币",
-  toastReset:"演示钱包已重置：0 币，未开通包月",
+  toastReset:"钱包已重置：0 币，未开通包月",
   langTitle:"界面语言",
   langNote:"首次打开会按系统语言自动显示；手动选择后会记住，下次优先用你选的。选「自动」可回到跟随系统。",
   prod1name:"1 币 · 解锁本集", prod1desc:"解锁<b>当前这一集</b>，解锁后可反复看",
@@ -956,7 +1003,7 @@ zh: {
   panelWalletBal:"前 {free} 集免费 · 单集 $0.99 · 8 币 $4.99 · VIP $8.99/月",
   t1d:"解锁当前 1 集，解锁后可反复看", t8n:"8 币 · 最划算",
   t8d:"约 $0.62 / 集，比单买省 37%，够追完一整部", tmd:"无限看 + 全部提示词包，随时取消",
-  openRecharge:"打开充值 / VIP 面板", resetDemo:"已是 VIP？用付款邮箱领取",
+  openRecharge:"打开充值 / VIP 面板", claimVip:"已是 VIP？用付款邮箱领取",
   fine1:"<b>付费怎么接的：</b>三档都走原来的 Stripe Payment Links——1 币 $0.99（带本集 ID）、8 币 $4.99、VIP $8.99/月。点购买真实跳转 Stripe，本页不模拟到账；付款后用付款邮箱绑定 / 恢复权益。提示词包不再单卖，VIP 专享，在领取页下载。",
   fine2:"<b>内容和语言：</b>92 集全部是 @promptkami、@promptkamiAI 与 @TwistDramaAI 已上架的真实 YouTube Shorts，嵌 youtube-nocookie 播放，网站不存视频。带提示词包的剧右侧有「提示词」按钮。网站界面提供中文 / English / 日本語 / 한국어 / Español（墨西哥）五种语言：首次打开按系统/浏览器语言自动识别，手动切换后记住选择，之后优先用手动选择。",
   cats:{ couple:"爱情婚姻", revenge:"复仇逆袭", fantasy:"奇幻冒险", comedy:"搞笑日常", youth:"青春反转" },
@@ -981,7 +1028,7 @@ en: {
   muted:"Muted", sound:"Sound on", fsBtn:"Full screen", fsExit:"Exit full screen", fsUnsupported:"This browser can't fullscreen the player — add the site to your Home Screen for a full-screen feed.", memberActive:"Member", walletAria:"Top up & VIP membership",
   catPos:"Swipe ↕ · <b>{cat}</b> {a} / {b}",
   free:"Free", unlock1:"Unlock $0.99", memberFree:"Member · Free", unlocked:"Unlocked",
-  viewers:"<b>{total}</b> watched · <b>{live}</b> watching now", langAuto:"Auto (follow system)", docTitle:"AI Short Dramas", epTitle:"EP {n} · {title}",
+  viewers:"<b>{total}</b> watched · <b>{live}</b> watching now", langAuto:"Auto (follow system)", docTitle:"PromptKami — AI Short Dramas", epTitle:"EP {n} · {title}",
   obTitle:"Two directions, every drama",
   obBody:"<b>Swipe up / down</b> — switch dramas in this genre<br><b>Swipe left / right</b> — previous / next episode<br>Tap the title for episodes, tap a tag to jump<br><b>First 2 episodes free</b>, then $0.99 per episode<br>VIP $8.99/mo: unlimited + every prompt pack<br>Interface language follows your system — switch it top right",
   startBtn:"Start watching · Sound on",
@@ -1017,12 +1064,12 @@ en: {
   walletMember:"Monthly unlimited active", walletMemberSub:"Every drama free — no more coins needed",
   walletBal:"Balance <b>{coins} coins</b>", walletBalSub:"Unlocks {coins} episodes · coins never expire",
   buy:"Buy on Stripe", openMember:"Go VIP", owned:"Active", memberOn:"Member", paying:"Paying…",
-  resetWallet:"Reset demo wallet (coins to 0 · cancel monthly · re-lock)",
+  resetWallet:"Reset wallet (coins to 0 · cancel monthly · re-lock)",
   rechargeNote:"Prompt packs are no longer sold separately: only VIP members can download them all. Payment is completed securely on Stripe — this page does not credit or unlock anything automatically. After paying, bind / restore your access with your payment email on the claim page, where prompt packs are downloaded too.",
   toastUnlockedBuy:"Payment done — unlocked with 1 coin", toastUnlocked:"Unlocked · 1 coin spent",
   toastBalance:" · balance {coins} coins", toastMember:"Monthly active — unlimited viewing",
   toastBought:"Payment done +{coins} coins · balance {bal}",
-  toastReset:"Demo wallet reset: 0 coins, no membership",
+  toastReset:"Wallet reset: 0 coins, no membership",
   langTitle:"Interface language",
   langNote:"On first visit the site follows your system language. Pick one manually and it's remembered for next time; choose Auto to follow the system again.",
   prod1name:"1 coin · this episode", prod1desc:"Unlock <b>the current episode</b>, rewatch anytime",
@@ -1051,7 +1098,7 @@ en: {
   panelWalletBal:"First {free} episodes free · $0.99 each · 8 coins $4.99 · VIP $8.99/mo",
   t1d:"Unlock the current episode, rewatch anytime", t8n:"8 coins · Best value",
   t8d:"About $0.62 / episode, 37% less than singles — a full drama's worth", tmd:"Unlimited + every prompt pack, cancel anytime",
-  openRecharge:"Open top-up / VIP panel", resetDemo:"Already VIP? Claim with payment email",
+  openRecharge:"Open top-up / VIP panel", claimVip:"Already VIP? Claim with payment email",
   fine1:"<b>How payment works:</b> all three plans use the existing Stripe Payment Links — 1 coin $0.99 (tagged with this episode's ID), 8 coins $4.99, VIP $8.99/mo. Buy buttons really open Stripe; this page never fakes a credit. After paying, bind / restore access with your payment email. Prompt packs are no longer sold separately — VIP only, downloaded from the claim page.",
   fine2:"<b>Content and language:</b> all 92 episodes are real YouTube Shorts from @promptkami, @promptkamiAI and @TwistDramaAI, embedded via youtube-nocookie; the site stores no video. Episodes with a prompt pack show a Prompt button on the right. The site interface comes in 中文 / English / 日本語 / 한국어 / Español (México): auto-detected from your system/browser language on first visit, and a manual choice is remembered and takes priority after that.",
   cats:{ couple:"Love & Marriage", revenge:"Revenge & Comeback", fantasy:"Fantasy", comedy:"Comedy & Daily Life", youth:"Youth & Twists" },
@@ -1076,7 +1123,7 @@ ja: {
   muted:"ミュート中", sound:"音声オン", fsBtn:"全画面", fsExit:"全画面を終了", fsUnsupported:"このブラウザは全画面に対応していません。ホーム画面に追加すると全画面で見られます。", memberActive:"月額中", walletAria:"チャージとVIP会員",
   catPos:"上下スワイプ · <b>{cat}</b> {a} / {b} 本目",
   free:"無料", unlock1:"$0.99で解放", memberFree:"月額で無料", unlocked:"解放済み",
-  viewers:"<b>{total}</b>人が視聴 · <b>{live}</b>人が視聴中", langAuto:"自動（システムに合わせる）", docTitle:"AIショートドラマ", epTitle:"第{n}話 · {title}",
+  viewers:"<b>{total}</b>人が視聴 · <b>{live}</b>人が視聴中", langAuto:"自動（システムに合わせる）", docTitle:"PromptKami — AIショートドラマ", epTitle:"第{n}話 · {title}",
   obTitle:"2つの方向で、全部見られる",
   obBody:"<b>上下スワイプ</b>　同じジャンルで作品を切替<br><b>左右スワイプ</b>　前後の話へ<br>タイトルで話数選択、タグでジャンプ<br><b>最初の2話は無料</b>、以降1話$0.99<br>VIP月額$8.99：見放題＋全プロンプトパック<br>表示言語はシステムに自動で合わせます。右上で切替可能",
   startBtn:"視聴開始 · 音声オン",
@@ -1112,12 +1159,12 @@ ja: {
   walletMember:"月額見放題が有効", walletMemberSub:"全作品無料。コインはもう不要です",
   walletBal:"残高 <b>{coins}コイン</b>", walletBalSub:"{coins}話解放可能 · コインに期限なし",
   buy:"Stripeで購入", openMember:"VIPに加入", owned:"加入中", memberOn:"月額中", paying:"支払い中…",
-  resetWallet:"デモウォレットをリセット（コイン0 · 月額解約 · 再ロック）",
+  resetWallet:"ウォレットをリセット（コイン0 · 月額解約 · 再ロック）",
   rechargeNote:"プロンプトパックの単品販売は終了しました。全パックをダウンロードできるのはVIPだけです。支払いはStripeで安全に完了し、このページで自動付与／解放はされません。支払い後は受取ページで支払い用メールを使って特典を連携／復元してください。パックのダウンロードもそこでできます。",
   toastUnlockedBuy:"支払い完了。1コインで解放しました", toastUnlocked:"解放しました · 1コイン消費",
   toastBalance:" · 残高 {coins}コイン", toastMember:"月額加入完了。全作品見放題",
   toastBought:"支払い完了 +{coins}コイン · 残高 {bal}",
-  toastReset:"デモウォレットをリセット：0コイン、月額なし",
+  toastReset:"ウォレットをリセット：0コイン、月額なし",
   langTitle:"表示言語",
   langNote:"初回はシステムの言語に合わせて表示します。手動で選ぶと記憶され、次回から優先されます。「自動」を選ぶとシステム追従に戻ります。",
   prod1name:"1コイン · この話", prod1desc:"<b>現在の話</b>を解放、何度でも視聴可能",
@@ -1146,7 +1193,7 @@ ja: {
   panelWalletBal:"最初の{free}話無料 · 1話$0.99 · 8コイン$4.99 · VIP月額$8.99",
   t1d:"現在の1話を解放、何度でも視聴可能", t8n:"8コイン · お得",
   t8d:"約$0.62 / 話、単品より37%お得。1作品分", tmd:"見放題＋全プロンプトパック、いつでも解約",
-  openRecharge:"チャージ / VIPパネルを開く", resetDemo:"VIPの方は支払い用メールで受取",
+  openRecharge:"チャージ / VIPパネルを開く", claimVip:"VIPの方は支払い用メールで受取",
   fine1:"<b>決済の仕組み：</b>3プランとも既存のStripe Payment Linksを使います——1コイン$0.99（この話のID付き）、8コイン$4.99、VIP月額$8.99。購入ボタンで実際にStripeへ移動し、このページで付与を装うことはありません。支払い後は支払い用メールで特典を連携／復元。プロンプトパックは単品販売終了、VIP限定で受取ページからダウンロードできます。",
   fine2:"<b>コンテンツと言語：</b>全92話は @promptkami、@promptkamiAI、@TwistDramaAI の実在YouTube Shortsを youtube-nocookie で埋め込み再生。サイトは動画を保持しません。プロンプトパック付きの話には右側に「プロンプト」ボタンが出ます。サイトの表示言語は中文 / English / 日本語 / 한국어 / Español（メキシコ）の5言語：初回はシステム／ブラウザの言語から自動判定し、手動で切り替えると選択が記憶されて優先されます。",
   cats:{ couple:"恋愛と結婚", revenge:"復讐と逆転", fantasy:"ファンタジー", comedy:"コメディ日常", youth:"青春と逆転" },
@@ -1171,7 +1218,7 @@ ko: {
   muted:"음소거 중", sound:"소리 켜짐", fsBtn:"전체화면", fsExit:"전체화면 종료", fsUnsupported:"이 브라우저는 전체화면을 지원하지 않아요. 홈 화면에 추가하면 전체화면으로 볼 수 있어요.", memberActive:"월정액 중", walletAria:"충전 및 VIP 멤버십",
   catPos:"위아래 스와이프 · <b>{cat}</b> {a} / {b}편",
   free:"무료", unlock1:"$0.99 해제", memberFree:"월정액 무료", unlocked:"잠금 해제됨",
-  viewers:"<b>{total}</b>명 시청 · <b>{live}</b>명 시청 중", langAuto:"자동 (시스템 따르기)", docTitle:"AI 숏드라마", epTitle:"{n}화 · {title}",
+  viewers:"<b>{total}</b>명 시청 · <b>{live}</b>명 시청 중", langAuto:"자동 (시스템 따르기)", docTitle:"PromptKami — AI 숏드라마", epTitle:"{n}화 · {title}",
   obTitle:"두 방향으로, 모든 드라마",
   obBody:"<b>위아래 스와이프</b>　같은 장르에서 작품 교체<br><b>좌우 스와이프</b>　이전/다음 회차<br>제목을 눌러 회차 선택, 태그를 눌러 이동<br><b>처음 2화 무료</b>, 이후 1화에 $0.99<br>VIP 월 $8.99: 무제한 + 전체 프롬프트 팩<br>인터페이스 언어는 시스템을 자동으로 따릅니다. 오른쪽 위에서 전환",
   startBtn:"시청 시작 · 소리 켜기",
@@ -1207,12 +1254,12 @@ ko: {
   walletMember:"월정액 무제한 활성화", walletMemberSub:"전 작품 무료. 코인이 더 필요 없어요",
   walletBal:"잔액 <b>{coins}코인</b>", walletBalSub:"{coins}화 해제 가능 · 코인 만료 없음",
   buy:"Stripe에서 구매", openMember:"VIP 가입", owned:"가입 중", memberOn:"월정액 중", paying:"결제 중…",
-  resetWallet:"데모 지갑 초기화 (코인 0 · 월정액 취소 · 다시 잠금)",
+  resetWallet:"지갑 초기화 (코인 0 · 월정액 취소 · 다시 잠금)",
   rechargeNote:"프롬프트 팩 단품 판매는 종료됐습니다. 전체 팩 다운로드는 VIP만 가능합니다. 결제는 Stripe에서 안전하게 완료되며, 이 페이지에서 자동 지급/해제는 되지 않습니다. 결제 후 수령 페이지에서 결제 이메일로 혜택을 연결/복원하세요. 팩 다운로드도 거기서 합니다.",
   toastUnlockedBuy:"결제 완료. 1코인으로 해제했어요", toastUnlocked:"해제 완료 · 1코인 차감",
   toastBalance:" · 잔액 {coins}코인", toastMember:"월정액 가입 완료. 전 작품 무제한",
   toastBought:"결제 완료 +{coins}코인 · 잔액 {bal}",
-  toastReset:"데모 지갑 초기화: 0코인, 월정액 없음",
+  toastReset:"지갑 초기화: 0코인, 월정액 없음",
   langTitle:"인터페이스 언어",
   langNote:"첫 방문 시 시스템 언어를 따릅니다. 직접 선택하면 기억되어 다음부터 우선 적용됩니다. 「자동」을 고르면 다시 시스템을 따릅니다.",
   prod1name:"1코인 · 이 회차", prod1desc:"<b>현재 회차</b> 해제, 반복 시청 가능",
@@ -1241,7 +1288,7 @@ ko: {
   panelWalletBal:"처음 {free}화 무료 · 1화 $0.99 · 8코인 $4.99 · VIP 월 $8.99",
   t1d:"현재 1화 해제, 반복 시청 가능", t8n:"8코인 · 최고 가성비",
   t8d:"약 $0.62 / 화, 낱개보다 37% 저렴. 한 작품 분량", tmd:"무제한 + 전체 프롬프트 팩, 언제든 해지",
-  openRecharge:"충전 / VIP 패널 열기", resetDemo:"VIP이신가요? 결제 이메일로 수령",
+  openRecharge:"충전 / VIP 패널 열기", claimVip:"VIP이신가요? 결제 이메일로 수령",
   fine1:"<b>결제 방식:</b> 세 가지 모두 기존 Stripe Payment Links를 씁니다——1코인 $0.99(이 회차 ID 포함), 8코인 $4.99, VIP 월 $8.99. 구매 버튼은 실제로 Stripe로 이동하며, 이 페이지에서 지급을 흉내 내지 않습니다. 결제 후 결제 이메일로 혜택을 연결/복원하세요. 프롬프트 팩은 단품 판매 종료, VIP 전용으로 수령 페이지에서 다운로드합니다.",
   fine2:"<b>콘텐츠와 언어:</b> 전 92화는 @promptkami, @promptkamiAI, @TwistDramaAI의 실제 YouTube Shorts를 youtube-nocookie로 임베드 재생합니다. 사이트는 영상을 저장하지 않습니다. 프롬프트 팩이 있는 회차는 오른쪽에 「프롬프트」 버튼이 나타납니다. 사이트 인터페이스는 中文 / English / 日本語 / 한국어 / Español(멕시코) 5개 언어: 첫 방문 시 시스템/브라우저 언어에서 자동 감지하고, 수동 선택은 기억되어 이후 우선 적용됩니다.",
   cats:{ couple:"사랑과 결혼", revenge:"복수와 역전", fantasy:"판타지", comedy:"코미디 일상", youth:"청춘과 반전" },
@@ -1266,7 +1313,7 @@ es: {
   muted:"Silencio", sound:"Con sonido", fsBtn:"Pantalla completa", fsExit:"Salir de pantalla completa", fsUnsupported:"Este navegador no permite pantalla completa; añade el sitio a la pantalla de inicio para verlo completo.", memberActive:"Mensual", walletAria:"Recarga y membresía VIP",
   catPos:"Desliza ↕ · <b>{cat}</b> {a} / {b}",
   free:"Gratis", unlock1:"Desbloquear $0.99", memberFree:"Mensual · Gratis", unlocked:"Desbloqueado",
-  viewers:"<b>{total}</b> lo vieron · <b>{live}</b> viéndolo ahora", langAuto:"Automático (seguir el sistema)", docTitle:"Minidramas con IA", epTitle:"Ep. {n} · {title}",
+  viewers:"<b>{total}</b> lo vieron · <b>{live}</b> viéndolo ahora", langAuto:"Automático (seguir el sistema)", docTitle:"PromptKami — Minidramas con IA", epTitle:"Ep. {n} · {title}",
   obTitle:"Dos direcciones, todos los dramas",
   obBody:"<b>Desliza arriba / abajo</b> — cambia de drama en el género<br><b>Desliza izquierda / derecha</b> — episodio anterior / siguiente<br>Toca el título para episodios, una etiqueta para saltar<br><b>Primeros 2 episodios gratis</b>, luego $0.99 por episodio<br>VIP $8.99/mes: ilimitado + todos los packs de prompts<br>El idioma sigue tu sistema; cámbialo arriba a la derecha",
   startBtn:"Empezar · Con sonido",
@@ -1302,12 +1349,12 @@ es: {
   walletMember:"Plan mensual ilimitado activo", walletMemberSub:"Todos los dramas gratis — ya no necesitas monedas",
   walletBal:"Saldo <b>{coins} monedas</b>", walletBalSub:"Desbloquea {coins} episodios · las monedas no vencen",
   buy:"Comprar en Stripe", openMember:"Activar VIP", owned:"Activo", memberOn:"Mensual", paying:"Pagando…",
-  resetWallet:"Restablecer billetera demo (monedas a 0 · cancelar mensual · volver a bloquear)",
+  resetWallet:"Restablecer billetera (monedas a 0 · cancelar mensual · volver a bloquear)",
   rechargeNote:"Los packs de prompts ya no se venden por separado: solo VIP puede descargarlos todos. El pago se completa de forma segura en Stripe; esta página no acredita ni desbloquea nada automáticamente. Después de pagar, vincula / recupera tu acceso con tu correo de pago en la página de reclamo, donde también se descargan los packs.",
   toastUnlockedBuy:"Pago listo — desbloqueado con 1 moneda", toastUnlocked:"Desbloqueado · 1 moneda gastada",
   toastBalance:" · saldo {coins} monedas", toastMember:"Plan mensual activo — todo ilimitado",
   toastBought:"Pago listo +{coins} monedas · saldo {bal}",
-  toastReset:"Billetera demo restablecida: 0 monedas, sin plan mensual",
+  toastReset:"Billetera restablecida: 0 monedas, sin plan mensual",
   langTitle:"Idioma de la interfaz",
   langNote:"En la primera visita el sitio sigue el idioma de tu sistema. Si eliges uno manualmente, se recuerda para la próxima vez; elige Automático para volver a seguir el sistema.",
   prod1name:"1 moneda · este episodio", prod1desc:"Desbloquea <b>el episodio actual</b>, míralo cuando quieras",
@@ -1336,7 +1383,7 @@ es: {
   panelWalletBal:"Primeros {free} gratis · $0.99 c/u · 8 monedas $4.99 · VIP $8.99/mes",
   t1d:"Desbloquea el episodio actual, míralo cuando quieras", t8n:"8 monedas · Mejor precio",
   t8d:"Unos $0.62 / episodio, 37% menos que suelto — un drama completo", tmd:"Ilimitado + todos los packs, cancela cuando quieras",
-  openRecharge:"Abrir panel de recarga / VIP", resetDemo:"¿Ya eres VIP? Reclama con tu correo de pago",
+  openRecharge:"Abrir panel de recarga / VIP", claimVip:"¿Ya eres VIP? Reclama con tu correo de pago",
   fine1:"<b>Cómo funciona el pago:</b> los tres planes usan los Stripe Payment Links existentes — 1 moneda $0.99 (con el ID de este episodio), 8 monedas $4.99, VIP $8.99/mes. Los botones abren Stripe de verdad; esta página nunca finge un abono. Después de pagar, vincula / recupera tu acceso con tu correo de pago. Los packs de prompts ya no se venden por separado: solo VIP, desde la página de reclamo.",
   fine2:"<b>Contenido e idioma:</b> los 92 episodios son Shorts reales de YouTube de @promptkami, @promptkamiAI y @TwistDramaAI, incrustados vía youtube-nocookie; el sitio no guarda video. Los episodios con pack de prompts muestran un botón Prompt a la derecha. La interfaz del sitio está en 中文 / English / 日本語 / 한국어 / Español (México): se detecta del idioma de tu sistema/navegador en la primera visita y una elección manual se recuerda y tiene prioridad después.",
   cats:{ couple:"Amor y matrimonio", revenge:"Venganza y revancha", fantasy:"Fantasía", comedy:"Comedia diaria", youth:"Juventud y giros" },
@@ -1544,7 +1591,7 @@ function storeLang(code){ /* code=null 表示回到自动 */
 }
 
 /* ================= 观看人数 banner =================
-   Demo 为模拟数字，集中配置在这里；正式版把 VIEWERS 换成真实统计接口返回即可，
+   当前为模拟数字，集中配置在这里；接入真实统计接口时把 VIEWERS 换成接口返回即可，
    tickViewers 改为轮询接口刷新。 */
 var VIEWERS = { total:128430, live:1284, liveMin:860, liveMax:1960 };
 var numFmt = null;
@@ -1594,7 +1641,7 @@ function applyLang(code){
   $("tmn").textContent = t("prodMname"); $("tmd").textContent = t("tmd");
   $("tmPer").textContent = t("perMonth");
   $("openRechargeBtn").textContent = t("openRecharge");
-  $("resetBtn2").textContent = t("resetDemo");
+  $("resetBtn2").textContent = t("claimVip");
   $("fine1").innerHTML = t("fine1");
   $("fine2").innerHTML = t("fine2");
   buildTabs();
