@@ -137,6 +137,13 @@
     display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; }
   #flash.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
   #flash svg { width: 34px; height: 34px; }
+  #bigPlay { position: absolute; z-index: 13; left: 50%; top: 46%; transform: translate(-50%,-50%);
+    width: 92px; height: 92px; border-radius: 50%; display: none; place-items: center;
+    background: rgba(8,8,12,.62); border: 1.5px solid rgba(255,255,255,.45); backdrop-filter: blur(8px);
+    box-shadow: 0 18px 50px rgba(0,0,0,.55); touch-action: manipulation; }
+  #bigPlay.show { display: grid; }
+  #bigPlay:active { transform: translate(-50%,-50%) scale(.94); }
+  #bigPlay svg { width: 40px; height: 40px; margin-left: 5px; }
   #dragLabel { position: absolute; z-index: 12; left: 50%; top: calc(140px + env(safe-area-inset-top, 0px)); transform: translateX(-50%);
     font-size: 13px; font-weight: 900; letter-spacing: .1em; padding: 7px 14px; border-radius: 999px; white-space: nowrap;
     background: var(--accent); color: #140b00; opacity: 0; pointer-events: none; transition: opacity .15s; }
@@ -590,6 +597,7 @@
     </div>
 
     <div class="chrome" id="segs"></div>
+    <button id="bigPlay" type="button" aria-label="Play / 播放"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></button>
     <div id="dragLabel"></div>
     <div id="flash"></div>
     <div id="toast"></div>
@@ -1507,48 +1515,64 @@ function tryUnmute(){
   unmuteTriedAt = Date.now();
   ytCmd("unMute"); ytCmd("setVolume", [100]); ytCmd("playVideo");
 }
-function armYtFailTimer(seq, id){
-  clearTimeout(ytFailTimer);
-  /* 看门狗：挂载后没真正在播就催播；带声音被 iOS 拦下时自动重挂静音版，
-     保证至少静音自动播，绝不停在封面。用户主动暂停时不干预。 */
+/* 单个持久播放器：iframe 只创建一次（静音自动播拿到 iOS 授权），
+   之后所有切集/选集/连播都对同一 iframe 发 loadVideoById，
+   绝不销毁重建——重建会丢自动播放授权，滑动后就卡在封面。 */
+var switchSeq = 0, pendingVid = null, degradedMute = false, embedVid = null;
+function showBigPlay(){ if (!isLocked(S) && !userPaused) $("bigPlay").classList.add("show"); }
+function hideBigPlay(){ $("bigPlay").classList.remove("show"); }
+function armWatchdog(id){
+  var seq = ++switchSeq;
+  /* 卡住看门狗：2 秒没播 -> playVideo；4 秒还没播 -> 静音降级再播；
+     6 秒还没播 -> 显示可点的大播放按钮，绝不停在封面无反应。 */
   setTimeout(function(){
-    if (seq !== mountSeq || playing || userPaused || isLocked(S)) return;
+    if (seq !== switchSeq || playing || userPaused || isLocked(S) || curVid !== id) return;
     if (ytFrame && ytFrame.contentWindow){
       try { ytFrame.contentWindow.postMessage(JSON.stringify({ event:"listening", id:"yt" }), "*"); } catch(e){}
     }
     ytCmd("playVideo"); tryUnmute();
-  }, 1000);
+  }, 2000);
   setTimeout(function(){
-    if (seq !== mountSeq || playing || userPaused || isLocked(S)) return;
-    if (autoRemounts < 2 && (!mountedMuted || !frameLoaded)){
-      autoRemounts++;
-      mountPlayer(id, { forceMute:true });
-    } else { ytCmd("playVideo"); tryUnmute(); }
-  }, 2400);
+    /* 无回音兜底露出：消息通道不通但视频可能已在播，别让封面一直盖着 */
+    if (seq !== switchSeq || userPaused || isLocked(S) || curVid !== id || !frameLoaded) return;
+    $("playerWrap").classList.add("live"); $("videoShade").classList.add("live");
+  }, 2800);
   setTimeout(function(){
-    if (seq !== mountSeq || playing || userPaused || isLocked(S)) return;
-    if (autoRemounts < 2){ autoRemounts++; mountPlayer(id, { forceMute:true }); }
-    else { ytCmd("playVideo"); tryUnmute(); }
-  }, 4600);
-  ytFailTimer = setTimeout(function(){
-    /* 6 秒还没播起来且播放器无回音：多半嵌入被拦截，弹兜底卡（只弹一次）。 */
-    if (seq === mountSeq && !playing && !ytMsgOk && started && !ytFailDismissed) showYtFallback();
+    if (seq !== switchSeq || playing || userPaused || isLocked(S) || curVid !== id) return;
+    degradedMute = true;
+    ytCmd("mute"); ytCmd("playVideo");
+  }, 4000);
+  setTimeout(function(){
+    if (seq !== switchSeq || playing || userPaused || isLocked(S) || curVid !== id) return;
+    ytCmd("mute"); ytCmd("playVideo");
+    showBigPlay();
   }, 6000);
 }
+function switchVideo(id){
+  /* 同一 iframe 内切集：loadVideoById 本身带自动播，再补 playVideo 保险 */
+  curVid = id; pendingVid = id;
+  paused = true; playing = false; ytDur = 0; ytCur = 0; degradedMute = false;
+  hideBigPlay(); hideYtFallback();
+  $("playerWrap").classList.remove("live"); $("videoShade").classList.remove("live");
+  if (ytFrame && ytFrame.contentWindow){
+    try { ytFrame.contentWindow.postMessage(JSON.stringify({ event:"listening", id:"yt" }), "*"); } catch(e){}
+  }
+  ytCmd("loadVideoById", [id, 0]);
+  setTimeout(function(){ if (curVid === id && !playing && !userPaused && !isLocked(S)) ytCmd("playVideo"); }, 350);
+  armWatchdog(id);
+}
 function mountPlayer(id, opts){
-  opts = opts || {};
-  var seq = ++mountSeq;
-  curVid = id; frameLoaded = false; playerReady = false; ytMsgOk = false;
+  if (ytFrame){ switchVideo(id); return; } /* 已有持久播放器：只切集，不重建 */
+  curVid = id; pendingVid = id; embedVid = id; frameLoaded = false; playerReady = false; ytMsgOk = false;
   paused = true; playing = false; ytDur = 0; ytCur = 0; ytMountAt = Date.now();
-  /* 未授权/不要声音/强制保底时一律 mute=1 自动播；已授权且要声音才 mute=0，
-     被拦下看门狗会重挂静音版。开始按钮绝不再拆掉正在播的静音播放器硬换带声版。 */
-  mountedMuted = !!(opts.forceMute || !soundOn || !audioAuthorized);
+  mountedMuted = true; /* 首次一律 mute=1 自动播，先拿到播放授权 */
   $("playerWrap").classList.remove("live"); $("videoShade").classList.remove("live");
   var wrap = $("playerWrap");
   wrap.innerHTML = "";
   var f = document.createElement("iframe");
+  f.id = "yt";
   f.src = "https://www.youtube-nocookie.com/embed/" + id +
-    "?autoplay=1&mute=" + (mountedMuted ? 1 : 0) +
+    "?autoplay=1&mute=1" +
     "&playsinline=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0" +
     "&iv_load_policy=3&cc_load_policy=0&enablejsapi=1";
   f.title = epOf(S).title;
@@ -1560,11 +1584,11 @@ function mountPlayer(id, opts){
     frameLoaded = true; playerReady = true;
     try { f.contentWindow.postMessage(JSON.stringify({ event:"listening", id:"yt" }), "*"); } catch(e){}
     if (!isLocked(S) && !userPaused){
-      ytCmd("playVideo"); tryUnmute();
-      /* 先露封面，等播放器回音（onReady/PLAYING）再露画面；
-         通话通道不通但画面在播时，2.8 秒后兜底露出，别白屏盖封面 */
+      if (pendingVid && pendingVid !== embedVid) ytCmd("loadVideoById", [pendingVid, 0]);
+      ytCmd("playVideo");
+      /* 通话通道不通但画面在播时，2.8 秒后兜底露出，别白屏盖封面 */
       setTimeout(function(){
-        if (seq === mountSeq && frameLoaded && !isLocked(S)){
+        if (frameLoaded && !isLocked(S)){
           $("playerWrap").classList.add("live"); $("videoShade").classList.add("live");
         }
       }, 2800);
@@ -1573,7 +1597,7 @@ function mountPlayer(id, opts){
   ytFrame = f;
   wrap.appendChild(f);
   syncYtLinks();
-  armYtFailTimer(seq, id);
+  armWatchdog(id);
 }
 window.addEventListener("message", function(e){
   var host = "";
@@ -1587,16 +1611,17 @@ window.addEventListener("message", function(e){
   if (d.event === "onReady"){
     if (soundOn && audioAuthorized) tryUnmute(); else ytCmd("mute");
     if (!isLocked(S) && !userPaused){
+      if (pendingVid && pendingVid !== embedVid) ytCmd("loadVideoById", [pendingVid, 0]);
       ytCmd("playVideo");
-      $("playerWrap").classList.add("live"); $("videoShade").classList.add("live");
     }
   }
   if (d.event === "onStateChange"){
     if (d.info === 1){ /* PLAYING */
       if (isLocked(S)){ ytCmd("pauseVideo"); playing = false; return; }
       $("playerWrap").classList.add("live"); $("videoShade").classList.add("live");
-      paused = false; playing = true;
-      if (mountedMuted) tryUnmute(); /* 静音起播成功后再开声，不打断播放 */
+      paused = false; playing = true; hideBigPlay();
+      if (degradedMute){ degradedMute = false; setTimeout(tryUnmute, 700); }
+      else tryUnmute(); /* 静音起播成功后再开声，不打断播放 */
     }
     if (d.info === 2){ paused = true; playing = false; }  /* PAUSED */
     if (d.info === 0){ playing = false; autoAdvance(); }  /* ENDED */
@@ -1604,32 +1629,28 @@ window.addEventListener("message", function(e){
   if ((d.event === "infoDelivery" || d.event === "initialDelivery") && d.info){
     if (d.info.currentTime != null) ytCur = d.info.currentTime;
     if (d.info.duration != null) ytDur = d.info.duration;
-    if (d.info.playerState === 1){ paused = false; playing = true; }
+    if (d.info.playerState === 1){ paused = false; playing = true; hideBigPlay();
+      $("playerWrap").classList.add("live"); $("videoShade").classList.add("live"); }
     if (d.info.playerState === 2){ paused = true; playing = false; }
   }
 });
 
 function loadCurrentVideo(){
-  hideFlash(); syncYtLinks(); userPaused = false;
+  hideFlash(); syncYtLinks(); userPaused = false; hideBigPlay();
   if (isLocked(S)){
+    switchSeq++; /* 取消看门狗，付费集不催播 */
     ytCmd("pauseVideo"); paused = true; playing = false; hideYtFallback();
     $("playerWrap").classList.remove("live"); $("videoShade").classList.remove("live");
-    if (!ytMsgOk && ytFrame){ /* 通话不通就拆掉帧，确保付费集不出声 */
-      $("playerWrap").innerHTML = ""; ytFrame = null; curVid = null; frameLoaded = false;
-    }
-    return;
+    return; /* 播放器保留在封面后暂停，绝不拆帧丢授权 */
   }
   var id = epOf(S).id;
-  if (id === curVid && ytFrame){
-    if (ytMsgOk){ ytCmd("seekTo", [0, true]); ytCmd("playVideo"); tryUnmute(); paused = false; }
-    else if (!frameLoaded || !playing){ autoRemounts = 0; mountPlayer(id); }
-    else ytCmd("playVideo");
+  if (!ytFrame){ mountPlayer(id); return; }
+  if (id === curVid){
+    ytCmd("seekTo", [0, true]); ytCmd("playVideo"); tryUnmute(); paused = false;
+    armWatchdog(id);
     return;
   }
-  /* 每次切集重建 iframe src（autoplay+mute 参数齐全），再 postMessage playVideo；
-     已授权带声音播，被 iOS 拦下看门狗自动降级静音播。 */
-  autoRemounts = 0;
-  mountPlayer(id);
+  switchVideo(id); /* 动画结束立即切，不等任何串行定时器 */
 }
 function autoAdvance(){
   if (animating) return;
@@ -1660,32 +1681,24 @@ function showFlash(icon, hold){
 function hideFlash(){ $("flash").classList.remove("show"); }
 function togglePlay(){
   if (isLocked(S)){ rechargeSheet(); return; }
-  if (!ytFrame){ autoRemounts = 0; mountPlayer(epOf(S).id); showFlash(ICON_PLAY); return; }
-  if (!frameLoaded && !playing){
-    /* 帧都没加载出来：借这次点击手势立刻重挂自动播，别只弹 still loading */
-    autoRemounts = 0; mountPlayer(epOf(S).id); showFlash(ICON_PLAY);
-    return;
-  }
+  if (!ytFrame){ mountPlayer(epOf(S).id); showFlash(ICON_PLAY); return; }
   if (paused || !playing){
-    userPaused = false;
-    if (ytMsgOk){ ytCmd("playVideo"); tryUnmute(); paused = false; }
-    else { autoRemounts = 0; mountPlayer(epOf(S).id); } /* 通话不通时借手势重挂 */
+    userPaused = false; hideBigPlay();
+    ytCmd("playVideo"); tryUnmute(); paused = false;
+    armWatchdog(epOf(S).id);
     showFlash(ICON_PLAY);
   } else {
-    userPaused = true;
+    userPaused = true; switchSeq++;
     ytCmd("pauseVideo"); paused = true; playing = false; showFlash(ICON_PAUSE, true);
   }
 }
-/* 开声：只 unMute + playVideo，绝不拆掉正在播的播放器。
-   只有通话通道不通且没在播时，才借手势重挂（看门狗保底静音播）。 */
+/* 开声：只 unMute + playVideo，绝不拆掉正在播的播放器。 */
 function enableSound(){
   audioAuthorized = true; userMuted = false;
   var wasOn = soundOn; soundOn = true;
-  if (!isLocked(S)){
-    if (ytMsgOk){ tryUnmute(); setTimeout(tryUnmute, 350); setTimeout(tryUnmute, 900); }
-    else if (!playing && ytFrame){ autoRemounts = 0; mountPlayer(epOf(S).id); }
-    else if (!ytFrame){ autoRemounts = 0; mountPlayer(epOf(S).id); }
-    /* 正在静音播但通话不通：先不打断，下次切集重挂时带声音 */
+  if (!isLocked(S) && ytFrame){
+    tryUnmute(); setTimeout(tryUnmute, 350); setTimeout(tryUnmute, 900);
+    if (!playing) armWatchdog(epOf(S).id);
   }
   if (!wasOn) syncChrome();
 }
@@ -1705,6 +1718,8 @@ function finishTo(s){
   S = s; resume[dramaOf(S).g] = S.ep;
   VIEWERS.total += 1; renderViewers();
   renderPoster($("curPoster"), S); renderInfo($("curInfo"), S);
+  var _d = dramaOf(S);
+  if (S.ep + 1 < _d.eps.length){ var _i = new Image(); _i.src = _d.eps[S.ep+1].img; }
   setT(curEls, 0, 0); hideNext(); syncChrome(); loadCurrentVideo();
 }
 function goTo(s, axis, step){
@@ -1777,7 +1792,7 @@ $("phone").addEventListener("pointerdown", function(e){
   if (animating || $("sheetWrap").classList.contains("open")) return;
   /* 顶栏/钱包/banner/右侧栏/集数条/付费墙/开始卡上的触摸不算刷剧手势；
      剧名和 tag 上可以起滑，滑起来后抑制 click，不误触按钮 */
-  if (e.target.closest(".chrome, #ytFallback, #lockOverlay, #onboard, #sheetWrap")) return;
+  if (e.target.closest(".chrome, #bigPlay, #ytFallback, #lockOverlay, #onboard, #sheetWrap")) return;
   drag = { x0:e.clientX, y0:e.clientY, dx:0, dy:0, axis:null, step:0, target:null,
            onButton: !!e.target.closest("button, a"),
            t0:performance.now(), lx:e.clientX, ly:e.clientY, lt:performance.now(), vx:0, vy:0, id:e.pointerId };
@@ -2006,12 +2021,12 @@ document.addEventListener("click", function(e){
   }
   if ((el = e.target.closest("[data-jumpeep]"))){
     var je = +el.getAttribute("data-jumpeep"); closeSheet();
-    if (je !== S.ep) setTimeout(function(){ goTo({ cat:S.cat, drama:S.drama, ep:je }, "x", je > S.ep ? 1 : -1); }, 120);
+    if (je !== S.ep) goTo({ cat:S.cat, drama:S.drama, ep:je }, "x", je > S.ep ? 1 : -1);
     return;
   }
   if ((el = e.target.closest("[data-drama]"))){
     var d2 = ALL[+el.getAttribute("data-drama")]; closeSheet();
-    setTimeout(function(){ jumpToDrama(d2); }, 120);
+    jumpToDrama(d2);
     return;
   }
   if ((el = e.target.closest("[data-pad]"))){
@@ -2032,24 +2047,33 @@ $("likeBtn").addEventListener("click", function(){
 $("muteBtn").addEventListener("click", function(){
   if (soundOn){
     soundOn = false; userMuted = true;
-    if (ytMsgOk) ytCmd("mute");
-    else if (playing && !isLocked(S)){ autoRemounts = 0; mountPlayer(epOf(S).id, { forceMute:true }); }
+    ytCmd("mute");
     syncChrome();
   }
   else { userPaused = false; enableSound(); ytCmd("playVideo"); syncChrome(); }
 });
 $("startBtn").addEventListener("click", function(){
   /* 点完立刻播第一集：已在静音播就只 unMute 不打断；没播起来就借手势重挂 */
-  dismissOnboard(); userPaused = false; enableSound();
-  if (!ytFrame || (!playing && !ytMsgOk)){ autoRemounts = 0; mountPlayer(epOf(S).id); }
-  else { ytCmd("playVideo"); tryUnmute(); }
+  dismissOnboard(); userPaused = false; hideBigPlay(); enableSound();
+  if (!ytFrame) mountPlayer(epOf(S).id);
+  else { ytCmd("playVideo"); tryUnmute(); armWatchdog(epOf(S).id); }
   toast(t("toastStart"));
 });
 $("ytRetryBtn").addEventListener("click", function(){
   hideYtFallback(); ytFailDismissed = false; userPaused = false;
   toast(t("toastRetrying"));
-  autoRemounts = 0;
-  mountPlayer(epOf(S).id);
+  if (!ytFrame) mountPlayer(epOf(S).id);
+  else switchVideo(epOf(S).id);
+});
+/* 大播放按钮：用户手势内必播——开声授权 + playVideo，仍不行看门狗再催 */
+$("bigPlay").addEventListener("click", function(){
+  if (isLocked(S)) return;
+  userPaused = false; hideBigPlay(); dismissOnboard();
+  $("playerWrap").classList.add("live"); $("videoShade").classList.add("live");
+  enableSound();
+  if (!ytFrame){ mountPlayer(epOf(S).id); return; }
+  if (curVid !== epOf(S).id) switchVideo(epOf(S).id);
+  else { ytCmd("playVideo"); tryUnmute(); armWatchdog(epOf(S).id); }
 });
 $("ytFallbackClose").addEventListener("click", function(){
   hideYtFallback(); ytFailDismissed = true;
