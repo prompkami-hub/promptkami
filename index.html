@@ -1,956 +1,1910 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>promptkami — Daily AI Prompt Packs | One Effect. One Pack. Every Day.</title>
-<meta name="description" content="Get the exact AI prompt behind today's viral video effect. Tested on Midjourney, DALL·E & more — copy, paste, generate. New pack drops daily.">
-<link rel="canonical" href="https://promptkami.com/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="promptkami">
-<meta property="og:title" content="promptkami — Daily AI Prompt Packs | One Effect. One Pack. Every Day.">
-<meta property="og:description" content="Get the exact AI prompt behind today's viral video effect. Tested on Midjourney, DALL·E & more — copy, paste, generate. New pack drops daily.">
-<meta property="og:url" content="https://promptkami.com/">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="zh_CN">
-<meta property="og:locale:alternate" content="ja_JP">
-<meta property="og:locale:alternate" content="es_MX">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://promptkami.com/logo.webp">
-<meta property="og:image" content="https://promptkami.com/logo.webp">
-<meta name="twitter:title" content="promptkami — Daily AI Prompt Packs | One Effect. One Pack. Every Day.">
-<meta name="twitter:description" content="Get the exact AI prompt behind today's viral video effect. Tested on Midjourney, DALL·E & more — copy, paste, generate. New pack drops daily.">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "name": "promptkami",
-      "alternateName": "提示词之神",
-      "url": "https://promptkami.com/",
-      "logo": "https://promptkami.com/logo.webp",
-      "inLanguage": ["en", "zh-CN", "ja", "es-MX"],
-      "description": "Daily AI prompt packs. One video effect, one prompt pack, every day. Tested prompts ready to paste."
-    },
-    {
-      "@type": "Product",
-      "name": "promptkami — Daily AI Prompt Packs",
-      "description": "The exact AI prompt + settings behind each day's viral video effect. Tested on Midjourney, DALL·E, Stable Diffusion and more.",
-      "brand": { "@type": "Brand", "name": "promptkami" },
-      "offers": [
-        {
-          "@type": "Offer",
-          "name": "Single Pack",
-          "price": "0.99",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock"
-        },
-        {
-          "@type": "Offer",
-          "name": "All Access Membership",
-          "price": "8.99",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock"
-        }
-      ]
-    }
-  ]
-}
-</script>
-<link rel="icon" href="logo.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261212-inline-preview">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>AI短剧刷刷版 Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
+    background: #070709; color: #f5f3ef; overflow: hidden;
+  }
+  button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; padding: 0; }
+  img { display: block; }
+
+  /* ambient blurred poster behind everything (desktop) */
+  #ambient { position: fixed; inset: -60px; background-size: cover; background-position: center;
+    filter: blur(70px) saturate(1.2) brightness(.42); transition: opacity .6s; z-index: 0; }
+  #app { position: relative; z-index: 1; height: 100dvh; display: flex; align-items: center; justify-content: center; gap: 56px; }
+
+  /* ---------- phone / stage ---------- */
+  #phone {
+    --sab: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    --accent: #ff8a00;
+    position: relative; width: 100%; height: 100dvh; overflow: hidden; background: #000;
+    flex: none; touch-action: none; user-select: none; -webkit-user-select: none;
+  }
+  .layer { position: absolute; inset: 0; will-change: transform; }
+  .layer img.poster { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; pointer-events: none; }
+  .layer .shade { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(0,0,0,.5) 0, rgba(0,0,0,0) 17%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 78%, rgba(0,0,0,.9) 100%); }
+  #curPoster { z-index: 1; } #nextPoster { z-index: 2; visibility: hidden; }
+  #playerWrap { position: absolute; inset: 0; z-index: 3; opacity: 0; transition: opacity .35s; pointer-events: none; will-change: transform; background: #000; }
+  #playerWrap.live, #videoShade.live { opacity: 1; }
+  #playerWrap iframe, #playerWrap #yt { width: 100%; height: 100%; border: 0; pointer-events: none; }
+  #videoShade { position: absolute; inset: 0; z-index: 3; pointer-events: none; will-change: transform; opacity: 0; transition: opacity .35s;
+    background: linear-gradient(180deg, rgba(0,0,0,.55) 0, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 58%, rgba(0,0,0,.5) 80%, rgba(0,0,0,.9) 100%); }
+  .info { position: absolute; inset: 0; z-index: 4; pointer-events: none; will-change: transform; }
+  #nextInfo { z-index: 5; visibility: hidden; }
+  .anim { transition: transform .36s cubic-bezier(.22,.9,.28,1) !important; }
+
+  /* drama info block, rides along with the card */
+  .info .block { position: absolute; left: 16px; right: 72px; bottom: calc(46px + var(--sab)); }
+  .badges { display: flex; align-items: center; gap: 7px; margin-bottom: 9px; flex-wrap: wrap; }
+  .ep-badge { font-family: Archivo, "Noto Sans SC", sans-serif; font-weight: 800; font-size: 13px; letter-spacing: .06em;
+    background: var(--accent); color: #140b00; padding: 4px 10px 3px; border-radius: 7px; }
+  .src-badge { font-size: 11px; font-weight: 700; letter-spacing: .08em; padding: 4px 8px; border-radius: 7px;
+    background: rgba(255,255,255,.16); backdrop-filter: blur(8px); color: rgba(255,255,255,.92); }
+  .src-badge.real { background: rgba(255,255,255,.94); color: #111; }
+  .drama-title { pointer-events: auto; display: flex; align-items: baseline; gap: 6px; text-align: left;
+    font-size: 23px; font-weight: 900; line-height: 1.22; letter-spacing: .01em; text-shadow: 0 2px 14px rgba(0,0,0,.65);
+    padding: 2px 0; min-height: 36px; }
+  .drama-title .chev { flex: none; width: 18px; height: 18px; opacity: .85; transform: translateY(3px); }
+  .ep-title { margin-top: 5px; font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,.92); text-shadow: 0 1px 10px rgba(0,0,0,.7); line-height: 1.45; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+  .tag { pointer-events: auto; min-height: 34px; display: inline-flex; align-items: center; gap: 3px;
+    font-size: 12.5px; font-weight: 700; color: #fff; padding: 6px 11px; white-space: nowrap; border-radius: 999px;
+    background: rgba(20,20,24,.52); border: 1px solid rgba(255,255,255,.34); backdrop-filter: blur(10px); }
+  .tag:active { background: var(--accent); color: #140b00; border-color: var(--accent); }
+  .tag.cat { border-color: var(--accent); color: var(--accent); }
+  .tag .hash { opacity: .65; font-weight: 500; }
+
+  /* ---------- fixed chrome ---------- */
+  .chrome { position: absolute; z-index: 10; }
+  #topbar { top: 0; left: 0; right: 0; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 6px;
+    display: flex; align-items: center; gap: 8px; }
+  #tabs { display: flex; gap: 2px; justify-content: space-around; overflow-x: auto; touch-action: pan-x; scrollbar-width: none; flex: 1; padding: 2px; -webkit-overflow-scrolling: touch; }
+  #tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; min-height: 38px; padding: 7px 11px; border-radius: 999px; font-size: 16px; font-weight: 700;
+    color: rgba(255,255,255,.72); text-shadow: 0 1px 8px rgba(0,0,0,.6); position: relative; white-space: nowrap; }
+  .tab.on { color: #fff; font-weight: 900; }
+  .tab.on::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: 1px;
+    width: 22px; height: 3.5px; border-radius: 2px; background: var(--accent); }
+  #libBtn { flex: none; min-height: 38px; display: inline-flex; align-items: center; gap: 5px;
+    font-size: 13.5px; font-weight: 700; padding: 7px 13px; border-radius: 999px;
+    background: rgba(20,20,24,.55); border: 1px solid rgba(255,255,255,.3); backdrop-filter: blur(10px); }
+  #libBtn svg { width: 15px; height: 15px; }
+  #walletBtn { top: calc(56px + env(safe-area-inset-top, 0px)); right: 12px;
+    min-height: 38px; display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13.5px; font-weight: 800; padding: 6px 11px 6px 7px; border-radius: 999px;
+    background: rgba(20,20,24,.55); border: 1px solid rgba(247,183,49,.55); backdrop-filter: blur(10px); }
+  #walletBtn .plus { color: #f7b731; font-weight: 900; font-size: 15px; line-height: 1; }
+  #walletBtn.member { border-color: var(--accent); color: var(--accent); }
+  .coin-disc { display: inline-grid; place-items: center; border-radius: 50%; flex: none;
+    background: radial-gradient(circle at 35% 30%, #ffe9a8, #f7b731 55%, #e08a00);
+    color: #5c3a00; font-weight: 900; box-shadow: inset 0 0 0 2px rgba(92,58,0,.28), 0 2px 8px rgba(0,0,0,.35); }
+  .coin-disc.sm { width: 22px; height: 22px; font-size: 11px; }
+  .coin-disc.lg { width: 56px; height: 56px; font-size: 21px; font-family: Archivo, "Noto Sans SC", sans-serif; }
+  .coin-disc.inf { background: radial-gradient(circle at 35% 30%, #ffd9ec, var(--accent) 60%, #b3003b); color: #fff;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.3), 0 2px 8px rgba(0,0,0,.35); }
+
+  #catPos { top: calc(58px + env(safe-area-inset-top, 0px)); left: 16px; font-size: 12px; font-weight: 700; letter-spacing: .06em;
+    color: rgba(255,255,255,.88); background: rgba(10,10,14,.42); backdrop-filter: blur(8px);
+    padding: 5px 10px; border-radius: 999px; pointer-events: none; }
+  #catPos b { color: var(--accent); }
+
+  /* vertical dots = dramas inside this type */
+  #dots { right: 7px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 7px; pointer-events: none; }
+  #dots i { width: 5px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.4); transition: all .3s; }
+  #dots i.on { height: 20px; background: var(--accent); }
+
+  #rail { right: 10px; bottom: calc(96px + var(--sab)); display: flex; flex-direction: column; gap: 16px; align-items: center; }
+  .rail-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 52px; min-height: 52px; }
+  .rail-btn .disc { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(16,16,20,.5); border: 1px solid rgba(255,255,255,.24); backdrop-filter: blur(10px); transition: transform .15s, background .2s; }
+  .rail-btn:active .disc { transform: scale(.9); }
+  .rail-btn svg { width: 23px; height: 23px; }
+  .rail-btn span { font-size: 11px; font-weight: 700; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+  .rail-btn.liked .disc { background: #ff2e4d; border-color: #ff2e4d; }
+  .rail-btn .epcount { font-family: Archivo, sans-serif; font-weight: 800; font-size: 14px; line-height: 1; }
+
+  /* episode segments */
+  #segs { left: 12px; right: 12px; bottom: calc(6px + var(--sab)); display: flex; gap: 5px; }
+  .seg { flex: 1; height: 34px; display: flex; align-items: center; }
+  .seg .bar { width: 100%; height: 4px; border-radius: 2px; background: rgba(255,255,255,.3); overflow: hidden; position: relative; }
+  .seg .fill { position: absolute; inset: 0; width: 0; background: var(--accent); border-radius: 2px; }
+  .seg.done .fill { width: 100%; background: rgba(255,255,255,.85); }
+
+  /* center play / pause flash + swipe direction label */
+  #flash { position: absolute; z-index: 12; left: 50%; top: 46%; transform: translate(-50%,-50%) scale(.8);
+    width: 78px; height: 78px; border-radius: 50%; background: rgba(8,8,12,.55); backdrop-filter: blur(6px);
+    display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; }
+  #flash.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+  #flash svg { width: 34px; height: 34px; }
+  #dragLabel { position: absolute; z-index: 12; left: 50%; top: calc(140px + env(safe-area-inset-top, 0px)); transform: translateX(-50%);
+    font-size: 13px; font-weight: 900; letter-spacing: .1em; padding: 7px 14px; border-radius: 999px; white-space: nowrap;
+    background: var(--accent); color: #140b00; opacity: 0; pointer-events: none; transition: opacity .15s; }
+  #dragLabel.show { opacity: 1; }
+  #toast { position: absolute; z-index: 30; left: 50%; bottom: calc(190px + var(--sab)); transform: translate(-50%, 8px);
+    max-width: 86%; text-align: center; font-size: 13.5px; font-weight: 700; line-height: 1.5;
+    background: rgba(14,14,18,.88); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(12px);
+    padding: 10px 16px; border-radius: 14px; opacity: 0; pointer-events: none; transition: all .25s; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* onboarding */
+  #onboard { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,.28), rgba(0,0,0,.62) 90%); transition: opacity .4s; }
+  #onboard.gone { opacity: 0; pointer-events: none; }
+  .ob-card { text-align: center; padding: 20px 24px 20px; margin: 0 30px; max-width: 322px; border-radius: 26px;
+    background: rgba(13,13,18,.72); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(18px); }
+  .ob-cross { position: relative; width: 104px; height: 104px; margin: 0 auto 10px; }
+  .ob-cross .c { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 34px; height: 56px;
+    border-radius: 9px; border: 2px solid rgba(255,255,255,.85); }
+  .ob-cross .c::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-38%,-50%);
+    border-left: 9px solid #fff; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+  .ob-cross .a { position: absolute; color: var(--accent); font-size: 19px; font-weight: 900; line-height: 1; }
+  .ob-cross .u { left: 50%; top: 0; transform: translateX(-50%); animation: bobU 1.4s infinite; }
+  .ob-cross .d { left: 50%; bottom: 0; transform: translateX(-50%); animation: bobD 1.4s infinite; }
+  .ob-cross .l { left: 2px; top: 50%; transform: translateY(-50%); animation: bobL 1.4s .2s infinite; }
+  .ob-cross .r { right: 2px; top: 50%; transform: translateY(-50%); animation: bobR 1.4s .2s infinite; }
+  @keyframes bobU { 50% { transform: translate(-50%,-5px); } }
+  @keyframes bobD { 50% { transform: translate(-50%,5px); } }
+  @keyframes bobL { 50% { transform: translate(-5px,-50%); } }
+  @keyframes bobR { 50% { transform: translate(5px,-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ob-cross .a { animation: none; } }
+  .ob-card h2 { margin: 0 0 8px; font-size: 20px; font-weight: 900; }
+  .ob-card p { margin: 0; font-size: 14px; line-height: 1.75; color: rgba(255,255,255,.82); }
+  .ob-card p b { color: #fff; }
+  #startBtn { margin-top: 18px; min-height: 50px; padding: 13px 34px; border-radius: 999px;
+    background: var(--accent); color: #140b00; font-size: 16px; font-weight: 900; letter-spacing: .04em; }
+  #startBtn:active { transform: scale(.96); }
+
+  /* ---------- bottom sheet ---------- */
+  #sheetWrap { position: absolute; inset: 0; z-index: 40; visibility: hidden; }
+  #sheetWrap.open { visibility: visible; }
+  #backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.55); opacity: 0; transition: opacity .3s; }
+  #sheetWrap.open #backdrop { opacity: 1; }
+  #sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 82%; display: flex; flex-direction: column;
+    background: #16161c; border-radius: 24px 24px 0 0; border-top: 1px solid rgba(255,255,255,.12);
+    transform: translateY(103%); transition: transform .38s cubic-bezier(.22,.9,.28,1); }
+  #sheetWrap.open #sheet { transform: translateY(0); }
+  #sheet .grab { width: 40px; height: 4.5px; border-radius: 3px; background: rgba(255,255,255,.28); margin: 10px auto 2px; flex: none; }
+  #sheetBody { overflow-y: auto; padding: 10px 18px calc(22px + var(--sab)); -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+  .sheet-head { display: flex; gap: 14px; }
+  .sheet-head img { width: 82px; height: 112px; object-fit: cover; object-position: center 38%; border-radius: 12px; flex: none; }
+  .sheet-head h3 { margin: 2px 0 6px; font-size: 19px; font-weight: 900; line-height: 1.3; }
+  .sheet-head .meta { font-size: 12.5px; color: rgba(255,255,255,.6); line-height: 1.6; }
+  .sheet-head .meta .real { color: var(--accent); font-weight: 700; }
+  .syn { margin: 14px 0 4px; font-size: 14px; line-height: 1.75; color: rgba(255,255,255,.82); }
+  .sheet-sec { margin: 20px 0 11px; font-size: 13px; font-weight: 900; letter-spacing: .12em; color: rgba(255,255,255,.55);
+    display: flex; align-items: center; gap: 10px; }
+  .sheet-sec::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,.1); }
+  .ep-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  .ep-cell { min-height: 54px; border-radius: 13px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.09);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 7px 4px; }
+  .ep-cell .n { font-family: Archivo, sans-serif; font-weight: 800; font-size: 16px; }
+  .ep-cell .t { font-size: 10px; color: rgba(255,255,255,.55); letter-spacing: .04em; }
+  .ep-cell.on { background: var(--accent); border-color: var(--accent); color: #140b00; }
+  .ep-cell.on .t { color: rgba(20,11,0,.65); font-weight: 700; }
+  .ep-list { display: flex; flex-direction: column; }
+  .ep-row { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 8px 6px; text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,.07); font-size: 14px; }
+  .ep-row .n { font-family: Archivo, sans-serif; font-weight: 800; font-size: 13px; color: rgba(255,255,255,.5); width: 38px; flex: none; }
+  .ep-row .tt { flex: 1; line-height: 1.45; }
+  .ep-row.on .tt { color: var(--accent); font-weight: 700; }
+  .ep-row .now { font-size: 11px; font-weight: 900; color: #140b00; background: var(--accent); padding: 3px 8px; border-radius: 6px; flex: none; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+  .card { text-align: left; }
+  .card .ph { position: relative; border-radius: 13px; overflow: hidden; }
+  .card img { width: 100%; aspect-ratio: 3/4.1; object-fit: cover; object-position: center 38%; }
+  .card .ph .cnt { position: absolute; right: 6px; bottom: 6px; font-size: 10.5px; font-weight: 700;
+    background: rgba(0,0,0,.68); padding: 3px 7px; border-radius: 6px; }
+  .card.on .ph { outline: 2.5px solid var(--accent); outline-offset: -2.5px; }
+  .card .nm { margin-top: 7px; font-size: 13px; font-weight: 700; line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .tg { margin-top: 3px; font-size: 11px; color: rgba(255,255,255,.5); }
+  .sheet-title { font-size: 20px; font-weight: 900; margin: 4px 0 4px; }
+  .sheet-sub { font-size: 13px; color: rgba(255,255,255,.6); line-height: 1.7; margin: 0 0 6px; }
+  .sheet-sub b { color: var(--accent); }
+  .sheet-note { margin-top: 22px; font-size: 12px; line-height: 1.75; color: rgba(255,255,255,.45);
+    background: rgba(255,255,255,.05); border-radius: 12px; padding: 12px 14px; }
+
+  .seg.locked .bar { background: repeating-linear-gradient(45deg, rgba(255,255,255,.4) 0 4px, rgba(255,255,255,.08) 4px 8px); }
+  .price-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; letter-spacing: .04em;
+    padding: 4px 9px; border-radius: 7px; background: rgba(247,183,49,.92); color: #3d2700; }
+  .price-badge svg { width: 11px; height: 11px; }
+  .price-badge.free { background: rgba(18,196,139,.92); color: #03231a; }
+  .price-badge.open { background: rgba(255,255,255,.2); color: #fff; backdrop-filter: blur(8px); }
+
+  /* ---------- locked episode paywall ---------- */
+  #phone.locked #curPoster img.poster { filter: blur(7px) brightness(.62); transform: scale(1.06); }
+  #lockOverlay { position: absolute; inset: 0; z-index: 6; display: none; place-items: center;
+    padding: 20px 20px 118px; pointer-events: none; }
+  #lockOverlay.show { display: grid; }
+  #lockOverlay.show .lock-card { animation: lockPop .32s cubic-bezier(.22,.9,.28,1); }
+  @keyframes lockPop { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+  @media (prefers-reduced-motion: reduce) { #lockOverlay.show .lock-card { animation: none; } }
+  .lock-card { pointer-events: auto; width: min(320px, 82%); text-align: center; padding: 24px 22px 20px; border-radius: 26px;
+    background: rgba(13,13,18,.8); border: 1px solid rgba(255,255,255,.17); backdrop-filter: blur(18px);
+    box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+  .lock-disc { width: 58px; height: 58px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, #ffe9a8, #f7b731 58%, #e08a00); color: #4a2f00;
+    box-shadow: 0 8px 24px rgba(247,183,49,.35); }
+  .lock-disc svg { width: 27px; height: 27px; }
+  .lock-card h3 { margin: 0 0 7px; font-size: 19px; font-weight: 900; line-height: 1.35; }
+  .lock-card p { margin: 0 0 17px; font-size: 13.5px; line-height: 1.7; color: rgba(255,255,255,.78); }
+  .lock-card p b { color: #f7b731; }
+  #unlockBtn { width: 100%; min-height: 52px; border-radius: 999px; background: var(--accent); color: #140b00;
+    font-size: 16px; font-weight: 900; letter-spacing: .02em; }
+  #unlockBtn:active { transform: scale(.97); }
+  #lockRechargeBtn { width: 100%; min-height: 48px; margin-top: 10px; border-radius: 999px;
+    background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.26); font-size: 14.5px; font-weight: 800; }
+  #lockRechargeBtn:active { transform: scale(.97); }
+  #lockBal { margin-top: 13px; font-size: 12.5px; color: rgba(255,255,255,.6); }
+  #lockBal b { color: #f7b731; }
+
+  /* ---------- pricing sheet ---------- */
+  .wallet-line { display: flex; align-items: center; gap: 9px; margin: 14px 0 4px; padding: 13px 15px; border-radius: 15px;
+    background: rgba(247,183,49,.1); border: 1px solid rgba(247,183,49,.32); font-size: 14px; font-weight: 700; }
+  .wallet-line .grow { flex: 1; line-height: 1.5; }
+  .wallet-line small { display: block; font-size: 12px; font-weight: 500; color: rgba(255,255,255,.62); }
+  .wallet-line b { color: #f7b731; font-family: Archivo, "Noto Sans SC", sans-serif; font-size: 17px; }
+  .price-list { display: flex; flex-direction: column; gap: 11px; margin-top: 14px; }
+  .price-card { display: flex; align-items: center; gap: 14px; padding: 16px 15px; border-radius: 19px;
+    background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.11); }
+  .price-card.hot { background: rgba(255,138,0,.13); background: color-mix(in srgb, var(--accent) 15%, transparent);
+    border-color: rgba(255,255,255,.2); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+  .price-card .mid { flex: 1; min-width: 0; }
+  .price-card .nm { font-size: 16.5px; font-weight: 900; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .price-card .hot-tag { font-size: 10.5px; font-weight: 900; letter-spacing: .06em; padding: 3px 8px; border-radius: 6px;
+    background: var(--accent); color: #140b00; }
+  .price-card .ds { margin-top: 4px; font-size: 12.5px; line-height: 1.6; color: rgba(255,255,255,.66); }
+  .price-card .ds b { color: #f7b731; }
+  .price-card .buy-col { flex: none; text-align: right; }
+  .price-card .amt { font-family: Archivo, "Noto Sans SC", sans-serif; font-weight: 800; font-size: 21px; line-height: 1.1; }
+  .price-card .amt small { font-size: 12px; font-weight: 600; color: rgba(255,255,255,.6); }
+  .buy-btn { margin-top: 9px; min-width: 86px; min-height: 42px; padding: 10px 16px; border-radius: 999px;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); font-size: 14.5px; font-weight: 900; }
+  .price-card.hot .buy-btn, .buy-btn.primary { background: var(--accent); border-color: var(--accent); color: #140b00; }
+  .buy-btn:active { transform: scale(.96); }
+  .buy-btn[disabled] { opacity: .45; pointer-events: none; }
+  .reset-link { display: block; margin: 18px auto 0; min-height: 38px; padding: 8px 14px; font-size: 12.5px;
+    color: rgba(255,255,255,.5); text-decoration: underline; text-underline-offset: 3px; }
+  .ep-cell .t.locked { color: #f7b731; font-weight: 800; }
+  .ep-cell .t.free { color: #2ee6a8; font-weight: 800; }
+  .ep-cell.on .t.locked, .ep-cell.on .t.free { color: rgba(20,11,0,.7); }
+  .ep-row .chip { flex: none; font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 6px; }
+  .ep-row .chip.lock { background: rgba(247,183,49,.16); color: #f7b731; border: 1px solid rgba(247,183,49,.45); }
+  .ep-row .chip.free { background: rgba(18,196,139,.16); color: #2ee6a8; border: 1px solid rgba(18,196,139,.45); }
+  .ep-row .chip.open { background: rgba(255,255,255,.1); color: rgba(255,255,255,.75); }
+  @media (max-width: 380px) {
+    .coin-disc.lg { width: 48px; height: 48px; font-size: 18px; }
+    .price-card { gap: 11px; padding: 14px 12px; }
+    .buy-btn { min-width: 76px; padding: 10px 12px; }
+    .price-card .amt { font-size: 19px; }
+  }
+
+  /* ---------- desktop side panel ---------- */
+  #panel { display: none; }
+  @media (min-width: 1020px) {
+    #phone { width: min(412px, 44vw); height: min(880px, calc(100dvh - 40px)); border-radius: 44px;
+      border: 1px solid rgba(255,255,255,.22); box-shadow: 0 40px 100px rgba(0,0,0,.65), 0 0 0 9px #101014, 0 0 0 10px rgba(255,255,255,.14);
+      --sab: 12px; }
+    #panel { display: block; width: 384px; max-height: calc(100dvh - 48px); overflow-y: auto; scrollbar-width: none; padding: 8px 4px; }
+    #panel::-webkit-scrollbar { display: none; }
+    #panel h1 { font-size: 33px; font-weight: 900; line-height: 1.28; margin: 0 0 12px; letter-spacing: .01em; }
+    #panel h1 em { font-style: normal; color: var(--pacc, #ff8a00); transition: color .4s; }
+    #panel .lede { font-size: 15px; line-height: 1.85; color: rgba(245,243,239,.78); margin: 0 0 26px; }
+    .gesture { display: flex; gap: 16px; padding: 16px 18px; border-radius: 18px; margin-bottom: 11px;
+      background: rgba(18,18,24,.66); border: 1px solid rgba(255,255,255,.11); backdrop-filter: blur(14px); }
+    .gesture .keys { flex: none; display: flex; flex-direction: column; gap: 5px; align-items: center; justify-content: center; }
+    .gesture .keys.row { flex-direction: row; }
+    .gesture .k { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 15px; font-weight: 900;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-bottom-width: 3px; }
+    .gesture h3 { margin: 1px 0 4px; font-size: 16px; font-weight: 900; }
+    .gesture p { margin: 0; font-size: 13.5px; line-height: 1.7; color: rgba(245,243,239,.68); }
+    #nowBox { margin: 24px 0 14px; padding: 16px 18px; border-radius: 18px; background: rgba(18,18,24,.66);
+      border: 1px solid rgba(255,255,255,.11); backdrop-filter: blur(14px); }
+    #nowBox .lb { font-size: 11px; font-weight: 900; letter-spacing: .18em; color: rgba(255,255,255,.5); margin-bottom: 8px; }
+    #nowBox .st { font-size: 16px; font-weight: 900; line-height: 1.55; }
+    #nowBox .st small { display: block; font-size: 13px; font-weight: 500; color: rgba(245,243,239,.65); margin-top: 3px; }
+    .pad { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 14px; }
+    .pad button { min-height: 46px; border-radius: 13px; font-size: 14px; font-weight: 700;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); }
+    .pad button:hover { background: rgba(255,255,255,.15); }
+    .pad button:active { transform: scale(.97); }
+    #panel .fine { margin-top: 22px; font-size: 12.5px; line-height: 1.85; color: rgba(245,243,239,.55); }
+    #panel .fine b { color: rgba(245,243,239,.85); }
+    #priceBox { margin: 14px 0; padding: 16px 18px; border-radius: 18px; background: rgba(18,18,24,.66);
+      border: 1px solid rgba(247,183,49,.35); backdrop-filter: blur(14px); }
+    #priceBox .lb { font-size: 11px; font-weight: 900; letter-spacing: .18em; color: rgba(255,255,255,.5); margin-bottom: 6px; }
+    #priceBox .wallet-status { font-size: 14px; font-weight: 800; margin-bottom: 12px; }
+    #priceBox .wallet-status b { color: #f7b731; }
+    .tier { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid rgba(255,255,255,.09); }
+    .tier .coin-disc { width: 38px; height: 38px; font-size: 15px; }
+    .tier .grow { flex: 1; }
+    .tier .nm { font-size: 15px; font-weight: 900; }
+    .tier .ds { font-size: 12.5px; color: rgba(245,243,239,.62); margin-top: 2px; line-height: 1.55; }
+    .tier .amt { font-family: Archivo, sans-serif; font-weight: 800; font-size: 18px; }
+    .tier .amt small { font-size: 11.5px; color: rgba(245,243,239,.6); }
+    #priceBox .pad { margin-top: 12px; }
+    #priceBox .pad button.primary { background: var(--pacc, #ff8a00); border-color: var(--pacc, #ff8a00); color: #140b00; font-weight: 900; }
+  }
+
+  /* ---------- language switcher + multilingual type ---------- */
+  body { font-family: Archivo, "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", -apple-system, "PingFang SC", sans-serif; }
+  body[data-lang="ja"] { font-family: Archivo, "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", -apple-system, sans-serif; }
+  body[data-lang="ko"] { font-family: Archivo, "Noto Sans KR", "Noto Sans SC", "Noto Sans JP", -apple-system, sans-serif; }
+  #topbar { gap: 6px; }
+  #langBtn { flex: none; min-height: 38px; display: inline-flex; align-items: center; gap: 5px;
+    font-size: 13px; font-weight: 800; padding: 7px 11px; border-radius: 999px;
+    background: rgba(20,20,24,.55); border: 1px solid rgba(255,255,255,.3); backdrop-filter: blur(10px); }
+  #langBtn svg { width: 15px; height: 15px; flex: none; }
+  #libBtn { padding: 7px 11px; }
+  .tab { font-size: 15px; padding: 7px 9px; }
+  .ep-title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .lang-list { display: flex; flex-direction: column; gap: 9px; margin-top: 14px; }
+  .lang-row { display: flex; align-items: center; justify-content: space-between; min-height: 56px;
+    padding: 14px 16px; border-radius: 16px; text-align: left; font-size: 16px; font-weight: 800;
+    background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.11); }
+  .lang-row.on { border-color: var(--accent); color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .lang-check { font-size: 18px; font-weight: 900; }
+
+  /* ---------- viewers banner: watched / watching now ---------- */
+  #viewers { z-index: 21; top: calc(96px + env(safe-area-inset-top, 0px)); left: 16px;
+    display: inline-flex; align-items: center; gap: 7px; max-width: calc(100% - 32px);
+    padding: 6px 12px 6px 10px; border-radius: 999px; pointer-events: none; white-space: nowrap;
+    background: rgba(10,10,14,.5); border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(10px);
+    font-size: 12px; font-weight: 600; color: rgba(255,255,255,.88); text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+  #viewers b { font-family: Archivo, "Noto Sans SC", sans-serif; font-weight: 800; color: #fff;
+    font-variant-numeric: tabular-nums; }
+  #viewers svg { width: 15px; height: 15px; flex: none; opacity: .9; }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: #2ee6a8;
+    box-shadow: 0 0 0 0 rgba(46,230,168,.55); animation: livePulse 1.8s ease-out infinite; }
+  @keyframes livePulse { 70% { box-shadow: 0 0 0 7px rgba(46,230,168,0); } 100% { box-shadow: 0 0 0 0 rgba(46,230,168,0); } }
+  @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+  @media (max-width: 380px) { #viewers { font-size: 11.5px; left: 12px; } }
+  @media (max-width: 380px) {
+    #langBtn, #libBtn { padding: 7px 9px; font-size: 12.5px; }
+    .tab { font-size: 14px; padding: 7px 7px; }
+  }
+
+  /* ---------- YouTube source chip + player fallback ---------- */
+  #ytLink { z-index: 21; top: calc(132px + env(safe-area-inset-top, 0px)); left: 16px;
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px;
+    background: rgba(10,10,14,.5); border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(10px);
+    font-size: 12px; font-weight: 700; color: rgba(255,255,255,.9); text-decoration: none; }
+  #ytLink .yt-tri { width: 0; height: 0; border-left: 8px solid #ff0033;
+    border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+  #ytFallback { position: absolute; z-index: 24; left: 50%; top: calc(176px + env(safe-area-inset-top, 0px));
+    transform: translateX(-50%); width: min(324px, 86%); display: none; text-align: center;
+    padding: 20px 20px 16px; border-radius: 24px; background: rgba(13,13,18,.86);
+    border: 1px solid rgba(255,255,255,.17); backdrop-filter: blur(18px);
+    box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+  #ytFallback.show { display: block; animation: lockPop .32s cubic-bezier(.22,.9,.28,1); }
+  @media (prefers-reduced-motion: reduce) { #ytFallback.show { animation: none; } }
+  #ytFallback h3 { margin: 0 0 7px; font-size: 17px; font-weight: 900; line-height: 1.35; }
+  #ytFallback p { margin: 0 0 15px; font-size: 13px; line-height: 1.65; color: rgba(255,255,255,.76); }
+  #ytRetryBtn { width: 100%; min-height: 50px; border-radius: 999px; background: var(--accent);
+    color: #140b00; font-size: 15.5px; font-weight: 900; }
+  #ytWatchBtn { display: flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 48px; margin-top: 10px; border-radius: 999px; text-decoration: none; color: #fff;
+    background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.26);
+    font-size: 14.5px; font-weight: 800; }
+  #ytRetryBtn:active, #ytWatchBtn:active { transform: scale(.97); }
+  #ytFallbackClose { margin-top: 8px; min-height: 36px; padding: 6px 14px; font-size: 12.5px;
+    color: rgba(255,255,255,.55); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- VIP benefits + prompt pack ---------- */
+  .lock-card { max-height: calc(100dvh - 210px); overflow-y: auto; scrollbar-width: none; }
+  .lock-card::-webkit-scrollbar { display: none; }
+  #unlockBtn, #lockRechargeBtn { display: flex; align-items: center; justify-content: center; text-decoration: none;
+    padding: 8px 16px; text-align: center; line-height: 1.35; }
+  .lock-card { padding: 18px 20px 14px; }
+  .lock-disc { width: 46px; height: 46px; margin-bottom: 9px; }
+  .lock-card p { margin-bottom: 13px; }
+  #unlockBtn { min-height: 48px; } #lockRechargeBtn { min-height: 44px; }
+  .vip-list li { padding-top: 3px; padding-bottom: 3px; }
+  .vip-list li::before { top: 3px; }
+  .vip-title { margin: 16px 0 8px; font-size: 12px; font-weight: 900; letter-spacing: .14em;
+    color: var(--accent); text-align: left; }
+  .vip-list { margin: 0; padding: 0; list-style: none; text-align: left; }
+  .vip-list li { position: relative; padding: 5px 0 5px 24px; font-size: 13px; line-height: 1.55;
+    color: rgba(255,255,255,.86); }
+  .vip-list li::before { content: "✓"; position: absolute; left: 2px; top: 5px; font-weight: 900; color: #2ee6a8; }
+  .claim-link { display: inline-block; margin-top: 12px; min-height: 38px; padding: 8px 6px;
+    font-size: 13px; font-weight: 700; color: rgba(255,255,255,.72);
+    text-decoration: underline; text-underline-offset: 3px; }
+  .cta-link { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px;
+    margin-top: 18px; border-radius: 999px; background: var(--accent); color: #140b00;
+    font-size: 15.5px; font-weight: 900; text-decoration: none; }
+  .cta-link:active { transform: scale(.97); }
+  .sheet .claim-link, #sheetBody .claim-link { display: block; text-align: center; }
+  a.buy-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: #fff; }
+  .price-card.hot a.buy-btn { color: #140b00; }
+  #promptBtn .disc { border-color: rgba(247,183,49,.75); background: rgba(61,39,0,.55); color: #f7b731; }
+  #promptBtn span:last-child { color: #f7b731; }
+</style>
 </head>
-<body>
+<body data-lang="zh">
+<div id="ambient"></div>
+<div id="app">
 
-<!-- ============================================================
-     BRAND: promptkami （提示词之神）
-     ============================================================ -->
-<header class="site-header">
-  <a class="brand" href="#top"><span class="seal" aria-hidden="true">神</span>promptkami</a>
-  <nav class="site-nav">
-    <a href="#drop" data-i18n="nav_drop">Today's Drop</a>
-    <a href="#pack-library" data-i18n="nav_pricing">Pricing</a>
-    <a href="#faq" data-i18n="nav_faq">FAQ</a>
-    <a href="#downloads" data-i18n="nav_downloads">Downloads</a>
-  </nav>
-  <label class="lang-wrap">
-    <span class="lang-label" data-i18n="lang_label">Language</span>
-    <select id="langSwitcher" aria-label="language">
-      <option value="en">English</option>
-      <option value="zh">简体中文</option>
-      <option value="ja">日本語</option>
-      <option value="es">Español (MX)</option>
-    </select>
-  </label>
-</header>
+  <div id="phone">
+    <div class="layer" id="curPoster"></div>
+    <div class="layer" id="nextPoster"></div>
+    <div id="playerWrap"><div id="yt"></div></div>
+    <div id="videoShade"></div>
+    <div class="info" id="curInfo"></div>
+    <div class="info" id="nextInfo"></div>
 
-<main id="top">
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-inner">
-      <img class="hero-logo" src="logo.webp" alt="promptkami">
-      <span class="pill" data-i18n="hero_badge">A new film every two days</span>
-      <h1 data-i18n="hero_title">One story. One creative exercise. Every two days.</h1>
-      <p class="lede" data-i18n="hero_sub">We test AI prompts so you don't have to. Grab today's drop, paste it into your favorite AI tool, and get the exact effect you saw in the video.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary" href="#drop" data-i18n="hero_cta_free">Get today's free pack</a>
-        <a class="btn btn-ghost" href="#pack-library" data-i18n="hero_cta_pricing">See pricing</a>
-        <a class="btn btn-ghost" href="#downloads" data-i18n="hero_cta_download">Download my packs</a>
+    <div class="chrome" id="topbar">
+      <nav id="tabs"></nav>
+      <button id="langBtn" type="button" aria-label="Language / 语言">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg>
+        <span id="langLb">中文</span>
+      </button>
+      <button id="libBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></svg>
+        <span id="libLb">剧库</span>
+      </button>
+    </div>
+    <button class="chrome" id="walletBtn" type="button"></button>
+    <div id="lockOverlay">
+      <div class="lock-card">
+        <div class="lock-disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" fill="currentColor" stroke="none"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg></div>
+        <h3 id="lockTitle"></h3>
+        <p id="lockDesc"></p>
+        <a id="unlockBtn" href="#" target="_blank" rel="noopener"></a>
+        <a id="lockRechargeBtn" href="https://buy.stripe.com/3cI3cu48v7Y5aOv7E6f7i05" target="_blank" rel="noopener"></a>
+        <div class="vip-title" id="lockVipTitle"></div>
+        <ul class="vip-list" id="lockVipList"></ul>
+        <div id="lockBal"></div>
+        <a class="claim-link" id="lockClaim" href="legacy.html#downloads" target="_blank" rel="noopener"></a>
       </div>
     </div>
-    <div class="hero-glow" aria-hidden="true"></div>
-  </section>
 
-<section id="drop" class="section drop">
- <div class="section-head"><span class="kicker" data-i18n="new040_label">Published Dec 16 · #40</span><h2 data-i18n="new040_title">A Kitchen Flirtation Meets a Firm Boundary.</h2><p class="effect" data-i18n="new040_desc">An uncomfortable kitchen advance meets a clear refusal. Study the staging, the reaction and the shift in tone.</p></div>
- <div class="drop-card"><div class="preview"><iframe src="https://www.youtube.com/embed/er6d5BbYFqs" title="A Kitchen Flirtation Meets a Firm Boundary. — PromptKami AI fiction" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><div class="drop-info"><h3 data-i18n="new_drop_starter">Try a free English scene exercise</h3><p data-i18n="new_drop_language">AI-generated fiction. Chinese dialogue and source-language captions are retained; English packaging is not a dialogue translation.</p><a class="btn btn-primary" href="downloads/samples/kitchen-boundary-starter.md" download data-i18n="new_drop_download">Download free starter</a><p class="fine" data-i18n="new_drop_pending">The free starter is a new scene-planning exercise, not the full original Chinese guide. The full guide is not available to purchase for this drop yet.</p></div></div>
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <!-- PREVIOUS AVAILABLE PACK -->
-  
-
-  <!-- ARCHIVE GRID -->
-  <section id="pack-library" class="section archive">
-    <div class="section-head">
-      <h2 data-i18n="archive_title">Full prompt-pack library</h2>
-      <p data-i18n="archive_sub">Revisit past videos and the guides currently available.</p>
+    <div class="chrome" id="catPos"></div>
+    <div class="chrome" id="viewers">
+      <span class="live-dot"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>
+      <span id="viewersText"></span>
     </div>
-    <div class="catalog-toolbar"><label for="catalog-search" data-i18n="catalog_search_label">Find a prompt pack</label><input id="catalog-search" type="search" data-i18n-ph="catalog_search" placeholder="Search stories, styles and effects"><div class="catalog-filters" role="group" data-i18n-aria="catalog_filter_label" aria-label="Filter packs by category"><button type="button" class="catalog-filter" data-filter="all" aria-pressed="true">All</button><button type="button" class="catalog-filter catalog-filter-premium" data-filter="premium" aria-pressed="false">✦ Premium</button><button type="button" class="catalog-filter" data-filter="romance" aria-pressed="false">Romance</button><button type="button" class="catalog-filter" data-filter="historical" aria-pressed="false">Historical</button><button type="button" class="catalog-filter" data-filter="modern" aria-pressed="false">Modern</button><button type="button" class="catalog-filter" data-filter="action" aria-pressed="false">Action</button><button type="button" class="catalog-filter" data-filter="animation" aria-pressed="false">Animation</button><button type="button" class="catalog-filter" data-filter="scene" aria-pressed="false">Scenes & Architecture</button><button type="button" class="catalog-filter" data-filter="design" aria-pressed="false">Visual Design</button><button type="button" class="catalog-filter" data-filter="fantasy" aria-pressed="false">Fantasy</button></div><button type="button" class="catalog-reset" id="catalog-reset" data-i18n="catalog_reset">Clear filters and search</button><p id="catalog-count" aria-live="polite"></p><p id="catalog-empty" data-i18n="catalog_empty" hidden>No matching packs. Try another category or clear your search.</p></div>
-<div class="card-grid">
-<article class="pack-card pack-card-premium" id="premium-095" data-tier="premium" data-tags="premium romance historical fantasy" data-inclusions="40-shot English reconstruction guide: character and scene prompts, 13 video segments, continuity notes, editing instructions and an English subtitle block. Original preview retains Chinese dialogue and captions. Referenced images, audio and generated project files are not included."><a class="preview-link" href="videos/premium095.mp4" target="_blank" rel="noopener"><div class="preview"><img src="images/premium095.jpg" alt="Faked Death. Same Husband." loading="lazy"><span class="premium-badge">✦ PREMIUM</span></div></a><div class="pack-body"><h3>Faked Death. Same Husband.</h3><p>A goddess fakes her death to escape her mortal marriage. In heaven, the Crown Prince looks very familiar. Part 1 of the Faked Death series.</p><div class="pack-foot"><span class="price" data-price="premium">$4.99</span></div></div></article>
-<article class="pack-card pack-card-premium" id="premium-096" data-tier="premium" data-tags="premium romance historical fantasy" data-inclusions="51-shot English reconstruction guide: character and scene prompts, 16 video segments, continuity notes, editing instructions and an English subtitle block. Original preview retains Chinese dialogue and captions. Referenced images, audio and generated project files are not included."><a class="preview-link" href="videos/premium096.mp4" target="_blank" rel="noopener"><div class="preview"><img src="images/premium096.jpg" alt="My Ex. My New Love. His Mother?!" loading="lazy"><span class="premium-badge">✦ PREMIUM</span></div></a><div class="pack-body"><h3>My Ex. My New Love. His Mother?!</h3><p>A new suitor catches her, her ex returns on his knees, and the supposed mistress changes everything. Part 2 of the Faked Death series.</p><div class="pack-foot"><span class="price" data-price="premium">$4.99</span></div></div></article>
-<article class="pack-card" data-tags="modern comedy drama" id="drop-039-preview"><a class="preview-link" href="https://youtube.com/shorts/45EFtoRgRso" target="_blank" rel="noopener"><div class="preview"><img src="images/drop039-cover.jpg" alt="The School Called. The Couple Had Questions." loading="lazy"><span class="play-badge" aria-hidden="true">▶</span></div></a><div class="pack-body"><h3>The School Called. The Couple Had Questions.</h3><p>A school call and a couple's comic detour. Source-language dialogue retained; full-guide delivery pending.</p><div class="pack-foot"><span class="price" data-price="single"></span><span class="catalog-status" data-i18n="catalog_preparing">Full pack · preparing delivery</span></div></div></article>
-<article class="pack-card" data-tags="romance modern comedy" id="drop-038-preview"><a class="preview-link" href="https://youtube.com/shorts/VuCIX8hPs9o" target="_blank" rel="noopener"><div class="preview"><img src="images/drop038-cover.jpg" alt="The Loan Request Changed the Mood." loading="lazy"><span class="play-badge" aria-hidden="true">▶</span></div></a><div class="pack-body"><h3>The Loan Request Changed the Mood.</h3><p>A money request interrupts a couple; source-language dialogue is retained. Full-guide delivery pending.</p><div class="pack-foot"><span class="price" data-price="single"></span><span class="catalog-status" data-i18n="catalog_preparing">Full pack · preparing delivery</span></div></div></article>
-<article class="pack-card" data-tags="romance modern comedy" id="drop-037-preview"><a class="preview-link" href="https://youtube.com/shorts/9mt1bHB5Vg8" target="_blank" rel="noopener"><div class="preview"><img src="images/drop037-cover.jpg" alt="He Heard His Own Name." loading="lazy"><span class="play-badge" aria-hidden="true">▶</span></div></a><div class="pack-body"><h3>He Heard His Own Name.</h3><p>A borrowed name brings its owner into an awkward scene. AI-generated fiction; full-guide delivery pending.</p><div class="pack-foot"><span class="price" data-price="single"></span><span class="catalog-status" data-i18n="catalog_preparing">Full pack · preparing delivery</span></div></div></article>
-<article class="pack-card" data-tags="romance historical" id="drop-036-preview"><a class="preview-link" href="https://youtube.com/shorts/pxcwzYj22Vk" target="_blank" rel="noopener"><div class="preview"><img src="images/drop036-cover.jpg" alt="Their Exit Plan Backfired." loading="lazy"><span class="play-badge" aria-hidden="true">▶</span></div></a><div class="pack-body"><h3>Their Exit Plan Backfired.</h3><p>Two wives try to turn pressure for new partners into an escape plan. AI fiction; reconstruction guide delivery pending.</p><div class="pack-foot"><span class="price" data-price="single"></span><span class="catalog-status" data-i18n="catalog_preparing">Full pack · preparing delivery</span></div></div></article>
-<article class="pack-card" data-tags="romance historical" id="drop-035-preview"><a class="preview-link" href="https://youtube.com/shorts/NasLtAqmRSc" target="_blank" rel="noopener"><div class="preview"><img src="images/drop035-cover.jpg" alt="A Dog Took the Bridal Ball." loading="lazy"><span class="play-badge" aria-hidden="true">▶</span></div></a><div class="pack-body"><h3>A Dog Took the Bridal Ball.</h3><p>A bridal-ball detour leads to an unexpected suitor. AI fiction with source-language dialogue retained; reconstruction guide delivery pending.</p><div class="pack-foot"><span class="price" data-price="single"></span><span class="catalog-status" data-i18n="catalog_preparing">Full pack · preparing delivery</span></div></div></article>
-<article class="pack-card" data-tags="romance modern" id="drop-034-preview"><a class="preview-link" href="https://youtube.com/shorts/BuNnrJBkEPg" target="_blank" rel="noopener"><div class="preview"><img src="images/drop034-cover.jpg" alt="The Screen Gave It Away." loading="lazy"><span class="play-badge" aria-hidden="true">▶</span></div></a><div class="pack-body"><h3 data-i18n="new034_title">The Screen Gave It Away.</h3><p>A fake-date arrangement, a formal party and a screen-casting mistake. Full Chinese production guide delivery is still being verified.</p><div class="pack-foot"><span class="price" data-price="single"></span><span class="catalog-status" data-i18n="catalog_preparing">Full pack · preparing delivery</span></div></div></article>
-
-<article class="pack-card" data-tags="romance modern" id="drop-033-preview"><div class="preview"><img src="images/drop033-cover.jpg" alt="He Ruined Every Date." loading="lazy"></div><div class="pack-body"><p class="catalog-label" data-i18n="catalog_full">COMPLETE PROMPT PACK</p><h3 data-i18n="new033_title">He Ruined Every Date.</h3><p data-i18n="new033_desc">Every blind date had the same problem: him. Then she returned the favor.</p><p class="fine" data-i18n="catalog_language">See each pack for its source language and included files.</p><div class="pack-foot"><span class="price" data-price="single"></span><span class="catalog-status" data-i18n="catalog_preparing">Full pack · preparing delivery</span></div></div></article>
-<span class="catalog-alias" id="drop-017-preview"></span>
-<span class="catalog-alias" id="drop-014-preview"></span>
-<span class="catalog-alias" id="drop-010-preview"></span>
-<span class="catalog-alias" id="drop-002-preview"></span>
-<span class="catalog-alias" id="drop-001-preview"></span>
-<article class="pack-card" data-tags="romance historical" id="drop-032-preview"><div class="preview"><img src="images/drop032-jealousy.webp" alt="Her Fiancé Saw Everything." loading="lazy"></div><div class="pack-body"><p class="catalog-label" data-i18n="catalog_full">COMPLETE PROMPT PACK</p><h3 data-i18n="current32_title">Her Fiancé Saw Everything.</h3><p data-i18n="current32_desc">One misunderstanding. Two men. The third wheel has nowhere to hide.</p><p class="fine" data-i18n="catalog_language">See each pack for its source language and included files.</p><div class="pack-foot"><span class="price" data-price="single"></span><span class="catalog-status" data-i18n="catalog_preparing">Full pack · preparing delivery</span></div></div></article>
-<article class="pack-card" data-tags="romance modern" id="drop-031-preview"><div class="preview"><img src="https://i.ytimg.com/vi/xDU5wKNWyy8/hqdefault.jpg" alt="Second Life. New Choice." loading="lazy"></div><div class="pack-body"><p class="catalog-label" data-i18n="catalog_full">COMPLETE PROMPT PACK</p><h3 data-i18n="current31_title">Second Life. New Choice.</h3><p data-i18n="current31_desc">The same classroom. Memories of another life. This time, she refuses to chase him.</p><p class="fine" data-i18n="catalog_language">See each pack for its source language and included files.</p><div class="pack-foot"><span class="price" data-price="single"></span><span class="catalog-status" data-i18n="catalog_preparing">Full pack · preparing delivery</span></div></div></article>
-<article class="pack-card" data-tags="romance historical" id="drop-030-preview"><div class="preview"><img src="https://i.ytimg.com/vi/-ZqABx7X8JQ/hqdefault.jpg" alt="The Masks Came Off." loading="lazy"></div><div class="pack-body"><p class="catalog-label" data-i18n="catalog_full">COMPLETE PROMPT PACK</p><h3 data-i18n="current30_title">The Masks Came Off.</h3><p data-i18n="current30_desc">Two runaway brides. Two masked strangers. No safe place to gossip.</p><p class="fine" data-i18n="catalog_language">See each pack for its source language and included files.</p><div class="pack-foot"><span class="price" data-price="single"></span><span class="catalog-status" data-i18n="catalog_preparing">Full pack · preparing delivery</span></div></div></article>
-<span class="catalog-alias" id="available-drop"></span>
-      <article class="pack-card pack-card-premium" data-tags="premium romance historical" id="drop-028">
-        <a class="preview-link" href="https://youtube.com/shorts/2P7UGzTGBWs" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="Too Handsome to Be a Trap"><img src="images/card-shuaige.webp" alt="Too Handsome to Be a Trap" loading="lazy"><span class="premium-badge"><span aria-hidden="true">✦</span> PREMIUM</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body"><p class="premium-eyebrow">THE PREMIUM COLLECTION</p><h3 data-i18n="dl_pack27_title">Too Handsome to Be a Trap</h3><p data-i18n="dl_pack27_desc">A 67-shot historical-romance workflow, a prison confession and a signature twist.</p><p class="premium-included"><span aria-hidden="true">✓</span> Included with membership</p><div class="pack-foot premium-foot"><div class="premium-price"><span class="price" data-price="premium">$4.99</span><span class="premium-price-note">one-time · full pack</span></div><details class="premium-details"><summary>Explore Premium</summary><div class="premium-details-body"><strong>67-shot complete workflow</strong><p>Original Chinese production guide with character references, image prompts, motion directions and editing notes.</p><p>Included for all monthly members, including existing members on their original rate.</p><a class="btn btn-small" href="#downloads">Member downloads</a><a class="btn btn-small" href="https://buy.stripe.com/9B64gy48vbah5ub7E6f7i04?client_reference_id=drop-028" target="_blank" rel="noopener">Buy Premium — $4.99</a></div></details></div></div></article>
-
-      <article class="pack-card" data-tags="romance historical fantasy" id="pack-cXKobVRRooo">
-        <a class="preview-link" href="https://youtube.com/shorts/cXKobVRRooo" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="You Dare Run"><img src="images/card-paobudiao.webp" alt="You Dare Run" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body"><h3>You Dare Run</h3><p>A 17-shot AI fantasy-romance workflow: a mistaken identity, a blood-red sword, and a possessive final reveal.</p><div class="pack-foot"><span class="price" data-price="single"></span><a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a></div></div>
-      </article>
-
-      <article class="pack-card" data-tags="romance historical" id="pack-7ski--EgcpQ">
-        <a class="preview-link" href="https://youtube.com/shorts/7ski--EgcpQ" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="One Face, Three Lovers"><img src="images/card-gonglve.webp" alt="One Face, Three Lovers" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body">
-          <h3>One Face, Three Lovers</h3>
-          <p>One face, three male leads: 36 shots, a poor girl pursuing three men at once, skin masks revealing one person, and a fourth possessive love.</p>
-          <div class="pack-foot">
-            <span class="price" data-price="single"></span>
-            <a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a>
-          </div>
-        </div>
-      </article>
-      <article class="pack-card" data-tags="romance historical fantasy" id="pack-GOLa-pjKeVs">
-        <a class="preview-link" href="https://youtube.com/shorts/GOLa-pjKeVs" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="Not a Dream, Never Leaving"><img src="images/card-zuomeng.webp" alt="Not a Dream, Never Leaving" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body">
-          <h3>Not a Dream, Never Leaving</h3>
-          <p>Dream-crossing ancient sweet romance: 24 shots, an overworked girl waking up in ancient times, a handsome husband, bold teasing she thinks is just a dream, and a one-line twist — he will never let her leave.</p>
-          <div class="pack-foot">
-            <span class="price" data-price="single"></span>
-            <a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a>
-          </div>
-        </div>
-      </article>
-      <article class="pack-card" data-tags="romance historical" id="pack-2IBD9PGosSE">
-        <a class="preview-link" href="https://youtube.com/shorts/2IBD9PGosSE" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="Better No Child Than No Wife"><img src="images/card-niangzi.webp" alt="Better No Child Than No Wife" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body">
-          <h3>Better No Child Than No Wife</h3>
-          <p>Ancient arranged-marriage twist: 46 shots, a husband secretly drinking no-child medicine, a wife who thinks it is a trap, and a truth that only leaks through a third party.</p>
-          <div class="pack-foot">
-            <span class="price" data-price="single"></span>
-            <a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a>
-          </div>
-        </div>
-      </article>
-      <article class="pack-card" data-tags="romance modern" id="pack-vkBnL3D2aok">
-        <a class="preview-link" href="https://youtube.com/shorts/vkBnL3D2aok" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="Escape With Your Best Friend"><img src="images/card-taohun.webp" alt="Escape With Your Best Friend" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body">
-          <h3>Escape With Your Best Friend</h3>
-          <p>Best friends on the run: 48-shot modern escape romance, from boudoir plotting to an airport interception.</p>
-          <div class="pack-foot">
-            <span class="price" data-price="single"></span>
-            <a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a>
-          </div>
-        </div>
-      </article>
-      <article class="pack-card" data-tags="romance historical fantasy" id="pack-SyqAfVxSLf0">
-        <a class="preview-link" href="https://youtube.com/shorts/SyqAfVxSLf0" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="One Ring for the Priciest Prize"><img src="images/card-taozhong.webp" alt="One Ring for the Priciest Prize" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body">
-          <h3>One Ring for the Priciest Prize</h3>
-          <p>Princess vs State Preceptor: 10-shot sweet xianxia romance in a blossom garden.</p>
-          <div class="pack-foot">
-            <span class="price" data-price="single"></span>
-            <a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a>
-          </div>
-        </div>
-      </article>
-      <article class="pack-card" data-tags="romance modern" id="pack-Rtzr99jZiwk">
-        <a class="preview-link" href="https://youtube.com/shorts/Rtzr99jZiwk" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="One Kiss for $100K"><img src="images/card-kiss.webp?v=20261028a" alt="One Kiss for $100K" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body">
-          <h3>One Kiss for $100K</h3>
-          <p>Bankrupt heiress vs nemesis: 39-shot sweet romance drama. He offered $100K for a kiss — she charged $1M.</p>
-          <div class="pack-foot">
-            <span class="price" data-price="single"></span>
-            <a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a>
-          </div>
-        </div>
-      </article>
-      <article class="pack-card" data-tags="design" id="pack-1A43EgUCIDs">
-        <a class="preview-link" href="https://youtube.com/shorts/1A43EgUCIDs" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="Batman in 20 Art Styles"><img src="images/card-batman.webp?v=20261028a" alt="Batman in 20 Art Styles" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body">
-          <h3>Batman in 20 Art Styles</h3>
-          <p>One hero drawn in twenty art styles, from cave painting to LEGO bricks — every plate drawn live in JavaScript, no images.</p>
-          <div class="pack-foot">
-            <span class="price" data-price="single"></span>
-            <a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a>
-          </div>
-        </div>
-      </article>
-      <article class="pack-card" data-tags="action historical fantasy" id="pack-zwxbhjrLsxM">
-        <a class="preview-link" href="https://youtube.com/shorts/zwxbhjrLsxM" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="Red Silk Assassin"><img src="images/card-snowcombat.webp?v=20261023b" alt="Red Silk Assassin" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body">
-          <h3>Red Silk Assassin</h3>
-          <p>A red-clad puppet master takes on a whole street of armored warriors with silk threads from her fingertips. 15 shots, zero hard cuts.</p>
-          <div class="pack-foot">
-            <span class="price" data-price="single"></span>
-            <a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a>
-          </div>
-        </div>
-      </article>
-      <article class="pack-card" data-tags="action historical fantasy" id="pack-vjdQfeA7m1k">
-        <a class="preview-link" href="https://youtube.com/shorts/vjdQfeA7m1k" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="Peach Wine Solo"><img src="images/card-peachwine.webp?v=20261021a" alt="Peach Wine Solo" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body">
-          <h3>Peach Wine Solo</h3>
-          <p>One fighter, a field of enemies and a storm of petals. A short AI wuxia reference, ending with a quiet drink.</p>
-          <div class="pack-foot">
-            <span class="price" data-price="single"></span>
-            <a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a>
-          </div>
-        </div>
-      </article>
-      <article class="pack-card" data-tags="action historical fantasy" id="pack-hFpteRCdzKE">
-        <a class="preview-link" href="https://youtube.com/shorts/hFpteRCdzKE" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="Snow City Swordswoman"><img src="images/card-snowcombat.webp?v=20261021a" alt="Snow City Swordswoman" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body">
-          <h3>Snow City Swordswoman</h3>
-          <p>A red-clad swordswoman battles through a snowy ancient city. 15 shots, 19 seconds of AI wuxia action.</p>
-          <div class="pack-foot">
-            <span class="price" data-price="single"></span>
-            <a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a>
-          </div>
-        </div>
-      </article>
-      <article class="pack-card" data-tags="animation" id="pack-Wv2VHx_3LXs">
-        <a class="preview-link" href="https://youtube.com/shorts/Wv2VHx_3LXs" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="Duoer Croissant"><img src="images/card-croissant.webp?v=20261012a" alt="Duoer Croissant" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body">
-          <h3>Duoer Croissant</h3>
-          <p>She wanted a croissant… she ate Duo instead?! 19 seconds of pure chaos.</p>
-          <div class="pack-foot">
-            <span class="price" data-price="single"></span>
-            <a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a>
-          </div>
-        </div>
-      </article>
-      <article class="pack-card" data-tags="scene historical" id="pack-PuOec9kPgrA">
-        <a class="preview-link" href="https://www.youtube.com/shorts/PuOec9kPgrA" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="Pastoral Farming First-Person"><img src="images/card-farming.webp?v=20261010a" alt="Pastoral Farming First-Person" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body">
-          <h3>Pastoral Farming First-Person</h3>
-          <p>First-person view farming in ancient China. 20 shots, 46 seconds of immersive pastoral beauty.</p>
-          <div class="pack-foot">
-            <span class="price" data-price="single"></span>
-            <a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a>
-          </div>
-        </div>
-      </article>
-      <article class="pack-card" data-tags="design" id="pack-euj8RWAv2lE">
-        <a class="preview-link" href="https://www.youtube.com/shorts/euj8RWAv2lE" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="Batman Art History"><img src="images/card-batman.webp?v=20261009a" alt="Batman Art History" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body">
-          <h3>Batman Art History</h3>
-          <p>Batman through 20,000 years of art history. 20 styles, 44 seconds — from cave paintings to pop art.</p>
-          <div class="pack-foot">
-            <span class="price" data-price="single"></span>
-            <a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a>
-          </div>
-        </div>
-      </article>
-      <article class="pack-card" data-tags="scene fantasy" id="pack-qDUk5-kax8E">
-        <a class="preview-link" href="https://www.youtube.com/shorts/qDUk5-kax8E" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="AI Heaven Palace"><img src="images/card-heaven.webp?v=20261008a" alt="AI Heaven Palace" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body">
-          <h3>AI Heaven Palace</h3>
-          <p>One prompt. AI built HEAVEN. 27 shots, all AI-generated Chinese palace in the clouds.</p>
-          <div class="pack-foot">
-            <span class="price" data-price="single"></span>
-            <a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a>
-          </div>
-        </div>
-      </article>
-      <article class="pack-card" data-tags="design" id="pack-PO9I456egaE">
-        <a class="preview-link" href="https://www.youtube.com/shorts/PO9I456egaE" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="Cangjie Skill Promo"><img src="images/card-cangjie.webp?v=20261008a" alt="Cangjie Skill Promo" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body">
-          <h3>Cangjie Skill Promo</h3>
-          <p>One sentence to Claude Opus 5.5 → a 67-second promo video. Every frame rendered in code.</p>
-          <div class="pack-foot">
-            <span class="price" data-price="single"></span>
-            <a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a>
-          </div>
-        </div>
-      </article>
-      <article class="pack-card" data-tags="animation" id="pack-7YdoBhVQGgU">
-        <a class="preview-link" href="https://www.youtube.com/shorts/7YdoBhVQGgU" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="Capybara Mimi Hypnotic Dance"><img src="images/card-mimi.webp?v=20261006a" alt="Capybara Mimi Hypnotic Dance" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body">
-          <h3>Capybara Mimi Hypnotic Dance</h3>
-          <p>A deadpan capybara dances a hypnotic routine — recreate the viral dance in one sentence.</p>
-          <div class="pack-foot">
-            <span class="price" data-price="single"></span>
-            <a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a>
-          </div>
-        </div>
-      </article>
-      <article class="pack-card" data-tags="animation fantasy" id="pack-Ny9MauAXxyg">
-        <a class="preview-link" href="https://www.youtube.com/shorts/Ny9MauAXxyg" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="Red Strings Puppet"><img src="images/card-puppet.webp?v=20261004a" alt="Red Strings Puppet" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body">
-          <h3 data-i18n="card3_title">Red Strings Puppet</h3>
-          <p data-i18n="card3_desc">A feng shui compass explodes into red strings weaving a Miao puppet girl.</p>
-          <div class="pack-foot">
-            <span class="price" data-price="single"></span>
-            <a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a>
-          </div>
-        </div>
-      </article>
-      <article class="pack-card" data-tags="design" id="pack-WybS7YduPmI">
-        <a class="preview-link" href="https://youtube.com/shorts/WybS7YduPmI" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="MJ Ink Dance"><img src="images/card-mj.webp" alt="MJ Ink Dance" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body">
-          <h3 data-i18n="card1_title">Neon Eye Portrait</h3>
-          <p data-i18n="card1_desc">Glowing neon-eye effect for profile pictures.</p>
-          <div class="pack-foot">
-            <span class="price" data-price="single"></span>
-            <!-- TODO: paste your Stripe Payment Link for the SINGLE PACK below -->
-            <a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a>
-          </div>
-        </div>
-      </article>
-      <article class="pack-card" data-tags="animation design" id="pack-mpWQBsHJTPU">
-        <a class="preview-link" href="https://youtube.com/shorts/mpWQBsHJTPU" target="_blank" rel="noopener"><div class="preview" role="img" aria-label="Rainy Konbini 3D Scene"><img src="images/card-3d.webp" alt="Rainy Konbini 3D Scene" loading="lazy"><span class="preview-tag" data-i18n="preview_label">EFFECT PREVIEW</span><span class="play-badge" aria-hidden="true">▶</span></div></a>
-        <div class="pack-body">
-          <h3 data-i18n="card2_title">Retro Anime Poster</h3>
-          <p data-i18n="card2_desc">90s anime movie-poster style in a single prompt.</p>
-          <div class="pack-foot">
-            <span class="price" data-price="single"></span>
-            <!-- TODO: paste your Stripe Payment Link for the SINGLE PACK below -->
-            <a class="btn btn-small" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="card_buy">Buy</a>
-          </div>
-        </div>
-      </article>
-
+    <a class="chrome" id="ytLink" href="https://www.youtube.com/@promptkamiAI" target="_blank" rel="noopener">
+      <span class="yt-tri"></span><span>YouTube ↗</span>
+    </a>
+    <div id="ytFallback" role="alert">
+      <h3 id="ytFailTitle"></h3>
+      <p id="ytFailBody"></p>
+      <button id="ytRetryBtn" type="button"></button>
+      <a id="ytWatchBtn" href="https://www.youtube.com/@promptkamiAI" target="_blank" rel="noopener"></a>
+      <button id="ytFallbackClose" type="button"></button>
     </div>
-  </section>
+    <div class="chrome" id="dots"></div>
 
-  <!-- PRICING -->
-  <section id="pricing" class="section pricing">
-    <div class="section-head">
-      <h2 data-i18n="pricing_title">Simple pricing</h2>
-      <p data-i18n="pricing_sub">Start free. Pay only for the effects you love.</p>
+    <div class="chrome" id="rail">
+      <button class="rail-btn" id="likeBtn" type="button">
+        <span class="disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></span>
+        <span id="likeLb"></span>
+      </button>
+      <button class="rail-btn" id="promptBtn" type="button" style="display:none">
+        <span class="disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14.5 3v4.5H19M9 12h6M9 16h6"/></svg></span>
+        <span id="promptLb"></span>
+      </button>
+      <button class="rail-btn" id="epsBtn" type="button">
+        <span class="disc"><span class="epcount" id="epCount">1/5</span></span>
+        <span id="epsLb"></span>
+      </button>
+      <button class="rail-btn" id="muteBtn" type="button">
+        <span class="disc" id="muteDisc"></span>
+        <span id="muteLb"></span>
+      </button>
     </div>
-    <div class="tier-grid">
 
-      <article class="tier">
-        <h3 data-i18n="free_name">Free</h3>
-        <p class="tier-desc" data-i18n="free_desc">Taste today's drop</p>
-        <div class="tier-price"><span class="price" data-price="free"></span></div>
-        <ul class="check-list">
-          <li data-i18n="free_f1">Lite version of the daily pack</li>
-          <li data-i18n="free_f2">Watermarked preview images</li>
-          <li data-i18n="free_f3">A new drop every day</li>
-        </ul>
-        <!-- FREE TIER: scrolls up to the email capture form in #free -->
-        <a class="btn btn-ghost btn-block" href="#drop" data-i18n="free_cta">Download free</a>
-      </article>
+    <div class="chrome" id="segs"></div>
+    <div id="dragLabel"></div>
+    <div id="flash"></div>
+    <div id="toast"></div>
 
-      <article class="tier">
-        <h3 data-i18n="single_name">Single Pack</h3>
-        <p class="tier-desc" data-i18n="single_desc">Today's full effect</p>
-        <div class="tier-price">
-          <span class="price" data-price="single"></span>
-          <span class="per" data-i18n="single_per">one-time</span>
-        </div>
-        <ul class="check-list">
-          <li data-i18n="single_f1">Complete prompt + settings</li>
-          <li data-i18n="single_f2">English &amp; Chinese versions</li>
-          <li data-i18n="single_f3">Bonus variations included</li>
-          <li data-i18n="single_f4">Yours forever, free updates</li>
-        </ul>
-        <!-- TODO: paste your Stripe Payment Link for the SINGLE PACK below (replaces the URL).
-             Create it at: Stripe Dashboard → Payment Links → Create payment link -->
-        <a class="btn btn-primary btn-block" href="https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00" target="_blank" rel="noopener" data-i18n="single_cta">Buy now</a>
-      </article>
-
-      <article class="tier tier-highlight">
-        <span class="badge" data-i18n="badge_popular">MOST POPULAR</span>
-        <h3 data-i18n="monthly_name">Monthly</h3>
-        <p class="tier-desc" data-i18n="monthly_desc">For daily creators</p>
-        <div class="tier-price">
-          <span class="price" data-price="monthly"></span>
-          <span class="per" data-i18n="monthly_per">/month</span>
-        </div>
-        <ul class="check-list">
-          <li data-i18n="monthly_f1">Unlimited downloads, every pack</li>
-          <li data-i18n="monthly_f2">Every future daily drop included</li>
-          <li data-i18n="monthly_f3">Early access to new effects</li>
-          <li data-i18n="monthly_f4">Cancel anytime</li>
-        </ul>
-        <!-- TODO: paste your Stripe Payment Link for the MONTHLY PLAN below (replaces the URL).
-             Create it at: Stripe Dashboard → Payment Links → Create payment link (recurring) -->
-        <a class="btn btn-primary btn-block" href="https://buy.stripe.com/3cI3cu48v7Y5aOv7E6f7i05" target="_blank" rel="noopener" data-i18n="monthly_cta">Go unlimited</a>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="section faq">
-    <div class="section-head">
-      <h2 data-i18n="faq_title">FAQ</h2>
-    </div>
-    <div class="faq-list">
-      <details>
-        <summary data-i18n="faq_q1">What exactly do I get?</summary>
-        <p data-i18n="faq_a1">A ready-to-paste prompt pack: the full prompt text, recommended settings for popular AI image &amp; video tools, and bonus variations. No fluff.</p>
-      </details>
-      <details>
-        <summary data-i18n="faq_q2">Which AI tools does it work with?</summary>
-        <p data-i18n="faq_a2">Every pack is tested on major tools — Midjourney, DALL·E, Stable Diffusion and popular video generators. Per-tool settings are included.</p>
-      </details>
-      <details>
-        <summary data-i18n="faq_q3">How do I receive my pack?</summary>
-        <p data-i18n="faq_a3">After payment, we'll email your full pack to the address you used at checkout — usually within 24 hours. Monthly members get every future drop the same way.</p>
-      </details>
-      <details>
-        <summary data-i18n="faq_q4">Can I get a refund?</summary>
-        <p data-i18n="faq_a4">Digital goods can't be refunded once downloaded. But if a pack is broken or not as described, contact us and we'll make it right.</p>
-      </details>
-      <details>
-        <summary data-i18n="faq_q5">How do I cancel monthly?</summary>
-        <p data-i18n="faq_a5">One click in your Stripe customer portal — no emails, no questions. You keep access until the end of the billing period.</p>
-      </details>
-    </div>
-  </section>
-
-  <!-- DOWNLOADS — prompt vault: one code box, modal on success -->
-  <section id="downloads" class="section downloads">
-    <style>
-      .downloads .vault-box { max-width: 460px; margin: 0 auto; text-align: center; }
-      .dl-form { display: flex; gap: .6rem; margin-top: 1.6rem; }
-      .dl-form input {
-        flex: 1; min-width: 0;
-        background: rgba(255,255,255,.04);
-        border: 1px solid var(--border);
-        color: var(--text); border-radius: 8px;
-        padding: .85rem 1rem; font-size: 1.05rem;
-        letter-spacing: .1em; text-align: center;
-      }
-      .dl-form input:focus { outline: none; border-color: var(--vermillion); }
-      .dl-form .btn { flex: none; }
-      .dl-msg { margin-top: .9rem; font-size: .95rem; min-height: 1.5em; }
-      .dl-err { color: #e5484d; }
-      .dl-pack-preview { width: 100%; border-radius: 10px; margin: 1rem 0; border: 1px solid var(--border); display: block; }
-      .dl-pack-title { font-size: 1.25rem; margin: .4rem 0 .6rem; }
-      .dl-pack-desc { color: var(--muted); margin-bottom: 1.4rem; line-height: 1.6; }
-      .dl-pack-list { margin-top: 1.2rem; text-align: left; }
-      .dl-pack-row { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .6rem 0; border-top: 1px solid var(--border); }
-      .dl-pack-name { font-size: 1rem; }
-      .dl-pack-btn { flex: none; padding: .5rem .9rem; font-size: .9rem; }
-      .dl-tokens { margin-top: .9rem; font-size: .95rem; color: var(--muted); min-height: 1.5em; }
-      .vault-sub-title { font-size: 1.15rem; margin: 1.4rem 0 .2rem; }
-      .vault-sub-desc { color: var(--muted); margin-bottom: .4rem; }
-      .dl-divider { text-align: center; color: var(--muted); margin: 1.6rem 0 .2rem; }
-      @media (max-width: 640px){ .dl-form { flex-direction: column; } }
-    </style>
-    <div class="section-head">
-      <span class="kicker" data-i18n="dl_kicker">Downloads</span>
-      <h2 data-i18n="dl_title">Your prompt vault</h2>
-      <p data-i18n="dl_desc">Members sign in with email, or use a download code.</p>
-    </div>
-    <div class="vault-box">
-      <h3 class="vault-sub-title" data-i18n="dl_member_title">Member downloads</h3>
-      <p class="vault-sub-desc" data-i18n="dl_member_desc">Enter the email you used at checkout.</p>
-      <form class="dl-form" id="dlForm">
-        <input type="email" id="dlEmail" data-i18n-ph="dl_email_ph" data-i18n-aria="dl_email_label" placeholder="Enter your payment email" autocomplete="email" spellcheck="false" aria-label="Payment email">
-        <button class="btn btn-primary" type="submit" data-i18n="dl_btn">Unlock</button>
-      </form>
-      <p class="dl-msg dl-err" id="dlMsg" role="status" hidden></p>
-      <p class="dl-tokens" id="dlTokens"></p>
-      <div class="dl-pack-list" id="dlPackList"></div>
-      <p class="dl-divider" data-i18n="dl_or">or</p>
-      <h3 class="vault-sub-title" data-i18n="dl_code_title">Download with a code</h3>
-      <p class="vault-sub-desc" data-i18n="dl_code_desc">Bought on another platform? Enter the code you received.</p>
-      <form class="dl-form" id="dlCodeForm">
-        <input type="text" id="dlCode" data-i18n-ph="dl_code_ph" data-i18n-aria="dl_code_label" placeholder="Enter your download code" autocomplete="off" spellcheck="false" aria-label="Download code">
-        <button class="btn btn-primary" type="submit" data-i18n="dl_btn">Unlock</button>
-      </form>
-      <p class="dl-msg dl-err" id="dlCodeMsg" role="status" hidden></p>
-    </div>
-    <script>
-    (function () {
-      function init() {
-      var ENDPOINT = "https://script.google.com/macros/s/AKfycbzq2lGUYTRCFHQy0vZzikAGP4d0tm3oZMjQCZ_J_lDmrYcSAzb5whrMMqsTGijvcani/exec";
-      /* Pack catalog (email + token gating; no codes). */
-      var PACKS = [
-        { file: "downloads/tianshang-gongque.md", titleKey: "dl_pack1_title" },
-        { file: "downloads/kungfu-shanshenbu.md", titleKey: "dl_pack2_title" },
-        { file: "downloads/mj-ink-dance.md", titleKey: "dl_pack3_title" },
-        { file: "downloads/3d-scene-compare.md", titleKey: "dl_pack4_title" },
-        { file: "downloads/cinnamoroll-reel.md", titleKey: "dl_pack5_title" },
-        { file: "downloads/xianxia-puppet.md", titleKey: "dl_pack6_title" },
-        { file: "downloads/mimi-dance.md", titleKey: "dl_pack7_title" },
-        { file: "downloads/cangjie-skill-promo.md", titleKey: "dl_pack8_title" },
-        { file: "downloads/fable-batman-dizzy.md", titleKey: "dl_pack9_title" },
-        { file: "downloads/3d-whitemodel-previz.md", titleKey: "dl_pack11_title" },
-        { file: "downloads/duoer-croissant.md", titleKey: "dl_pack12_title" },
-        { file: "downloads/street-reunion.md", titleKey: "dl_pack14_title" },
-        { file: "downloads/snow-combat-practice.md", titleKey: "dl_pack15_title" },
-        { file: "downloads/dark-city-duel.md", titleKey: "dl_pack16_title" },
-        { file: "downloads/pastoral-farming.md", titleKey: "dl_pack17_title" },
-        { file: "downloads/peach-wine-solo.md", titleKey: "dl_pack18_title" },
-        { file: "downloads/reset-music-mv.md", titleKey: "dl_pack19_title" },
-        { file: "downloads/kiss-100k.md", titleKey: "dl_pack20_title" },
-        { file: "downloads/taozhong-guoshi.md", titleKey: "dl_pack21_title" },
-        { file: "downloads/taohun-guimi.md", titleKey: "dl_pack22_title" },
-        { file: "downloads/niangzi-wuzi.md", titleKey: "dl_pack23_title" },
-        { file: "downloads/zuomeng-fujun.md", titleKey: "dl_pack24_title" },
-        { file: "downloads/gonglve-sannanzhu.md", titleKey: "dl_pack25_title" },
-        { file: "downloads/paobudiao.md", titleKey: "dl_pack26_title" },
-        { file: "downloads/shuaige-buzhuo.md", titleKey: "dl_pack27_title" }
-      ];
-      function t(key) {
-        try {
-          var G = (typeof I18N !== "undefined") ? I18N : (window.I18N || null);
-          if (!G) return "";
-          var l = null;
-          try { l = localStorage.getItem("pd_lang"); } catch (e) {}
-          if (l && G[l] && G[l][key]) return G[l][key];
-          if (G.en && G.en[key]) return G.en[key];
-        } catch (e) {}
-        return "";
-      }
-      var form = document.getElementById("dlForm");
-      var input = document.getElementById("dlEmail");
-      var msg = document.getElementById("dlMsg");
-      var tokensEl = document.getElementById("dlTokens");
-      var listEl = document.getElementById("dlPackList");
-      var state = { email: null, plan: null, tokens: null };
-      function showMsg(text, isErr) {
-        msg.textContent = text || "";
-        msg.hidden = !text;
-        msg.className = "dl-msg" + (isErr ? " dl-err" : "");
-      }
-      function renderTokens() {
-        if (state.plan === "monthly") { tokensEl.textContent = t("dl_tokens_unlimited"); }
-        else if (state.tokens !== null && state.tokens !== undefined) { tokensEl.textContent = t("dl_tokens_left") + state.tokens; }
-        else { tokensEl.textContent = ""; }
-      }
-      function downloadFile(file) {
-        var a = document.createElement("a");
-        a.href = file; a.download = file.split("/").pop();
-        document.body.appendChild(a); a.click(); a.remove();
-      }
-      function renderList() {
-        listEl.innerHTML = "";
-        PACKS.forEach(function (pack) {
-          var row = document.createElement("div");
-          row.className = "dl-pack-row";
-          var name = document.createElement("span");
-          name.className = "dl-pack-name";
-          name.textContent = t(pack.titleKey) || pack.file;
-          var btn = document.createElement("button");
-          btn.className = "btn btn-primary dl-pack-btn";
-          btn.type = "button";
-          btn.textContent = t("dl_download_btn") || "Download file";
-          btn.addEventListener("click", function () { onDownload(pack, btn); });
-          row.appendChild(name); row.appendChild(btn);
-          listEl.appendChild(row);
-        });
-      }
-      function onDownload(pack, btn) {
-        if (!state.email) return;
-        if (state.plan === "monthly") { downloadFile(pack.file); return; }
-        btn.disabled = true;
-        var url = ENDPOINT + "?action=consume&email=" + encodeURIComponent(state.email)
-          + "&pack=" + encodeURIComponent(pack.file.split("/").pop());
-        fetch(url).then(function (r) { return r.json(); }).then(function (j) {
-          btn.disabled = false;
-          if (j && j.ok) {
-            if (typeof j.tokens_left !== "undefined") state.tokens = j.tokens_left;
-            renderTokens();
-            downloadFile(pack.file);
-          } else if (j && j.reason === "no_tokens") {
-            showMsg(t("dl_no_tokens"), true);
-          } else { showMsg(t("dl_net_err"), true); }
-        }).catch(function () { btn.disabled = false; showMsg(t("dl_net_err"), true); });
-      }
-      form.addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        var email = (input.value || "").trim();
-        if (!email) { showMsg(t("dl_err_notfound"), true); return; }
-        showMsg("", false);
-        listEl.innerHTML = ""; tokensEl.textContent = "";
-        fetch(ENDPOINT + "?email=" + encodeURIComponent(email)).then(function (r) { return r.json(); }).then(function (j) {
-          if (!j || !j.paid) { showMsg(t("dl_err_notfound"), true); state.email = null; return; }
-          state.email = email; state.plan = j.plan; state.tokens = j.tokens;
-          renderTokens(); renderList();
-        }).catch(function () { showMsg(t("dl_net_err"), true); });
-      });
-      /* Code entrance (other-platform buyers): code -> pack map. Keys are base64(code); light obfuscation only. */
-      var VAULT = {
-        "VElBTlFVRTIwMjY=": {
-          file: "downloads/tianshang-gongque.md",
-          img: "images/card-heaven.webp?v=20261008a",
-          titleKey: "dl_pack1_title",
-          descKey: "dl_pack1_desc"
-        },
-        "S1VOR0ZVMjAyNg==": {
-          file: "downloads/kungfu-shanshenbu.md",
-          img: "images/card-neon-eye.webp",
-          titleKey: "dl_pack2_title",
-          descKey: "dl_pack2_desc"
-        },
-        "TUpEQU5DRTIwMjY=": {
-          file: "downloads/mj-ink-dance.md",
-          img: "images/card-mj.webp",
-          titleKey: "dl_pack3_title",
-          descKey: "dl_pack3_desc"
-        },
-        "U0NFTkUzRDIwMjY=": {
-          file: "downloads/3d-scene-compare.md",
-          img: "images/card-neon-eye.webp",
-          titleKey: "dl_pack4_title",
-          descKey: "dl_pack4_desc"
-        },
-        "Q0lOTkEyMDI2": {
-          file: "downloads/cinnamoroll-reel.md",
-          img: "images/card-neon-eye.webp",
-          titleKey: "dl_pack5_title",
-          descKey: "dl_pack5_desc"
-        },
-        "UFVQUEVUMjAyNg==": {
-          file: "downloads/xianxia-puppet.md",
-          img: "images/card-puppet.webp",
-          titleKey: "dl_pack6_title",
-          descKey: "dl_pack6_desc"
-        },
-        "TUlNSTIwMjY=": {
-          file: "downloads/mimi-dance.md",
-          img: "images/card-mimi.webp",
-          titleKey: "dl_pack7_title",
-          descKey: "dl_pack7_desc"
-        },
-        "Q0FOR0pJRTIwMjY=": {
-          file: "downloads/cangjie-skill-promo.md",
-          img: "images/card-cangjie.webp",
-          titleKey: "dl_pack8_title",
-          descKey: "dl_pack8_desc"
-        },
-        "QkFUTUFOMjAyNg==": {
-          file: "downloads/fable-batman-dizzy.md",
-          img: "images/card-batman.webp",
-          titleKey: "dl_pack9_title",
-          descKey: "dl_pack9_desc"
-        },
-        "V0hJVEVNT0RFTDIwMjY=": {
-          file: "downloads/3d-whitemodel-previz.md",
-          img: "images/card-3d.webp",
-          titleKey: "dl_pack11_title",
-          descKey: "dl_pack11_desc"
-        },
-        "Q1JPSVNTQU5UMjAyNg==": {
-          file: "downloads/duoer-croissant.md",
-          img: "images/card-croissant.webp",
-          titleKey: "dl_pack12_title",
-          descKey: "dl_pack12_desc"
-        },
-        "UkVVTklPTjIwMjY=": {
-          file: "downloads/street-reunion.md",
-          img: "images/card-neon-eye.webp",
-          titleKey: "dl_pack14_title",
-          descKey: "dl_pack14_desc"
-        },
-        "U05PV0ZJR0hUMjAyNg==": {
-          file: "downloads/snow-combat-practice.md",
-          img: "images/card-snowcombat.webp",
-          titleKey: "dl_pack15_title",
-          descKey: "dl_pack15_desc"
-        },
-        "REFSS0RVRUwyMDI2": {
-          file: "downloads/dark-city-duel.md",
-          img: "images/card-neon-eye.webp",
-          titleKey: "dl_pack16_title",
-          descKey: "dl_pack16_desc"
-        },
-        "RkFSTUlORzIwMjY=": {
-          file: "downloads/pastoral-farming.md",
-          img: "images/card-farming.webp",
-          titleKey: "dl_pack17_title",
-          descKey: "dl_pack17_desc"
-        },
-        "UEVBQ0hXSU5FMjAyNg==": {
-          file: "downloads/peach-wine-solo.md",
-          img: "images/card-peachwine.webp",
-          titleKey: "dl_pack18_title",
-          descKey: "dl_pack18_desc"
-        },
-        "UkVTRVRNVjIwMjY=": {
-          file: "downloads/reset-music-mv.md",
-          img: "images/card-neon-eye.webp",
-          titleKey: "dl_pack19_title",
-          descKey: "dl_pack19_desc"
-        },
-        "S0lTUzIwMjY=": {
-          file: "downloads/kiss-100k.md",
-          img: "images/card-kiss.webp?v=20261028a",
-          titleKey: "dl_pack20_title",
-          descKey: "dl_pack20_desc"
-        },
-        "VEFPWkhPTkcyMDI2": {
-          file: "downloads/taozhong-guoshi.md",
-          img: "images/card-taozhong.webp",
-          titleKey: "dl_pack21_title",
-          descKey: "dl_pack21_desc"
-        },
-        "VEFPSFVOMjAyNg==": {
-          file: "downloads/taohun-guimi.md",
-          img: "images/card-taohun.webp",
-          titleKey: "dl_pack22_title",
-          descKey: "dl_pack22_desc"
-        },
-        "TklBTkdaSTIwMjY=": {
-          file: "downloads/niangzi-wuzi.md",
-          img: "images/card-niangzi.webp",
-          titleKey: "dl_pack23_title",
-          descKey: "dl_pack23_desc"
-        },
-        "WlVPTUVORzIwMjY=": {
-          file: "downloads/zuomeng-fujun.md",
-          img: "images/card-zuomeng.webp",
-          titleKey: "dl_pack24_title",
-          descKey: "dl_pack24_desc"
-        },
-        "R09OR0xWRTIwMjY=": {
-          file: "downloads/gonglve-sannanzhu.md",
-          img: "images/card-gonglve.webp?v=20261103b",
-          titleKey: "dl_pack25_title",
-          descKey: "dl_pack25_desc"
-        },
-        "UEFPQlVESUFPMjAyNg==": {
-          file: "downloads/paobudiao.md",
-          img: "images/card-paobudiao.webp",
-          titleKey: "dl_pack26_title",
-          descKey: "dl_pack26_desc"
-        },
-        "U0hVQUlHRTIwMjY=": { file: "downloads/shuaige-buzhuo.md", img: "images/card-shuaige.webp", titleKey: "dl_pack27_title", descKey: "dl_pack27_desc" }
-      };
-      var codeForm = document.getElementById("dlCodeForm");
-      var codeInput = document.getElementById("dlCode");
-      var codeMsg = document.getElementById("dlCodeMsg");
-      var modal = document.getElementById("dlModal");
-      var packImg = document.getElementById("dlPackImg");
-      var packTitle = document.getElementById("dlPackTitle");
-      var packDesc = document.getElementById("dlPackDesc");
-      var dlBtn = document.getElementById("dlDownloadBtn");
-      var pendingFile = null;
-      function closeModal() { modal.hidden = true; }
-      document.getElementById("dlModalClose").addEventListener("click", closeModal);
-      modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) closeModal(); });
-      dlBtn.addEventListener("click", function () {
-        if (!pendingFile) return;
-        var a = document.createElement("a");
-        a.href = pendingFile; a.download = pendingFile.split("/").pop();
-        document.body.appendChild(a); a.click(); a.remove();
-      });
-      function unlockCode(raw) {
-        var code = (raw || "").trim().toUpperCase();
-        var key = null;
-        try { key = code ? btoa(code) : null; } catch (e) { key = null; }
-        var pack = key ? VAULT[key] : null;
-        if (pack) {
-          codeMsg.hidden = true;
-          pendingFile = pack.file;
-          packImg.src = pack.img;
-          packImg.alt = t(pack.titleKey);
-          packTitle.textContent = t(pack.titleKey);
-          packDesc.textContent = t(pack.descKey);
-          modal.hidden = false;
-          return true;
-        }
-        codeMsg.textContent = t("dl_err");
-        codeMsg.hidden = false;
-        return false;
-      }
-      codeForm.addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        unlockCode(codeInput.value);
-      });
-      /* Deep link: ?code=XXXX#downloads pre-fills the code and unlocks automatically. */
-      (function () {
-        var linkCode = null;
-        try {
-          linkCode = new URLSearchParams(window.location.search).get("code");
-          if (!linkCode && window.location.hash.indexOf("?") !== -1) {
-            linkCode = new URLSearchParams(window.location.hash.slice(window.location.hash.indexOf("?") + 1)).get("code");
-          }
-        } catch (e) { linkCode = null; }
-        if (linkCode && linkCode.trim()) {
-          codeInput.value = linkCode.trim();
-          var dlSection = document.getElementById("downloads");
-          if (dlSection && dlSection.scrollIntoView) dlSection.scrollIntoView();
-          unlockCode(linkCode);
-        }
-      })();
-      /* Deep link: ?email=XXXX pre-fills the email box and unlocks automatically. */
-      (function () {
-        var em = null;
-        try { em = new URLSearchParams(window.location.search).get("email"); } catch (e) {}
-        if (em && em.trim()) {
-          input.value = em.trim();
-          var dlSection = document.getElementById("downloads");
-          if (dlSection && dlSection.scrollIntoView) dlSection.scrollIntoView();
-          form.dispatchEvent(new Event("submit", { cancelable: true }));
-        }
-      })();
-      } /* end init */
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
-      } else {
-        init();
-      }
-    })();
-    </script>
-  </section>
-
-</main>
-
-<footer class="site-footer">
-  <!-- BRAND: promptkami -->
-  <span class="brand"><span class="seal" aria-hidden="true">神</span>promptkami</span>
-  <p data-i18n="footer_tagline">Daily AI prompt packs. One effect at a time.</p>
-  <p class="fine">© 2026 promptkami · <span data-i18n="footer_rights">All rights reserved.</span></p>
-</footer>
-
-
-  <!-- FREE MODAL: email gate -> instant copyable prompt -->
-  <div class="modal-overlay" id="freeModal" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="freeModalTitle">
-      <button class="modal-x" id="freeModalClose" aria-label="close">&times;</button>
-      <div class="modal-step" id="modalStepEmail">
-        <h3 id="freeModalTitle" data-i18n="modal_title">Get today's free prompt</h3>
-        <p data-i18n="modal_desc">Drop your email and the full lite prompt unlocks instantly.</p>
-        <form id="freeModalForm">
-          <input type="email" id="freeModalEmail" required data-i18n-ph="free_form_ph" placeholder="you@example.com" aria-label="email">
-          <button class="btn btn-primary" type="submit" data-i18n="modal_cta">Unlock my prompt</button>
-        </form>
-        <p class="fine" data-i18n="free_nocard">No credit card required</p>
+    <div id="onboard">
+      <div class="ob-card">
+        <div class="ob-cross"><span class="a u">↑</span><span class="a d">↓</span><span class="a l">←</span><span class="a r">→</span><span class="c"></span></div>
+        <h2 id="obTitle"></h2>
+        <p id="obBody"></p>
+        <button id="startBtn" type="button"></button>
       </div>
-      <div class="modal-step" id="modalStepPrompt" hidden>
-        <h3 data-i18n="modal_done_title">Your free prompt</h3>
-        <p class="free-note" data-i18n="modal_sent_note">The prompt will also be sent to your email later today.</p>
-        <div class="prompt-box"><pre id="freePromptText">EN:
-Create a short motion-typography promo for a fictional Cangjie skill library: near-black background, vermilion accents, serif headlines and monospaced labels. Contrast collecting notes with connecting a reusable workflow, then finish on a readable SKILL.md handoff. Free starter brief; no specific model version or real workflow-execution promise.
+    </div>
 
-中文:
-为虚构的仓颉技能库制作动态文字宣传片：近黑背景、朱红重点、衬线标题和等宽界面文字，表达收藏笔记与连接工作流的区别，结尾清晰展示SKILL.md交接。
-
-JA:
-架空のCangjieスキルライブラリの短いモーションタイポ広告。黒に近い背景、朱色、セリフ見出しと等幅ラベル。メモの保存からワークフローへの変化を描き、SKILL.mdで締めます。
-
-ES:
-Crea un breve anuncio de tipografía animada para una biblioteca ficticia Cangjie. Fondo casi negro, acentos rojos, títulos serif y etiquetas monoespaciadas. Contrasta guardar notas con conectar un flujo y termina con SKILL.md.</pre></div>
-        <button class="btn btn-primary" id="copyPromptBtn" data-i18n="modal_copy">Copy prompt</button>
-        <p class="free-note" data-i18n="modal_done_note">Loved it? The full pack ($0.99) adds per-tool settings + 3 bonus variations.</p>
-        <a class="btn btn-ghost btn-block modal-upsell" id="modalUpsell" href="#drop" data-i18n="modal_upsell">Get the full pack — $0.99</a>
-      </div>
-      <div class="modal-step" id="modalStepDup" hidden>
-        <h3 data-i18n="modal_dup_title">Already claimed today</h3>
-        <p data-i18n="modal_dup_note">This email already claimed today's drop. The prompt will be sent to your email later today — please check your inbox!</p>
-        <button class="btn btn-primary" id="dupCloseBtn" data-i18n="modal_dup_ok">Got it</button>
-      </div>
+    <div id="sheetWrap">
+      <div id="backdrop"></div>
+      <div id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div>
     </div>
   </div>
 
-  <!-- DOWNLOAD MODAL: code accepted -> pack info + download -->
-  <div class="modal-overlay" id="dlModal" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle">
-      <button class="modal-x" id="dlModalClose" aria-label="close">&times;</button>
-      <h3 id="dlModalTitle" data-i18n="dl_modal_title">Your pack is ready</h3>
-      <img class="dl-pack-preview" id="dlPackImg" src="images/card-heaven.webp?v=20261008a" alt="">
-      <h4 class="dl-pack-title" id="dlPackTitle"></h4>
-      <p class="dl-pack-desc" id="dlPackDesc"></p>
-      <button class="btn btn-primary btn-block" id="dlDownloadBtn" data-i18n="dl_download_btn">Download file</button>
-    </div>
-  </div>
+  <aside id="panel">
+    <h1 id="pH1"></h1>
+    <p class="lede" id="pLede"></p>
 
-<dialog id="product-dialog" class="product-dialog" aria-labelledby="product-title">
-  <button type="button" id="product-close" class="product-close" aria-label="Close product details">×</button>
-  <div class="product-layout">
-    <div class="product-media">
-      <div class="product-preview-stage">
-        <button id="product-play" class="product-play" type="button" aria-label="Play video preview">
-          <img id="product-poster" alt=""><span class="product-play-icon" aria-hidden="true">▶</span>
-        </button>
-        <video id="product-preview-player" controls playsinline preload="none" aria-label="Product video preview" hidden></video>
-        <iframe id="product-youtube-player" title="Product video preview" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
-      </div>
-      <p id="product-preview-status" class="product-preview-status" role="status">Tap the cover to play</p>
+    <div class="gesture">
+      <div class="keys"><span class="k">↑</span><span class="k">↓</span></div>
+      <div><h3 id="g1t"></h3><p id="g1p"></p></div>
     </div>
-    <div class="product-copy"><span id="product-tier" class="product-tier"></span><h2 id="product-title"></h2>
-      <p id="product-description" class="product-description"></p>
-      <div class="product-inclusions"><h3>What you get</h3><p>The complete guide for this product. Original source language and included files vary by pack.</p><p id="product-inclusions-detail" class="premium-only">For this Premium template: the original Chinese guide includes 67 shots, character references, image prompts, motion directions and editing notes.</p></div>
-      <div class="product-purchase-options">
-        <div class="product-option"><span>ONE-TIME PURCHASE</span><strong id="product-buy-price"></strong><a id="product-buy" class="btn btn-primary" target="_blank" rel="noopener">Buy Immediately</a><button id="product-buy-pending" class="btn btn-primary" type="button" disabled>Buy Immediately</button><p id="product-availability"></p></div>
-        <div class="product-option product-membership"><span>ALL PACKS, INCLUDING PREMIUM</span><strong><span data-price="monthly">$8.99</span><small>/month</small></strong><a class="btn btn-primary" href="https://buy.stripe.com/3cI3cu48v7Y5aOv7E6f7i05" target="_blank" rel="noopener">Monthly Subscription</a><p>All Standard and Premium packs included while subscribed. Renews monthly at $8.99. Existing members keep their current subscription rate.</p></div>
+    <div class="gesture">
+      <div class="keys row"><span class="k">←</span><span class="k">→</span></div>
+      <div><h3 id="g2t"></h3><p id="g2p"></p></div>
+    </div>
+    <div class="gesture">
+      <div class="keys"><span class="k">#</span></div>
+      <div><h3 id="g3t"></h3><p id="g3p"></p></div>
+    </div>
+
+    <div id="nowBox">
+      <div class="lb" id="nowLb"></div>
+      <div class="st" id="nowState">—</div>
+      <div class="pad">
+        <button type="button" data-pad="prevDrama" id="pad1"></button>
+        <button type="button" data-pad="nextDrama" id="pad2"></button>
+        <button type="button" data-pad="prevEp" id="pad3"></button>
+        <button type="button" data-pad="nextEp" id="pad4"></button>
       </div>
     </div>
-  </div>
-</dialog>
-  <script src="i18n.js?v=20261119peach"></script>
-<script src="app.js?v=20261212-premium899"></script>
-<script src="catalog.js?v=20261204-tags"></script>
-<script src="product-dialog.js?v=20261212-inline-preview"></script>
+
+    <div id="priceBox">
+      <div class="lb" id="priceLb"></div>
+      <div class="wallet-status" id="panelWallet">—</div>
+      <div class="tier">
+        <span class="coin-disc">1</span>
+        <div class="grow"><div class="nm" id="t1n"></div><div class="ds" id="t1d"></div></div>
+        <div class="amt">$0.99</div>
+      </div>
+      <div class="tier">
+        <span class="coin-disc">8</span>
+        <div class="grow"><div class="nm" id="t8n"></div><div class="ds" id="t8d"></div></div>
+        <div class="amt">$4.99</div>
+      </div>
+      <div class="tier">
+        <span class="coin-disc inf">∞</span>
+        <div class="grow"><div class="nm" id="tmn"></div><div class="ds" id="tmd"></div></div>
+        <div class="amt">$8.99<small id="tmPer"></small></div>
+      </div>
+      <div class="pad">
+        <button type="button" class="primary" data-open-recharge="1" id="openRechargeBtn"></button>
+        <button type="button" data-claim="1" id="resetBtn2"></button>
+      </div>
+    </div>
+
+    <p class="fine" id="fine1"></p>
+    <p class="fine" id="fine2"></p>
+  </aside>
+</div>
+
+<script>
+/* ================= 数据：类型 → 合集（剧） → 集 =================
+   全部为 PromptKami 两个 YouTube 频道已上架的真实 Shorts，
+   用 youtube-nocookie 嵌入播放。 */
+function ep(id, title, channel){ return { id:id, title:title, channel:channel || null, img:"https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" }; }
+
+var CATS = [
+ { key:"couple", accent:"#ff8a00", dramas:[
+  { key:"coupleA", channel:"@promptkamiAI", tags:["family","comedy","sweet"], eps:[
+    ep("45EFtoRgRso", "Their Son's School Calls. The Couple Has Other Questions."),
+    ep("er6d5BbYFqs", "A Kitchen Flirtation Meets a Very Firm Boundary"),
+    ep("fNKq_o__m6U", "A Shopping List Turns Into a Domestic Comedy Routine"),
+    ep("VuCIX8hPs9o", "Her Friend Asks to Borrow Money. His Reaction Says Plenty."),
+    ep("pxcwzYj22Vk", "They Picked New Partners for Their Husbands. The Plan Backfired.")
+  ]},
+  { key:"coupleB", channel:"@promptkamiAI", tags:["romance","comedy","secret"], eps:[
+    ep("-ZqABx7X8JQ", "They Roasted Their Husbands. Then the Masks Came Off."),
+    ep("--fDc6jwV5w", "Her Ex Asks About a Familiar Face in Her Photos"),
+    ep("BuNnrJBkEPg", "Their Fake-Dating Deal Survived the Party. Not the Screen Cast."),
+    ep("tiJ2pLqtAgI", "He Ruined Every Blind Date. Then She Crashed His.")
+  ]}
+ ]},
+ { key:"fantasy", accent:"#b26bff", dramas:[
+  { key:"fantasyA", channel:"@promptkami", tags:["fantasy","adventure","twist"], eps:[
+    ep("7IMZm9rwZhY", "She Asked the Crocodile for One Test Bite. Big Mistake?"),
+    ep("mBmQTntFU6w", "She Picked One Treasure. Then the Car Spoke. (Part 2)"),
+    ep("kdJuRjMvLt4", "He Asked for a Hat. The Toad Gave Him Trousers."),
+    ep("7Mf6009ppvU", "She Fell From the Clouds — One Slash Split the Giant in Two"),
+    ep("Gm2jImzLufE", "She Begged Them to Stop… Then Her Eyes Lit Up in the Fire")
+  ]},
+  { key:"fantasyB", channel:"@promptkami", tags:["heroine","palace","fantasy"], eps:[
+    ep("pcMNC_o-OUU", "She Has a Palace Full of Men. Only One Gets the Wine."),
+    ep("8pWpI5vbEWw", "She Has Horns and the Whole Summer Is Staring at Her"),
+    ep("eU9IGu7-knQ", "One Selfie. One Flash. Now She's Aiming Straight at You"),
+    ep("zhpd7b_nqf8", "She Said Nothing. The Candles Said Everything")
+  ]},
+  { key:"promptLab", channel:"PromptKami", tags:["fantasy","twist"], eps:[
+    ep("1A43EgUCIDs", "One Dark Knight. Twenty Art Styles."),
+    ep("PO9I456egaE", "Saved Skills Aren't a Workflow.")
+  ]}
+ ]},
+ { key:"youth", accent:"#2dd4ee", dramas:[
+  { key:"youthA", channel:"@promptkamiAI", tags:["campus","romance","twist"], eps:[
+    ep("21tghl6IcLs", "A Classroom Joke Takes a Very Strange Turn"),
+    ep("9mt1bHB5Vg8", "She Used the School Bully's Name. Then He Showed Up."),
+    ep("i06_UJ_jdIs", "The Lone Wolf Still Calls to Ask If You're Asleep"),
+    ep("OaYRxaNr_mk", "He Had Nowhere Left to Run. Then She Stepped In", "@promptkami")
+  ]},
+  { key:"youthB", channel:"@promptkamiAI", tags:["rebirth","twist","romance"], eps:[
+    ep("NasLtAqmRSc", "A Dog Stole the Bridal Ball. She Found a Very Different Suitor."),
+    ep("xDU5wKNWyy8", "She Was Reborn at 18. This Time, She Won't Chase Him."),
+    ep("DKlwNqAjDko", "She Asked Her Brother to Take Her Home. It Was the Prince.")
+  ]}
+ ]}
+];
+
+var ALL = [];
+CATS.forEach(function(c, ci){ c.dramas.forEach(function(d, di){
+  d.cat = ci; d.idx = di; d.g = ALL.length; d.img = d.eps[0].img;
+  ALL.push(d);
+}); });
+
+var S = { cat:0, drama:0, ep:0 };
+var resume = {}, liked = {};
+var animating = false, soundOn = false, started = false;
+var L = "zh";
+
+/* ================= 网站界面语言：中文 / English / 日本語 / 한국어 / Español =================
+   首次打开按系统/浏览器语言自动识别；手动切换后记住选择，优先于自动识别。 */
+var LANGS = [
+  { code:"zh", name:"中文", html:"zh-CN" },
+  { code:"en", name:"English", html:"en" },
+  { code:"ja", name:"日本語", html:"ja" },
+  { code:"ko", name:"한국어", html:"ko" },
+  { code:"es", name:"Español (México)", html:"es-MX" }
+];
+var I18N = {
+zh: {
+  lib:"剧库", coinDisc:"币", like:"喜欢", episodes:"选集",
+  muted:"静音中", sound:"有声", memberActive:"包月中", walletAria:"充值与 VIP 会员",
+  catPos:"上下刷 · <b>{cat}</b> 第 {a} / {b} 部",
+  free:"免费看", unlock1:"$0.99 解锁", memberFree:"包月免费看", unlocked:"已解锁",
+  viewers:"<b>{total}</b> 人看过 · <b>{live}</b> 人正在看", langAuto:"自动（跟随系统）", docTitle:"AI短剧刷刷版", epTitle:"第 {n} 集 · {title}",
+  obTitle:"两个方向，刷遍短剧",
+  obBody:"<b>上下刷</b>　在同类型里换一部剧<br><b>左右刷</b>　看这部剧的前后集<br>点剧名选集，点 tag 跳同类<br><b>前 2 集免费</b>，之后 $0.99 解锁 1 集<br>VIP $8.99/月：无限看 + 全部提示词包<br>界面语言按系统自动识别，右上角可切换",
+  startBtn:"开始刷 · 开声音",
+  lockTitle:"第 {n} 集还没解锁",
+  lockDesc:"前 {free} 集免费。之后 <b>$0.99 解锁本集</b>，或 8 币 $4.99 慢慢追；开 VIP 全站无限看，提示词包也全含。",
+  unlockWithCoin:"$0.99 解锁本集 · 去 Stripe",
+  rechargeFrom:"充值解锁 · $0.99 起",
+  lockRecharge:"开通 VIP · $8.99/月",
+  lockBal:"付款在 Stripe 完成；付完用<b>付款邮箱</b>绑定 / 恢复权益。8 币 $4.99 档在充值面板里。",
+  toastNextLocked:"下一集 $0.99 解锁", toastAutoNext:"自动连播下一集",
+  toastSeriesDone:"这部看完了，接同类型的下一部",
+  toastFirst:"已经是第 1 集了", toastLast:"最后一集了，上下刷换一部同类型的",
+  toastLoading:"视频还在加载，先刷着看剧库也行",
+  ytFailTitle:"播放器没加载出来", ytFailBody:"当前预览可能拦截了 YouTube 嵌入，所以一直停在加载。重试一次，或直接去 YouTube 看这一集；上下左右刷剧不受影响。", ytRetry:"重试加载播放器", ytWatch:"去 YouTube 看本集 ↗", ytKeepBrowsing:"先刷着看", toastRetrying:"正在重新加载播放器…",
+  toastLastSwipe:"这部到最后一集了，上下刷换同类下一部",
+  toastCatSwitch:"切到「{cat}」，上下刷就在这个类型里",
+  toastStart:"上下刷换同类，左右刷切集，试试看",
+  dragNextSeries:"↑ 同类下一部 · {title}", dragPrevSeries:"↓ 同类上一部 · {title}",
+  dragNextEp:"下一集 EP{n}{lock} →", dragPrevEp:"← 上一集 EP{n}{lock}",
+  dragLock:" · $0.99 解锁", dragLast:"最后一集", dragFirst:"第 1 集",
+  sheetSelect:"选集 · 点了直接跳", sheetEpList:"每集标题",
+  sheetSameType:"同类型 · {cat}（上下刷也能到）", watching:"在看", coin1short:"$0.99",
+  metaLine:"{cat} · {tags}<br>全 {total} 集 · 前 {free} 集免费，之后 $0.99 / 集 · VIP 无限看 · 看到第 {n} 集",
+  realNote:"{channel} 真实 Shorts",
+  cardCnt:"{total} 集 · 前{free}免费",
+  tagCatDesc:"这是一个<b>类型</b>：跳过去之后，上下刷就只在「{tag}」的 {n} 部里循环。",
+  tagDesc:"带 #{tag} 的剧共 <b>{n} 部</b>，跨类型也能一键跳。",
+  tagPick:"点一部开刷",
+  libTitle:"剧库", libSub:"按类型排。选一部进去，<b>上下刷</b>就在它那个类型里逛，<b>左右刷</b>追集数。",
+  libNote:"全部 27 集都是 PromptKami 两个 YouTube 频道（@promptkami / @promptkamiAI）已上架的真实 Shorts，嵌进来直接播，网站不存视频。带提示词包的剧，右侧会出现「提示词」按钮；提示词包不再单卖，VIP 专享。界面语言首次打开按系统自动识别，右上角可手动切换。",
+  rechargeTitle:"充值 / 开通 VIP",
+  rechargeSub:"每部剧<b>前 {free} 集免费</b>。之后单集 $0.99、8 币 $4.99，或 VIP $8.99/月全站无限看 + 全部提示词包。点购买跳转 Stripe 付款，付完用付款邮箱绑定 / 恢复权益。",
+  walletMember:"包月无限已开通", walletMemberSub:"全站所有剧免费看，不用再买币",
+  walletBal:"当前余额 <b>{coins} 币</b>", walletBalSub:"可解锁 {coins} 集 · 币不过期",
+  buy:"去 Stripe 购买", openMember:"开通 VIP", owned:"已开通", memberOn:"包月中", paying:"支付中…",
+  resetWallet:"重置演示钱包（币清零 · 取消包月 · 重新锁定）",
+  rechargeNote:"提示词包不再单独出售：只有 VIP 能下载全部提示词包。付款在 Stripe 安全完成，本页不会自动到账或解锁；付款后请用付款邮箱在领取页绑定 / 恢复权益，提示词包也在那里下载。",
+  toastUnlockedBuy:"支付成功，已用 1 币解锁本集", toastUnlocked:"已解锁本集，扣 1 币",
+  toastBalance:" · 余额 {coins} 币", toastMember:"包月开通成功，全站无限看",
+  toastBought:"支付成功 +{coins} 币 · 余额 {bal} 币",
+  toastReset:"演示钱包已重置：0 币，未开通包月",
+  langTitle:"界面语言",
+  langNote:"首次打开会按系统语言自动显示；手动选择后会记住，下次优先用你选的。选「自动」可回到跟随系统。",
+  prod1name:"1 币 · 解锁本集", prod1desc:"解锁<b>当前这一集</b>，解锁后可反复看",
+  prod8name:"8 币", prod8tag:"最划算", prod8desc:"约 <b>$0.62 / 集</b>，比单买省 37%，够追完一整部",
+  prodMname:"VIP 包月", prodMtag:"最划算", prodMdesc:"全站<b>无限看</b> + 全部提示词包免费下载",
+  perMonth:"/月",
+  walletBtnLb:"VIP / 充值",
+  promptBtn:"提示词",
+  promptTitle:"这集有提示词包",
+  promptSub:"「{title}」的完整提示词包不再单独出售，<b>VIP 专享</b>：开通 VIP 即可下载全部提示词包，全站短剧也无限看。",
+  vipTitle:"VIP 权益",
+  vipB1:"全站短剧无限看（含付费集）",
+  vipB2:"全部提示词包免费下载，不再单卖",
+  vipB3:"订阅期内新剧 + 新提示词包都包含",
+  vipB4:"随时取消，取消后用到账期结束",
+  vipCta:"开通 VIP · $8.99/月（Stripe）",
+  vipClaim:"已是 VIP，用付款邮箱领取",
+  pH1:"上下换剧，<br><em>左右切集。</em>",
+  pLede:"抖音式竖屏刷刷看，但看剧不迷路：一个方向管「看哪部」，另一个方向管「看到第几集」。左侧就是能直接上手的样子，鼠标拖、滚轮、方向键都行。界面语言首次打开按系统自动识别（中文 / English / 日本語 / 한국어 / Español），右上角可手动切换并记住选择。",
+  g1t:"上下刷 · 同类型换剧", g1p:"只在当前类型里循环，不会被算法刷到别处去。刷走再刷回来，集数还停在你离开的那一集。",
+  g2t:"左右刷 · 前后集", g2p:"左滑下一集，右滑回上一集。播完自动连下一集，最后一集播完自动接同类型的下一部。",
+  g3t:"剧名和 tag 都是入口", g3p:"点剧名开选集和剧情介绍；点任意 tag 看带这个 tag 的全部剧，一点就跳。底部进度条按集分段，也能直接点。",
+  nowLb:"正在播放", pad1:"↑ 上一部同类", pad2:"↓ 下一部同类", pad3:"← 上一集", pad4:"下一集 →",
+  priceLb:"付费 · Stripe 三档",
+  panelWalletMember:"包月无限已开通 · 全站免费看（余额 <b>{coins} 币</b>）",
+  panelWalletBal:"前 {free} 集免费 · 单集 $0.99 · 8 币 $4.99 · VIP $8.99/月",
+  t1d:"解锁当前 1 集，解锁后可反复看", t8n:"8 币 · 最划算",
+  t8d:"约 $0.62 / 集，比单买省 37%，够追完一整部", tmd:"无限看 + 全部提示词包，随时取消",
+  openRecharge:"打开充值 / VIP 面板", resetDemo:"已是 VIP？用付款邮箱领取",
+  fine1:"<b>付费怎么接的：</b>三档都走原来的 Stripe Payment Links——1 币 $0.99（带本集 ID）、8 币 $4.99、VIP $8.99/月。点购买真实跳转 Stripe，本页不模拟到账；付款后用付款邮箱绑定 / 恢复权益。提示词包不再单卖，VIP 专享，在领取页下载。",
+  fine2:"<b>内容和语言：</b>27 集全部是 @promptkami 与 @promptkamiAI 已上架的真实 YouTube Shorts，嵌 youtube-nocookie 播放，网站不存视频。带提示词包的剧右侧有「提示词」按钮。网站界面提供中文 / English / 日本語 / 한국어 / Español（墨西哥）五种语言：首次打开按系统/浏览器语言自动识别，手动切换后记住选择，之后优先用手动选择。",
+  cats:{ couple:"夫妻恋爱", fantasy:"奇幻冒险", youth:"青春反转" },
+  catsShort:{ couple:"夫妻", fantasy:"奇幻", youth:"青春" },
+  series:{ promptLab:"提示词实验室", coupleA:"夫妻日常大作战", coupleB:"恋爱心机局", fantasyA:"奇幻奇遇记",
+           fantasyB:"她的主场", youthA:"校园青春", youthB:"命运反转" },
+  syn:{ promptLab:"画风实验与工作流拆解——这两集都附完整提示词包，VIP 可直接下载。", coupleA:"学校来电、厨房边界、购物清单——PromptKami 夫妻日常喜剧合集，越认真越好笑。",
+        coupleB:"吐槽老公、前任试探、假恋爱、相亲局中局，恋爱里的心机一集一个反转。",
+        fantasyA:"鳄鱼、会说话的车、给裤子的蛤蟆、云端一剑——奇幻奇遇，一集一个怪世界。",
+        fantasyB:"满宫男人、头上的角、自拍闪光、蜡烛替她说话。她的主场，她说了算。",
+        youthA:"教室玩笑、校霸名字、深夜来电、走投无路时她出现——青春里全是意外。",
+        youthB:"绣球被狗叼走、重生回 18 岁、哥哥原来是王子，命运专挑这一集反转。" },
+  tags:{ family:"家庭", comedy:"喜剧", sweet:"甜宠", romance:"恋爱", fantasy:"奇幻",
+         adventure:"冒险", heroine:"大女主", palace:"宫廷", campus:"校园",
+         rebirth:"重生", twist:"反转", secret:"秘密" }
+},
+en: {
+  lib:"Library", coinDisc:"C", like:"Like", episodes:"Episodes",
+  muted:"Muted", sound:"Sound on", memberActive:"Member", walletAria:"Top up & VIP membership",
+  catPos:"Swipe ↕ · <b>{cat}</b> {a} / {b}",
+  free:"Free", unlock1:"Unlock $0.99", memberFree:"Member · Free", unlocked:"Unlocked",
+  viewers:"<b>{total}</b> watched · <b>{live}</b> watching now", langAuto:"Auto (follow system)", docTitle:"AI Short Dramas", epTitle:"EP {n} · {title}",
+  obTitle:"Two directions, every drama",
+  obBody:"<b>Swipe up / down</b> — switch dramas in this genre<br><b>Swipe left / right</b> — previous / next episode<br>Tap the title for episodes, tap a tag to jump<br><b>First 2 episodes free</b>, then $0.99 per episode<br>VIP $8.99/mo: unlimited + every prompt pack<br>Interface language follows your system — switch it top right",
+  startBtn:"Start watching · Sound on",
+  lockTitle:"Episode {n} is locked",
+  lockDesc:"The first {free} episodes are free. Then <b>unlock this episode for $0.99</b>, get 8 coins for $4.99, or go VIP for unlimited viewing plus every prompt pack.",
+  unlockWithCoin:"Unlock this episode · $0.99 on Stripe",
+  rechargeFrom:"Top up to unlock · from $0.99",
+  lockRecharge:"Go VIP · $8.99/mo",
+  lockBal:"Payment happens on Stripe; afterwards bind / restore your access with your <b>payment email</b>. The 8-coin $4.99 pack is in the top-up panel.",
+  toastNextLocked:"Next episode unlocks for $0.99", toastAutoNext:"Playing next episode",
+  toastSeriesDone:"Series finished — next one in this genre",
+  toastFirst:"This is episode 1", toastLast:"Last episode — swipe up/down for another drama",
+  toastLoading:"Video still loading — browse the library meanwhile",
+  ytFailTitle:"The player didn't load", ytFailBody:"This preview may be blocking the YouTube embed, so it stays stuck loading. Retry, or watch this episode on YouTube — swiping still works either way.", ytRetry:"Retry loading the player", ytWatch:"Watch this episode on YouTube ↗", ytKeepBrowsing:"Keep browsing", toastRetrying:"Reloading the player…",
+  toastLastSwipe:"Last episode — swipe up/down for the next drama",
+  toastCatSwitch:"Switched to {cat} — swipe up/down stays in this genre",
+  toastStart:"Up/down for dramas, left/right for episodes — try it",
+  dragNextSeries:"↑ Next in genre · {title}", dragPrevSeries:"↓ Previous in genre · {title}",
+  dragNextEp:"Next EP{n}{lock} →", dragPrevEp:"← Previous EP{n}{lock}",
+  dragLock:" · $0.99", dragLast:"Last episode", dragFirst:"Episode 1",
+  sheetSelect:"Episodes · tap to jump", sheetEpList:"Episode titles",
+  sheetSameType:"Same genre · {cat} (or swipe up/down)", watching:"Watching", coin1short:"$0.99",
+  metaLine:"{cat} · {tags}<br>{total} episodes · first {free} free, then $0.99 each · VIP unlimited · on episode {n}",
+  realNote:"Real Shorts from {channel}",
+  cardCnt:"{total} eps · first {free} free",
+  tagCatDesc:"This is a <b>genre</b>: jump in and swiping up/down cycles through its {n} dramas only.",
+  tagDesc:"<b>{n} dramas</b> tagged #{tag}, across genres — tap to jump.",
+  tagPick:"Tap a drama to start",
+  libTitle:"Library", libSub:"By genre. Pick one, then <b>swipe up/down</b> within its genre and <b>left/right</b> through episodes.",
+  libNote:"All 27 episodes are real Shorts already published on PromptKami's two YouTube channels (@promptkami / @promptkamiAI), embedded for playback — this site stores no video. Episodes with a prompt pack show a Prompt button on the right; prompt packs are no longer sold separately — VIP only. The interface language is detected from your system on first visit; switch it anytime at the top right.",
+  rechargeTitle:"Top up / Go VIP",
+  rechargeSub:"Every drama's <b>first {free} episodes are free</b>. Then $0.99 per episode, 8 coins for $4.99, or VIP at $8.99/mo for unlimited viewing + every prompt pack. Buy buttons open Stripe checkout; afterwards bind / restore access with your payment email.",
+  walletMember:"Monthly unlimited active", walletMemberSub:"Every drama free — no more coins needed",
+  walletBal:"Balance <b>{coins} coins</b>", walletBalSub:"Unlocks {coins} episodes · coins never expire",
+  buy:"Buy on Stripe", openMember:"Go VIP", owned:"Active", memberOn:"Member", paying:"Paying…",
+  resetWallet:"Reset demo wallet (coins to 0 · cancel monthly · re-lock)",
+  rechargeNote:"Prompt packs are no longer sold separately: only VIP members can download them all. Payment is completed securely on Stripe — this page does not credit or unlock anything automatically. After paying, bind / restore your access with your payment email on the claim page, where prompt packs are downloaded too.",
+  toastUnlockedBuy:"Payment done — unlocked with 1 coin", toastUnlocked:"Unlocked · 1 coin spent",
+  toastBalance:" · balance {coins} coins", toastMember:"Monthly active — unlimited viewing",
+  toastBought:"Payment done +{coins} coins · balance {bal}",
+  toastReset:"Demo wallet reset: 0 coins, no membership",
+  langTitle:"Interface language",
+  langNote:"On first visit the site follows your system language. Pick one manually and it's remembered for next time; choose Auto to follow the system again.",
+  prod1name:"1 coin · this episode", prod1desc:"Unlock <b>the current episode</b>, rewatch anytime",
+  prod8name:"8 coins", prod8tag:"Best value", prod8desc:"About <b>$0.62 / episode</b>, 37% less than singles — enough for a full drama",
+  prodMname:"VIP monthly", prodMtag:"Best value", prodMdesc:"<b>Unlimited</b> viewing + every prompt pack free to download",
+  perMonth:"/mo",
+  walletBtnLb:"VIP / Top up",
+  promptBtn:"Prompt",
+  promptTitle:"This episode has a prompt pack",
+  promptSub:"The full prompt pack for “{title}” is no longer sold separately — <b>VIP only</b>. Go VIP to download every prompt pack and watch every drama without limits.",
+  vipTitle:"VIP benefits",
+  vipB1:"Unlimited viewing of every drama (paid episodes included)",
+  vipB2:"Every prompt pack free to download — no more single-pack sales",
+  vipB3:"New dramas and new prompt packs during your subscription are included",
+  vipB4:"Cancel anytime; access runs until the end of the billing period",
+  vipCta:"Go VIP · $8.99/mo (Stripe)",
+  vipClaim:"Already VIP? Claim with your payment email",
+  pH1:"Up/down for dramas,<br><em>left/right for episodes.</em>",
+  pLede:"Douyin-style vertical swiping without losing your place: one direction picks the drama, the other picks the episode. The phone on the left is live — drag, scroll, or use arrow keys. The interface language is auto-detected from your system on first visit (中文 / English / 日本語 / 한국어 / Español); switch it at the top right and your choice is remembered.",
+  g1t:"Up/down · dramas in this genre", g1p:"Cycles within the current genre only — the algorithm never throws you elsewhere. Swipe away and back; your episode is where you left it.",
+  g2t:"Left/right · episodes", g2p:"Swipe left for the next episode, right to go back. Playback auto-advances, and after the finale it rolls into the next drama in the genre.",
+  g3t:"Titles and tags are doors", g3p:"Tap the drama title for episodes and synopsis; tap any tag to see every drama with it and jump in one tap. The segmented progress bar at the bottom is tappable too.",
+  nowLb:"NOW PLAYING", pad1:"↑ Previous drama", pad2:"↓ Next drama", pad3:"← Previous ep", pad4:"Next ep →",
+  priceLb:"PAYWALL · THREE STRIPE PLANS",
+  panelWalletMember:"Monthly unlimited active · everything free (balance <b>{coins} coins</b>)",
+  panelWalletBal:"First {free} episodes free · $0.99 each · 8 coins $4.99 · VIP $8.99/mo",
+  t1d:"Unlock the current episode, rewatch anytime", t8n:"8 coins · Best value",
+  t8d:"About $0.62 / episode, 37% less than singles — a full drama's worth", tmd:"Unlimited + every prompt pack, cancel anytime",
+  openRecharge:"Open top-up / VIP panel", resetDemo:"Already VIP? Claim with payment email",
+  fine1:"<b>How payment works:</b> all three plans use the existing Stripe Payment Links — 1 coin $0.99 (tagged with this episode's ID), 8 coins $4.99, VIP $8.99/mo. Buy buttons really open Stripe; this page never fakes a credit. After paying, bind / restore access with your payment email. Prompt packs are no longer sold separately — VIP only, downloaded from the claim page.",
+  fine2:"<b>Content and language:</b> all 27 episodes are real YouTube Shorts from @promptkami and @promptkamiAI, embedded via youtube-nocookie; the site stores no video. Episodes with a prompt pack show a Prompt button on the right. The site interface comes in 中文 / English / 日本語 / 한국어 / Español (México): auto-detected from your system/browser language on first visit, and a manual choice is remembered and takes priority after that.",
+  cats:{ couple:"Couple & Love", fantasy:"Fantasy", youth:"Youth & Twists" },
+  catsShort:{ couple:"Love", fantasy:"Fantasy", youth:"Youth" },
+  series:{ promptLab:"Prompt Lab", coupleA:"Couple Life, Daily Battles", coupleB:"Love Games", fantasyA:"Fantasy Encounters",
+           fantasyB:"Her Stage", youthA:"School Days", youthB:"Fate, Rewritten" },
+  syn:{ promptLab:"Style experiments and workflow breakdowns — both episodes come with a full prompt pack, free for VIP to download.", coupleA:"A call from school, a kitchen boundary, a shopping list — PromptKami's couple comedy collection. The more serious, the funnier.",
+        coupleB:"Roasting husbands, an ex probing, fake dating, blind-date traps — one twist per episode.",
+        fantasyA:"A crocodile, a talking car, a toad handing out trousers, one slash from the clouds — a strange world per episode.",
+        fantasyB:"A palace of men, horns in summer, a selfie flash, candles speaking for her. Her stage, her rules.",
+        youthA:"A classroom joke, the school bully's name, a late-night call, rescue at the last moment — youth is full of surprises.",
+        youthB:"A dog steals the bridal ball, reborn at 18, a brother who is really a prince — fate flips every episode." },
+  tags:{ family:"Family", comedy:"Comedy", sweet:"Sweet", romance:"Romance", fantasy:"Fantasy",
+         adventure:"Adventure", heroine:"Heroine", palace:"Palace", campus:"School",
+         rebirth:"Rebirth", twist:"Twist", secret:"Secret" }
+},
+ja: {
+  lib:"ライブラリ", coinDisc:"枚", like:"いいね", episodes:"話数",
+  muted:"ミュート中", sound:"音声オン", memberActive:"月額中", walletAria:"チャージとVIP会員",
+  catPos:"上下スワイプ · <b>{cat}</b> {a} / {b} 本目",
+  free:"無料", unlock1:"$0.99で解放", memberFree:"月額で無料", unlocked:"解放済み",
+  viewers:"<b>{total}</b>人が視聴 · <b>{live}</b>人が視聴中", langAuto:"自動（システムに合わせる）", docTitle:"AIショートドラマ", epTitle:"第{n}話 · {title}",
+  obTitle:"2つの方向で、全部見られる",
+  obBody:"<b>上下スワイプ</b>　同じジャンルで作品を切替<br><b>左右スワイプ</b>　前後の話へ<br>タイトルで話数選択、タグでジャンプ<br><b>最初の2話は無料</b>、以降1話$0.99<br>VIP月額$8.99：見放題＋全プロンプトパック<br>表示言語はシステムに自動で合わせます。右上で切替可能",
+  startBtn:"視聴開始 · 音声オン",
+  lockTitle:"第{n}話はまだロック中",
+  lockDesc:"最初の{free}話は無料。以降は<b>この話を$0.99で解放</b>、8コイン$4.99、またはVIPで全作品見放題＋全プロンプトパック。",
+  unlockWithCoin:"この話を解放 · Stripeで$0.99",
+  rechargeFrom:"チャージして解放 · $0.99から",
+  lockRecharge:"VIPに加入 · 月額$8.99",
+  lockBal:"支払いはStripeで完了します。支払い後は<b>支払い用メール</b>で特典を連携／復元。8コイン$4.99はチャージパネルにあります。",
+  toastNextLocked:"次の話は$0.99で解放", toastAutoNext:"次の話を再生します",
+  toastSeriesDone:"この作品は終了。同ジャンルの次へ",
+  toastFirst:"第1話です", toastLast:"最終話です。上下スワイプで別の作品へ",
+  toastLoading:"動画を読み込み中。先にライブラリをどうぞ",
+  ytFailTitle:"プレイヤーが読み込めません", ytFailBody:"このプレビューがYouTube埋め込みをブロックしている可能性があります。再試行するか、YouTubeでこの話をご覧ください。スワイプはそのまま使えます。", ytRetry:"プレイヤーを再読み込み", ytWatch:"YouTubeでこの話を見る ↗", ytKeepBrowsing:"先に眺める", toastRetrying:"プレイヤーを再読み込み中…",
+  toastLastSwipe:"最終話です。上下スワイプで次の作品へ",
+  toastCatSwitch:"「{cat}」に切替。上下スワイプはこのジャンル内だけ",
+  toastStart:"上下で作品、左右で話数。試してみて",
+  dragNextSeries:"↑ 同ジャンルの次 · {title}", dragPrevSeries:"↓ 同ジャンルの前 · {title}",
+  dragNextEp:"次の話 EP{n}{lock} →", dragPrevEp:"← 前の話 EP{n}{lock}",
+  dragLock:" · $0.99", dragLast:"最終話", dragFirst:"第1話",
+  sheetSelect:"話数選択 · タップでジャンプ", sheetEpList:"各話タイトル",
+  sheetSameType:"同ジャンル · {cat}（上下スワイプでも）", watching:"視聴中", coin1short:"$0.99",
+  metaLine:"{cat} · {tags}<br>全{total}話 · 最初の{free}話無料、以降1話$0.99 · VIP見放題 · 第{n}話を視聴中",
+  realNote:"{channel} の実在Shorts",
+  cardCnt:"全{total}話 · 最初{free}話無料",
+  tagCatDesc:"これは<b>ジャンル</b>です。移動すると上下スワイプは「{tag}」の{n}本だけを循環します。",
+  tagDesc:"#{tag} の作品は全<b>{n}本</b>。ジャンルを越えてワンタップで移動。",
+  tagPick:"作品をタップして開始",
+  libTitle:"ライブラリ", libSub:"ジャンル別。選んで入れば、<b>上下スワイプ</b>はそのジャンル内、<b>左右スワイプ</b>で話数を追えます。",
+  libNote:"全27話はPromptKamiの2つのYouTubeチャンネル（@promptkami / @promptkamiAI）に公開済みの実在Shortsを埋め込み再生しています。サイトは動画を保持しません。プロンプトパック付きの話には右側に「プロンプト」ボタンが出ます。パックの単品販売は終了し、VIP限定です。表示言語は初回アクセス時にシステムから自動判定され、右上でいつでも切り替えられます。",
+  rechargeTitle:"チャージ / VIP加入",
+  rechargeSub:"各作品の<b>最初の{free}話は無料</b>。以降は1話$0.99、8コイン$4.99、またはVIP月額$8.99で見放題＋全プロンプトパック。購入ボタンでStripe決済へ。支払い後は支払い用メールで特典を連携／復元できます。",
+  walletMember:"月額見放題が有効", walletMemberSub:"全作品無料。コインはもう不要です",
+  walletBal:"残高 <b>{coins}コイン</b>", walletBalSub:"{coins}話解放可能 · コインに期限なし",
+  buy:"Stripeで購入", openMember:"VIPに加入", owned:"加入中", memberOn:"月額中", paying:"支払い中…",
+  resetWallet:"デモウォレットをリセット（コイン0 · 月額解約 · 再ロック）",
+  rechargeNote:"プロンプトパックの単品販売は終了しました。全パックをダウンロードできるのはVIPだけです。支払いはStripeで安全に完了し、このページで自動付与／解放はされません。支払い後は受取ページで支払い用メールを使って特典を連携／復元してください。パックのダウンロードもそこでできます。",
+  toastUnlockedBuy:"支払い完了。1コインで解放しました", toastUnlocked:"解放しました · 1コイン消費",
+  toastBalance:" · 残高 {coins}コイン", toastMember:"月額加入完了。全作品見放題",
+  toastBought:"支払い完了 +{coins}コイン · 残高 {bal}",
+  toastReset:"デモウォレットをリセット：0コイン、月額なし",
+  langTitle:"表示言語",
+  langNote:"初回はシステムの言語に合わせて表示します。手動で選ぶと記憶され、次回から優先されます。「自動」を選ぶとシステム追従に戻ります。",
+  prod1name:"1コイン · この話", prod1desc:"<b>現在の話</b>を解放、何度でも視聴可能",
+  prod8name:"8コイン", prod8tag:"お得", prod8desc:"約<b>$0.62 / 話</b>、単品より37%お得。1作品まるごと見られる",
+  prodMname:"VIP月額", prodMtag:"お得", prodMdesc:"全作品<b>見放題</b>＋全プロンプトパック無料ダウンロード",
+  perMonth:"/月",
+  walletBtnLb:"VIP / チャージ",
+  promptBtn:"プロンプト",
+  promptTitle:"この話にはプロンプトパックがあります",
+  promptSub:"「{title}」の完全版プロンプトパックは単品販売を終了し、<b>VIP限定</b>になりました。VIPなら全パックをダウンロードでき、全作品も見放題です。",
+  vipTitle:"VIP特典",
+  vipB1:"全作品見放題（有料話を含む）",
+  vipB2:"全プロンプトパック無料ダウンロード。単品販売は終了",
+  vipB3:"契約期間中の新作ドラマ＋新プロンプトパックも含む",
+  vipB4:"いつでも解約可能。解約後も請求期間の終了まで利用可能",
+  vipCta:"VIPに加入 · 月額$8.99（Stripe）",
+  vipClaim:"VIPの方は支払い用メールで受取",
+  pH1:"上下で作品、<br><em>左右で話数。</em>",
+  pLede:"縦型スワイプで迷わない：一方は「どの作品」、もう一方は「第何話」。左のスマホはそのまま操作できます。ドラッグ、ホイール、矢印キー対応。表示言語は初回にシステムから自動判定（中文 / English / 日本語 / 한국어 / Español）。右上で切り替えると選択が記憶されます。",
+  g1t:"上下 · 同ジャンルの作品", g1p:"現在のジャンル内だけを循環。アルゴリズムに飛ばされません。離れて戻っても、話数はそのまま。",
+  g2t:"左右 · 前後の話", g2p:"左スワイプで次の話、右で前の話。自動で次話へ、最終話の後は同ジャンルの次の作品へ。",
+  g3t:"タイトルとタグが入口", g3p:"作品名タップで話数とあらすじ、タグタップで同じタグの全作品へワンタップ。下の話数バーもタップ可能。",
+  nowLb:"再生中", pad1:"↑ 前の作品", pad2:"↓ 次の作品", pad3:"← 前の話", pad4:"次の話 →",
+  priceLb:"有料 · Stripe 3プラン",
+  panelWalletMember:"月額見放題が有効 · 全作品無料（残高 <b>{coins}コイン</b>）",
+  panelWalletBal:"最初の{free}話無料 · 1話$0.99 · 8コイン$4.99 · VIP月額$8.99",
+  t1d:"現在の1話を解放、何度でも視聴可能", t8n:"8コイン · お得",
+  t8d:"約$0.62 / 話、単品より37%お得。1作品分", tmd:"見放題＋全プロンプトパック、いつでも解約",
+  openRecharge:"チャージ / VIPパネルを開く", resetDemo:"VIPの方は支払い用メールで受取",
+  fine1:"<b>決済の仕組み：</b>3プランとも既存のStripe Payment Linksを使います——1コイン$0.99（この話のID付き）、8コイン$4.99、VIP月額$8.99。購入ボタンで実際にStripeへ移動し、このページで付与を装うことはありません。支払い後は支払い用メールで特典を連携／復元。プロンプトパックは単品販売終了、VIP限定で受取ページからダウンロードできます。",
+  fine2:"<b>コンテンツと言語：</b>全27話は @promptkami と @promptkamiAI の実在YouTube Shortsを youtube-nocookie で埋め込み再生。サイトは動画を保持しません。プロンプトパック付きの話には右側に「プロンプト」ボタンが出ます。サイトの表示言語は中文 / English / 日本語 / 한국어 / Español（メキシコ）の5言語：初回はシステム／ブラウザの言語から自動判定し、手動で切り替えると選択が記憶されて優先されます。",
+  cats:{ couple:"夫婦と恋愛", fantasy:"ファンタジー", youth:"青春と逆転" },
+  catsShort:{ couple:"夫婦", fantasy:"幻想", youth:"青春" },
+  series:{ promptLab:"プロンプトラボ", coupleA:"夫婦の日常バトル", coupleB:"恋の駆け引き", fantasyA:"ふしぎな冒険",
+           fantasyB:"彼女の舞台", youthA:"学園青春", youthB:"運命の逆転" },
+  syn:{ promptLab:"画風実験とワークフロー解説——この2話には完全版プロンプトパック付き。VIPはそのままダウンロードできます。", coupleA:"学校からの電話、キッチンの境界線、買い物リスト。PromptKamiの夫婦コメディ集。真面目なほど笑える。",
+        coupleB:"夫いじり、元彼の探り、偽装恋愛、お見合いの罠。恋の駆け引きは毎話逆転。",
+        fantasyA:"ワニ、しゃべる車、ズボンを渡すヒキガエル、雲からの一太刀。毎話ふしぎな世界。",
+        fantasyB:"宮殿いっぱいの男たち、夏の角、自撮りの閃光、代わりに語るろうそく。彼女の舞台、彼女のルール。",
+        youthA:"教室のジョーク、番長の名前、深夜の電話、絶体絶命の救出。青春は意外だらけ。",
+        youthB:"犬がさらった花嫁の玉、18歳に転生、兄は実は王子。運命は毎話ひっくり返る。" },
+  tags:{ family:"家族", comedy:"コメディ", sweet:"甘い恋", romance:"恋愛", fantasy:"幻想",
+         adventure:"冒険", heroine:"ヒロイン", palace:"宮廷", campus:"学園",
+         rebirth:"転生", twist:"どんでん返し", secret:"秘密" }
+},
+ko: {
+  lib:"라이브러리", coinDisc:"개", like:"좋아요", episodes:"회차",
+  muted:"음소거 중", sound:"소리 켜짐", memberActive:"월정액 중", walletAria:"충전 및 VIP 멤버십",
+  catPos:"위아래 스와이프 · <b>{cat}</b> {a} / {b}편",
+  free:"무료", unlock1:"$0.99 해제", memberFree:"월정액 무료", unlocked:"잠금 해제됨",
+  viewers:"<b>{total}</b>명 시청 · <b>{live}</b>명 시청 중", langAuto:"자동 (시스템 따르기)", docTitle:"AI 숏드라마", epTitle:"{n}화 · {title}",
+  obTitle:"두 방향으로, 모든 드라마",
+  obBody:"<b>위아래 스와이프</b>　같은 장르에서 작품 교체<br><b>좌우 스와이프</b>　이전/다음 회차<br>제목을 눌러 회차 선택, 태그를 눌러 이동<br><b>처음 2화 무료</b>, 이후 1화에 $0.99<br>VIP 월 $8.99: 무제한 + 전체 프롬프트 팩<br>인터페이스 언어는 시스템을 자동으로 따릅니다. 오른쪽 위에서 전환",
+  startBtn:"시청 시작 · 소리 켜기",
+  lockTitle:"{n}화는 아직 잠겨 있어요",
+  lockDesc:"처음 {free}화는 무료입니다. 이후 <b>이 회차 $0.99 해제</b>, 8코인 $4.99, 또는 VIP로 전 작품 무제한 + 전체 프롬프트 팩.",
+  unlockWithCoin:"이 회차 해제 · Stripe $0.99",
+  rechargeFrom:"충전하고 해제 · $0.99부터",
+  lockRecharge:"VIP 가입 · 월 $8.99",
+  lockBal:"결제는 Stripe에서 완료됩니다. 결제 후 <b>결제 이메일</b>로 혜택을 연결/복원하세요. 8코인 $4.99는 충전 패널에 있어요.",
+  toastNextLocked:"다음 회차는 $0.99 해제", toastAutoNext:"다음 회차 재생",
+  toastSeriesDone:"이 작품 종료. 같은 장르 다음 작품으로",
+  toastFirst:"1화입니다", toastLast:"마지막 회차예요. 위아래로 다른 작품을 보세요",
+  toastLoading:"영상 로딩 중. 먼저 라이브러리를 둘러보세요",
+  ytFailTitle:"플레이어가 로딩되지 않았어요", ytFailBody:"현재 미리보기가 YouTube 임베드를 차단해 로딩에서 멈춘 것 같아요. 다시 시도하거나 YouTube에서 이 회차를 보세요. 스와이프는 그대로 됩니다.", ytRetry:"플레이어 다시 로딩", ytWatch:"YouTube에서 이 회차 보기 ↗", ytKeepBrowsing:"먼저 둘러보기", toastRetrying:"플레이어 다시 로딩 중…",
+  toastLastSwipe:"마지막 회차예요. 위아래 스와이프로 다음 작품",
+  toastCatSwitch:"「{cat}」로 전환. 위아래 스와이프는 이 장르 안에서만",
+  toastStart:"위아래는 작품, 좌우는 회차. 해보세요",
+  dragNextSeries:"↑ 같은 장르 다음 · {title}", dragPrevSeries:"↓ 같은 장르 이전 · {title}",
+  dragNextEp:"다음 화 EP{n}{lock} →", dragPrevEp:"← 이전 화 EP{n}{lock}",
+  dragLock:" · $0.99", dragLast:"마지막 회차", dragFirst:"1화",
+  sheetSelect:"회차 선택 · 눌러서 이동", sheetEpList:"회차 제목",
+  sheetSameType:"같은 장르 · {cat} (위아래 스와이프도 가능)", watching:"시청 중", coin1short:"$0.99",
+  metaLine:"{cat} · {tags}<br>총 {total}화 · 처음 {free}화 무료, 이후 1화에 $0.99 · VIP 무제한 · {n}화 시청 중",
+  realNote:"{channel} 실제 Shorts",
+  cardCnt:"{total}화 · 처음 {free}화 무료",
+  tagCatDesc:"이것은 <b>장르</b>입니다. 이동하면 위아래 스와이프가 「{tag}」 {n}편 안에서만 돕니다.",
+  tagDesc:"#{tag} 작품 총 <b>{n}편</b>, 장르를 넘어 한 번에 이동.",
+  tagPick:"작품을 눌러 시작",
+  libTitle:"라이브러리", libSub:"장르별 정렬. 하나를 고르면 <b>위아래 스와이프</b>는 그 장르 안에서, <b>좌우 스와이프</b>로 회차를 따라갑니다.",
+  libNote:"전 27화 모두 PromptKami 두 YouTube 채널(@promptkami / @promptkamiAI)에 올라온 실제 Shorts를 임베드 재생합니다. 사이트는 영상을 저장하지 않습니다. 프롬프트 팩이 있는 회차는 오른쪽에 「프롬프트」 버튼이 나타납니다. 팩 단품 판매는 종료, VIP 전용입니다. 인터페이스 언어는 첫 방문 시 시스템에서 자동 감지되며, 오른쪽 위에서 언제든 바꿀 수 있습니다.",
+  rechargeTitle:"충전 / VIP 가입",
+  rechargeSub:"모든 작품 <b>처음 {free}화 무료</b>. 이후 1화 $0.99, 8코인 $4.99, 또는 VIP 월 $8.99로 무제한 시청 + 전체 프롬프트 팩. 구매 버튼은 Stripe 결제로 이동하며, 결제 후 결제 이메일로 혜택을 연결/복원하세요.",
+  walletMember:"월정액 무제한 활성화", walletMemberSub:"전 작품 무료. 코인이 더 필요 없어요",
+  walletBal:"잔액 <b>{coins}코인</b>", walletBalSub:"{coins}화 해제 가능 · 코인 만료 없음",
+  buy:"Stripe에서 구매", openMember:"VIP 가입", owned:"가입 중", memberOn:"월정액 중", paying:"결제 중…",
+  resetWallet:"데모 지갑 초기화 (코인 0 · 월정액 취소 · 다시 잠금)",
+  rechargeNote:"프롬프트 팩 단품 판매는 종료됐습니다. 전체 팩 다운로드는 VIP만 가능합니다. 결제는 Stripe에서 안전하게 완료되며, 이 페이지에서 자동 지급/해제는 되지 않습니다. 결제 후 수령 페이지에서 결제 이메일로 혜택을 연결/복원하세요. 팩 다운로드도 거기서 합니다.",
+  toastUnlockedBuy:"결제 완료. 1코인으로 해제했어요", toastUnlocked:"해제 완료 · 1코인 차감",
+  toastBalance:" · 잔액 {coins}코인", toastMember:"월정액 가입 완료. 전 작품 무제한",
+  toastBought:"결제 완료 +{coins}코인 · 잔액 {bal}",
+  toastReset:"데모 지갑 초기화: 0코인, 월정액 없음",
+  langTitle:"인터페이스 언어",
+  langNote:"첫 방문 시 시스템 언어를 따릅니다. 직접 선택하면 기억되어 다음부터 우선 적용됩니다. 「자동」을 고르면 다시 시스템을 따릅니다.",
+  prod1name:"1코인 · 이 회차", prod1desc:"<b>현재 회차</b> 해제, 반복 시청 가능",
+  prod8name:"8코인", prod8tag:"최고 가성비", prod8desc:"약 <b>$0.62 / 화</b>, 낱개보다 37% 저렴. 한 작품 완주 가능",
+  prodMname:"VIP 월정액", prodMtag:"최고 가성비", prodMdesc:"전 작품 <b>무제한</b> + 전체 프롬프트 팩 무료 다운로드",
+  perMonth:"/월",
+  walletBtnLb:"VIP / 충전",
+  promptBtn:"프롬프트",
+  promptTitle:"이 회차에는 프롬프트 팩이 있어요",
+  promptSub:"「{title}」의 전체 프롬프트 팩은 단품 판매가 종료되어 <b>VIP 전용</b>입니다. VIP가 되면 전체 팩 다운로드와 전 작품 무제한 시청이 가능합니다.",
+  vipTitle:"VIP 혜택",
+  vipB1:"전 작품 무제한 시청 (유료 회차 포함)",
+  vipB2:"전체 프롬프트 팩 무료 다운로드, 단품 판매 종료",
+  vipB3:"구독 기간 중 새 드라마 + 새 프롬프트 팩 모두 포함",
+  vipB4:"언제든 해지 가능, 해지 후에도 결제 기간 종료까지 이용",
+  vipCta:"VIP 가입 · 월 $8.99 (Stripe)",
+  vipClaim:"VIP이신가요? 결제 이메일로 수령",
+  pH1:"위아래는 작품,<br><em>좌우는 회차.</em>",
+  pLede:"세로 스와이프로 길을 잃지 않게: 한 방향은 「어떤 작품」, 다른 방향은 「몇 화」. 왼쪽 폰이 그대로 작동합니다. 드래그, 휠, 방향키 모두 가능. 인터페이스 언어는 첫 방문 시 시스템에서 자동 감지됩니다(中文 / English / 日本語 / 한국어 / Español). 오른쪽 위에서 바꾸면 선택이 기억됩니다.",
+  g1t:"위아래 · 같은 장르 작품 교체", g1p:"현재 장르 안에서만 돕니다. 알고리즘에 끌려가지 않아요. 떠났다 돌아와도 회차는 그대로.",
+  g2t:"좌우 · 이전/다음 회차", g2p:"왼쪽 스와이프 다음 화, 오른쪽 이전 화. 자동 연속 재생, 마지막 화 후에는 같은 장르 다음 작품으로.",
+  g3t:"제목과 태그가 입구", g3p:"작품명을 누르면 회차와 줄거리, 태그를 누르면 같은 태그 전 작품으로 한 번에 이동. 아래 회차 바도 누를 수 있어요.",
+  nowLb:"재생 중", pad1:"↑ 이전 작품", pad2:"↓ 다음 작품", pad3:"← 이전 화", pad4:"다음 화 →",
+  priceLb:"유료 · Stripe 3가지",
+  panelWalletMember:"월정액 무제한 활성화 · 전 작품 무료 (잔액 <b>{coins}코인</b>)",
+  panelWalletBal:"처음 {free}화 무료 · 1화 $0.99 · 8코인 $4.99 · VIP 월 $8.99",
+  t1d:"현재 1화 해제, 반복 시청 가능", t8n:"8코인 · 최고 가성비",
+  t8d:"약 $0.62 / 화, 낱개보다 37% 저렴. 한 작품 분량", tmd:"무제한 + 전체 프롬프트 팩, 언제든 해지",
+  openRecharge:"충전 / VIP 패널 열기", resetDemo:"VIP이신가요? 결제 이메일로 수령",
+  fine1:"<b>결제 방식:</b> 세 가지 모두 기존 Stripe Payment Links를 씁니다——1코인 $0.99(이 회차 ID 포함), 8코인 $4.99, VIP 월 $8.99. 구매 버튼은 실제로 Stripe로 이동하며, 이 페이지에서 지급을 흉내 내지 않습니다. 결제 후 결제 이메일로 혜택을 연결/복원하세요. 프롬프트 팩은 단품 판매 종료, VIP 전용으로 수령 페이지에서 다운로드합니다.",
+  fine2:"<b>콘텐츠와 언어:</b> 전 27화는 @promptkami와 @promptkamiAI의 실제 YouTube Shorts를 youtube-nocookie로 임베드 재생합니다. 사이트는 영상을 저장하지 않습니다. 프롬프트 팩이 있는 회차는 오른쪽에 「프롬프트」 버튼이 나타납니다. 사이트 인터페이스는 中文 / English / 日本語 / 한국어 / Español(멕시코) 5개 언어: 첫 방문 시 시스템/브라우저 언어에서 자동 감지하고, 수동 선택은 기억되어 이후 우선 적용됩니다.",
+  cats:{ couple:"부부와 연애", fantasy:"판타지", youth:"청춘과 반전" },
+  catsShort:{ couple:"부부", fantasy:"판타지", youth:"청춘" },
+  series:{ promptLab:"프롬프트 랩", coupleA:"부부의 일상 대작전", coupleB:"연애 심리전", fantasyA:"판타지 모험",
+           fantasyB:"그녀의 무대", youthA:"캠퍼스 청춘", youthB:"운명 역전" },
+  syn:{ promptLab:"화풍 실험과 워크플로 분석——두 회차 모두 전체 프롬프트 팩 포함, VIP는 바로 다운로드할 수 있어요.", coupleA:"학교 전화, 주방의 경계선, 장보기 목록——PromptKami 부부 코미디 모음. 진지할수록 웃깁니다.",
+        coupleB:"남편 디스, 전 남친의 떠보기, 가짜 연애, 소개팅 함정. 연애 심리전은 매화 반전.",
+        fantasyA:"악어, 말하는 차, 바지를 주는 두꺼비, 구름에서 내리친 한 칼. 매화 이상한 세계.",
+        fantasyB:"궁전 가득한 남자들, 여름의 뿔, 셀카 플래시, 대신 말하는 촛불. 그녀의 무대, 그녀의 규칙.",
+        youthA:"교실 농담, 학교 짱의 이름, 심야 전화, 막다른 길에서의 구원. 청춘은 의외 투성이.",
+        youthB:"개가 훔친 신부 공, 18세로 회귀, 오빠는 사실 왕자. 운명은 매화 뒤집힙니다." },
+  tags:{ family:"가족", comedy:"코미디", sweet:"달달", romance:"로맨스", fantasy:"판타지",
+         adventure:"모험", heroine:"여주인공", palace:"궁중", campus:"캠퍼스",
+         rebirth:"회귀", twist:"반전", secret:"비밀" }
+},
+es: {
+  lib:"Catálogo", coinDisc:"M", like:"Me gusta", episodes:"Episodios",
+  muted:"Silencio", sound:"Con sonido", memberActive:"Mensual", walletAria:"Recarga y membresía VIP",
+  catPos:"Desliza ↕ · <b>{cat}</b> {a} / {b}",
+  free:"Gratis", unlock1:"Desbloquear $0.99", memberFree:"Mensual · Gratis", unlocked:"Desbloqueado",
+  viewers:"<b>{total}</b> lo vieron · <b>{live}</b> viéndolo ahora", langAuto:"Automático (seguir el sistema)", docTitle:"Minidramas con IA", epTitle:"Ep. {n} · {title}",
+  obTitle:"Dos direcciones, todos los dramas",
+  obBody:"<b>Desliza arriba / abajo</b> — cambia de drama en el género<br><b>Desliza izquierda / derecha</b> — episodio anterior / siguiente<br>Toca el título para episodios, una etiqueta para saltar<br><b>Primeros 2 episodios gratis</b>, luego $0.99 por episodio<br>VIP $8.99/mes: ilimitado + todos los packs de prompts<br>El idioma sigue tu sistema; cámbialo arriba a la derecha",
+  startBtn:"Empezar · Con sonido",
+  lockTitle:"El episodio {n} está bloqueado",
+  lockDesc:"Los primeros {free} episodios son gratis. Después <b>desbloquea este episodio por $0.99</b>, consigue 8 monedas por $4.99 o activa VIP: ilimitado + todos los packs de prompts.",
+  unlockWithCoin:"Desbloquear este episodio · $0.99 en Stripe",
+  rechargeFrom:"Recarga para desbloquear · desde $0.99",
+  lockRecharge:"Activar VIP · $8.99/mes",
+  lockBal:"El pago se completa en Stripe; después vincula / recupera tu acceso con tu <b>correo de pago</b>. El pack de 8 monedas por $4.99 está en el panel de recarga.",
+  toastNextLocked:"El siguiente episodio se desbloquea por $0.99", toastAutoNext:"Reproduciendo el siguiente episodio",
+  toastSeriesDone:"Serie terminada — sigue otra del género",
+  toastFirst:"Este es el episodio 1", toastLast:"Último episodio — desliza arriba/abajo para otro drama",
+  toastLoading:"El video sigue cargando — revisa el catálogo mientras",
+  ytFailTitle:"El reproductor no cargó", ytFailBody:"Esta vista previa puede estar bloqueando el reproductor de YouTube y por eso se queda cargando. Reintenta o mira este episodio en YouTube; deslizar sigue funcionando.", ytRetry:"Reintentar cargar el reproductor", ytWatch:"Ver este episodio en YouTube ↗", ytKeepBrowsing:"Seguir explorando", toastRetrying:"Recargando el reproductor…",
+  toastLastSwipe:"Último episodio — desliza arriba/abajo para el siguiente drama",
+  toastCatSwitch:"Cambiaste a {cat} — deslizar arriba/abajo se queda en este género",
+  toastStart:"Arriba/abajo para dramas, izquierda/derecha para episodios",
+  dragNextSeries:"↑ Siguiente del género · {title}", dragPrevSeries:"↓ Anterior del género · {title}",
+  dragNextEp:"Siguiente EP{n}{lock} →", dragPrevEp:"← Anterior EP{n}{lock}",
+  dragLock:" · $0.99", dragLast:"Último episodio", dragFirst:"Episodio 1",
+  sheetSelect:"Episodios · toca para saltar", sheetEpList:"Títulos de episodios",
+  sheetSameType:"Mismo género · {cat} (o desliza arriba/abajo)", watching:"Viendo", coin1short:"$0.99",
+  metaLine:"{cat} · {tags}<br>{total} episodios · primeros {free} gratis, luego $0.99 c/u · VIP ilimitado · vas en el {n}",
+  realNote:"Shorts reales de {channel}",
+  cardCnt:"{total} eps · primeros {free} gratis",
+  tagCatDesc:"Esto es un <b>género</b>: al entrar, deslizar arriba/abajo solo recorre sus {n} dramas.",
+  tagDesc:"<b>{n} dramas</b> con #{tag}, de varios géneros — toca para saltar.",
+  tagPick:"Toca un drama para empezar",
+  libTitle:"Catálogo", libSub:"Por género. Elige uno y <b>desliza arriba/abajo</b> dentro de su género y <b>izquierda/derecha</b> entre episodios.",
+  libNote:"Los 27 episodios son Shorts reales ya publicados en los dos canales de YouTube de PromptKami (@promptkami / @promptkamiAI), incrustados para reproducir — este sitio no guarda video. Los episodios con pack de prompts muestran un botón Prompt a la derecha; los packs ya no se venden por separado: solo VIP. El idioma de la interfaz se detecta de tu sistema en la primera visita; cámbialo cuando quieras arriba a la derecha.",
+  rechargeTitle:"Recarga / Activar VIP",
+  rechargeSub:"Los <b>primeros {free} episodios</b> de cada drama son gratis. Después $0.99 por episodio, 8 monedas por $4.99 o VIP $8.99/mes con todo ilimitado + todos los packs de prompts. Los botones abren el pago de Stripe; después vincula / recupera tu acceso con tu correo de pago.",
+  walletMember:"Plan mensual ilimitado activo", walletMemberSub:"Todos los dramas gratis — ya no necesitas monedas",
+  walletBal:"Saldo <b>{coins} monedas</b>", walletBalSub:"Desbloquea {coins} episodios · las monedas no vencen",
+  buy:"Comprar en Stripe", openMember:"Activar VIP", owned:"Activo", memberOn:"Mensual", paying:"Pagando…",
+  resetWallet:"Restablecer billetera demo (monedas a 0 · cancelar mensual · volver a bloquear)",
+  rechargeNote:"Los packs de prompts ya no se venden por separado: solo VIP puede descargarlos todos. El pago se completa de forma segura en Stripe; esta página no acredita ni desbloquea nada automáticamente. Después de pagar, vincula / recupera tu acceso con tu correo de pago en la página de reclamo, donde también se descargan los packs.",
+  toastUnlockedBuy:"Pago listo — desbloqueado con 1 moneda", toastUnlocked:"Desbloqueado · 1 moneda gastada",
+  toastBalance:" · saldo {coins} monedas", toastMember:"Plan mensual activo — todo ilimitado",
+  toastBought:"Pago listo +{coins} monedas · saldo {bal}",
+  toastReset:"Billetera demo restablecida: 0 monedas, sin plan mensual",
+  langTitle:"Idioma de la interfaz",
+  langNote:"En la primera visita el sitio sigue el idioma de tu sistema. Si eliges uno manualmente, se recuerda para la próxima vez; elige Automático para volver a seguir el sistema.",
+  prod1name:"1 moneda · este episodio", prod1desc:"Desbloquea <b>el episodio actual</b>, míralo cuando quieras",
+  prod8name:"8 monedas", prod8tag:"Mejor precio", prod8desc:"Unos <b>$0.62 / episodio</b>, 37% menos que suelto — alcanza para un drama completo",
+  prodMname:"VIP mensual", prodMtag:"Mejor precio", prodMdesc:"<b>Ilimitado</b> en todo + todos los packs de prompts gratis",
+  perMonth:"/mes",
+  walletBtnLb:"VIP / Recarga",
+  promptBtn:"Prompt",
+  promptTitle:"Este episodio tiene pack de prompts",
+  promptSub:"El pack completo de prompts de «{title}» ya no se vende por separado: es <b>solo VIP</b>. Con VIP descargas todos los packs y ves todos los dramas sin límites.",
+  vipTitle:"Beneficios VIP",
+  vipB1:"Todos los dramas sin límites (incluidos los episodios de pago)",
+  vipB2:"Todos los packs de prompts gratis; ya no se venden sueltos",
+  vipB3:"Los dramas y packs nuevos durante tu suscripción están incluidos",
+  vipB4:"Cancela cuando quieras; el acceso dura hasta el fin del periodo pagado",
+  vipCta:"Activar VIP · $8.99/mes (Stripe)",
+  vipClaim:"¿Ya eres VIP? Reclama con tu correo de pago",
+  pH1:"Arriba/abajo: dramas.<br><em>Izquierda/derecha: episodios.</em>",
+  pLede:"Deslizamiento vertical estilo Douyin sin perderte: una dirección elige el drama y la otra el episodio. El teléfono de la izquierda funciona en vivo — arrastra, usa la rueda o las flechas. El idioma de la interfaz se detecta de tu sistema en la primera visita (中文 / English / 日本語 / 한국어 / Español); cámbialo arriba a la derecha y tu elección se recuerda.",
+  g1t:"Arriba/abajo · dramas del género", g1p:"Recorre solo el género actual: el algoritmo nunca te manda a otro lado. Sal y regresa; tu episodio sigue donde lo dejaste.",
+  g2t:"Izquierda/derecha · episodios", g2p:"Desliza a la izquierda para el siguiente episodio y a la derecha para volver. Avanza solo y, tras el final, sigue con el próximo drama del género.",
+  g3t:"Títulos y etiquetas son puertas", g3p:"Toca el título para ver episodios y sinopsis; toca una etiqueta para ver todos los dramas con ella y saltar de un toque. La barra inferior por episodios también se puede tocar.",
+  nowLb:"REPRODUCIENDO", pad1:"↑ Drama anterior", pad2:"↓ Siguiente drama", pad3:"← Ep. anterior", pad4:"Siguiente ep. →",
+  priceLb:"PAGO · TRES PLANES STRIPE",
+  panelWalletMember:"Plan mensual ilimitado activo · todo gratis (saldo <b>{coins} monedas</b>)",
+  panelWalletBal:"Primeros {free} gratis · $0.99 c/u · 8 monedas $4.99 · VIP $8.99/mes",
+  t1d:"Desbloquea el episodio actual, míralo cuando quieras", t8n:"8 monedas · Mejor precio",
+  t8d:"Unos $0.62 / episodio, 37% menos que suelto — un drama completo", tmd:"Ilimitado + todos los packs, cancela cuando quieras",
+  openRecharge:"Abrir panel de recarga / VIP", resetDemo:"¿Ya eres VIP? Reclama con tu correo de pago",
+  fine1:"<b>Cómo funciona el pago:</b> los tres planes usan los Stripe Payment Links existentes — 1 moneda $0.99 (con el ID de este episodio), 8 monedas $4.99, VIP $8.99/mes. Los botones abren Stripe de verdad; esta página nunca finge un abono. Después de pagar, vincula / recupera tu acceso con tu correo de pago. Los packs de prompts ya no se venden por separado: solo VIP, desde la página de reclamo.",
+  fine2:"<b>Contenido e idioma:</b> los 27 episodios son Shorts reales de YouTube de @promptkami y @promptkamiAI, incrustados vía youtube-nocookie; el sitio no guarda video. Los episodios con pack de prompts muestran un botón Prompt a la derecha. La interfaz del sitio está en 中文 / English / 日本語 / 한국어 / Español (México): se detecta del idioma de tu sistema/navegador en la primera visita y una elección manual se recuerda y tiene prioridad después.",
+  cats:{ couple:"Pareja y amor", fantasy:"Fantasía", youth:"Juventud y giros" },
+  catsShort:{ couple:"Amor", fantasy:"Fantasía", youth:"Juventud" },
+  series:{ promptLab:"Laboratorio de prompts", coupleA:"Vida en pareja", coupleB:"Juegos de amor", fantasyA:"Aventuras fantásticas",
+           fantasyB:"Su escenario", youthA:"Días de escuela", youthB:"Destino al revés" },
+  syn:{ promptLab:"Experimentos de estilo y desgloses de flujo de trabajo: ambos episodios incluyen pack completo de prompts, gratis para VIP.", coupleA:"Una llamada de la escuela, un límite en la cocina, una lista de compras: la comedia de pareja de PromptKami. Entre más serio, más risa.",
+        coupleB:"Burlas a los esposos, un ex que tantea, noviazgo falso, citas a ciegas con trampa: un giro por episodio.",
+        fantasyA:"Un cocodrilo, un auto que habla, un sapo que da pantalones, un corte desde las nubes: un mundo raro por episodio.",
+        fantasyB:"Un palacio lleno de hombres, cuernos en verano, el flash de una selfie, velas que hablan por ella. Su escenario, sus reglas.",
+        youthA:"Una broma en clase, el nombre del bravucón, una llamada de madrugada, un rescate al límite: la juventud es pura sorpresa.",
+        youthB:"Un perro roba la bola nupcial, renacer a los 18, un hermano que en realidad es príncipe: el destino se voltea en cada episodio." },
+  tags:{ family:"Familia", comedy:"Comedia", sweet:"Dulce", romance:"Romance", fantasy:"Fantasía",
+         adventure:"Aventura", heroine:"Protagonista", palace:"Palacio", campus:"Escuela",
+         rebirth:"Renacer", twist:"Giro", secret:"Secreto" }
+}
+};
+
+function t(key, vars){
+  var parts = key.split("."), v = I18N[L], vz = I18N.zh, i;
+  for (i = 0; i < parts.length; i++){ v = v && v[parts[i]]; vz = vz && vz[parts[i]]; }
+  if (v == null) v = vz;
+  if (typeof v !== "string") return key;
+  if (vars) for (var k in vars) v = v.split("{" + k + "}").join(vars[k]);
+  return v;
+}
+function catName(c){ return t("cats." + c.key); }
+function seriesName(d){ return t("series." + d.key); }
+function tagName(k){ return t("tags." + k); }
+
+/* ================= 付费：原来的 Stripe Payment Links =================
+   1币 $0.99（带本集 YouTube ID）/ 8币 $4.99 / VIP包月 $8.99，前 2 集免费。
+   点购买真实跳转 Stripe，本页不模拟到账、不自动解锁；
+   付款后用付款邮箱在 legacy.html#downloads 绑定/恢复权益、下载提示词包。
+   提示词包不再单卖：只有 VIP 能下载全部提示词包。 */
+var FREE_EPS = 2;
+var STRIPE_SINGLE = "https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00";
+var STRIPE_COINS8 = "https://buy.stripe.com/9B64gy48vbah5ub7E6f7i04?client_reference_id=coins-8";
+var STRIPE_VIP = "https://buy.stripe.com/3cI3cu48v7Y5aOv7E6f7i05";
+var CLAIM_URL = "legacy.html#downloads";
+/* 旧站有提示词包的 YouTube ID：集 id 在此列表才显示「提示词」按钮 */
+var PROMPT_IDS = ["cXKobVRRooo","7ski--EgcpQ","GOLa-pjKeVs","2IBD9PGosSE","vkBnL3D2aok",
+  "SyqAfVxSLf0","Rtzr99jZiwk","1A43EgUCIDs","zwxbhjrLsxM","vjdQfeA7m1k","hFpteRCdzKE",
+  "Wv2VHx_3LXs","PuOec9kPgrA","euj8RWAv2lE","qDUk5-kax8E","PO9I456egaE","7YdoBhVQGgU",
+  "Ny9MauAXxyg","WybS7YduPmI","mpWQBsHJTPU"];
+function hasPrompt(s){ return PROMPT_IDS.indexOf(epOf(s).id) >= 0; }
+function singleUrl(s){ return STRIPE_SINGLE + "?client_reference_id=" + encodeURIComponent(epOf(s).id); }
+var PRODUCTS = [
+  { id:"coin1",  price:"$0.99", disc:"1", discCls:"", nameKey:"prod1name", descKey:"prod1desc", tagKey:"", href:function(){ return singleUrl(S); } },
+  { id:"coin8",  price:"$4.99", disc:"8", discCls:"", nameKey:"prod8name", descKey:"prod8desc", tagKey:"prod8tag", href:function(){ return STRIPE_COINS8; } },
+  { id:"member", price:"$8.99", disc:"∞", discCls:" inf", nameKey:"prodMname", descKey:"prodMdesc", tagKey:"prodMtag", href:function(){ return STRIPE_VIP; } }
+];
+function dramaOf(s){ return CATS[s.cat].dramas[s.drama]; }
+function epOf(s){ return dramaOf(s).eps[s.ep]; }
+function channelOf(s){ return epOf(s).channel || dramaOf(s).channel; }
+function epKey(s){ return dramaOf(s).g + "-" + s.ep; }
+function isLocked(s){ return s.ep >= FREE_EPS; }
+function epStatus(s){
+  if (s.ep < FREE_EPS) return "free";
+  return isLocked(s) ? "locked" : "open";
+}
+function $(id){ return document.getElementById(id); }
+function esc(x){ return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+
+/* ================= 渲染一层卡片 ================= */
+function renderPoster(el, s){
+  var e = epOf(s);
+  el.innerHTML = '<img class="poster" src="' + e.img + '" alt="' + esc(e.title) + '" draggable="false"><div class="shade"></div>';
+}
+function renderInfo(el, s){
+  var d = dramaOf(s), c = CATS[s.cat], e = epOf(s);
+  var tags = '<button type="button" class="tag cat" data-tagcat="' + c.key + '"><span class="hash">#</span>' + esc(catName(c)) + '</button>';
+  d.tags.forEach(function(k){
+    tags += '<button type="button" class="tag" data-tag="' + k + '"><span class="hash">#</span>' + esc(tagName(k)) + '</button>';
+  });
+  var st = epStatus(s);
+  var priceBadge =
+    st === "free"   ? '<span class="price-badge free">' + t("free") + '</span>' :
+    '<span class="price-badge"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5h-2.4V8a1.6 1.6 0 00-3.2 0v2.5z"/></svg>' + t("unlock1") + '</span>';
+  el.innerHTML =
+    '<div class="block">' +
+      '<div class="badges"><span class="ep-badge">EP' + pad2(s.ep+1) + ' / ' + pad2(d.eps.length) + '</span>' +
+      priceBadge +
+      '<span class="src-badge real">' + channelOf(s) + '</span></div>' +
+      '<button type="button" class="drama-title" data-act="drama"><span>' + esc(seriesName(d)) + '</span>' +
+      '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>' +
+      '<div class="ep-title">' + esc(t("epTitle", { n:s.ep+1, title:e.title })) + '</div>' +
+      '<div class="tags">' + tags + '</div>' +
+    '</div>';
+}
+
+/* ================= 固定界面 ================= */
+function buildTabs(){
+  $("tabs").innerHTML = CATS.map(function(c, i){
+    return '<button type="button" class="tab" data-cat="' + i + '" aria-label="' + esc(catName(c)) + '">' + esc(t("catsShort." + c.key)) + '</button>';
+  }).join("");
+}
+var ICON_MUTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6.5 9H3v6h3.5L11 19V5z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+var ICON_SOUND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6.5 9H3v6h3.5L11 19V5z" fill="currentColor" stroke="none"/><path d="M15.5 9.2a4 4 0 010 5.6M18.4 6.8a7.6 7.6 0 010 10.4"/></svg>';
+var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
+var ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>';
+
+function vipItemsHTML(){
+  return ["vipB1","vipB2","vipB3","vipB4"].map(function(k){
+    return "<li>" + t(k) + "</li>";
+  }).join("");
+}
+function syncChrome(){
+  var c = CATS[S.cat], d = dramaOf(S);
+  $("phone").style.setProperty("--accent", c.accent);
+  document.documentElement.style.setProperty("--pacc", c.accent);
+  Array.prototype.forEach.call($("tabs").children, function(tb, i){
+    tb.classList.toggle("on", i === S.cat);
+    if (i === S.cat) tb.scrollIntoView({ behavior:"smooth", inline:"center", block:"nearest" });
+  });
+  $("catPos").innerHTML = t("catPos", { cat:esc(catName(c)), a:S.drama+1, b:c.dramas.length });
+  $("dots").innerHTML = c.dramas.map(function(_, i){ return '<i class="' + (i===S.drama?"on":"") + '"></i>'; }).join("");
+  $("segs").innerHTML = d.eps.map(function(_, i){
+    var lk = isLocked({ cat:S.cat, drama:S.drama, ep:i });
+    return '<button type="button" class="seg' + (i < S.ep ? " done" : "") + (lk ? " locked" : "") + '" data-ep="' + i + '" aria-label="EP' + (i+1) + (lk ? " · " + t("unlock1") : "") + '"><span class="bar"><span class="fill"></span></span></button>';
+  }).join("");
+  var wb = $("walletBtn");
+  wb.setAttribute("aria-label", t("walletAria"));
+  wb.innerHTML = '<span class="coin-disc sm inf">∞</span>' + t("walletBtnLb") + '<span class="plus">+</span>';
+  $("promptBtn").style.display = hasPrompt(S) ? "" : "none";
+  var lockedNow = isLocked(S);
+  $("phone").classList.toggle("locked", lockedNow);
+  $("lockOverlay").classList.toggle("show", lockedNow);
+  if (lockedNow){
+    $("lockTitle").textContent = t("lockTitle", { n:S.ep+1 });
+    $("lockDesc").innerHTML = t("lockDesc", { free:FREE_EPS });
+    $("unlockBtn").textContent = t("unlockWithCoin");
+    $("unlockBtn").href = singleUrl(S);
+    $("lockRechargeBtn").textContent = t("lockRecharge");
+  $("lockVipTitle").textContent = t("vipTitle");
+  $("lockVipList").innerHTML = vipItemsHTML();
+  $("lockClaim").textContent = t("vipClaim");
+    $("lockRechargeBtn").href = STRIPE_VIP;
+    $("lockVipTitle").textContent = t("vipTitle");
+    $("lockVipList").innerHTML = vipItemsHTML();
+    $("lockBal").innerHTML = t("lockBal");
+    $("lockClaim").textContent = t("vipClaim");
+    $("lockClaim").href = CLAIM_URL;
+  }
+  var pw = $("panelWallet");
+  if (pw) pw.innerHTML = t("panelWalletBal", { free:FREE_EPS });
+  $("epCount").textContent = (S.ep+1) + "/" + d.eps.length;
+  $("likeBtn").classList.toggle("liked", !!liked[d.g]);
+  $("muteDisc").innerHTML = soundOn ? ICON_SOUND : ICON_MUTE;
+  $("muteLb").textContent = soundOn ? t("sound") : t("muted");
+  $("ambient").style.backgroundImage = "url(" + epOf(S).img + ")";
+  syncYtLinks();
+  var stNow = epStatus(S);
+  $("nowState").innerHTML = esc(catName(c)) + " · 《" + esc(seriesName(d)) + "》" +
+    "<small>" + esc(t("epTitle", { n:S.ep+1, title:epOf(S).title })) +
+    "　·　" + (stNow === "free" ? t("free") : t("unlock1")) + (hasPrompt(S) ? "　·　" + t("promptBtn") : "") +
+    "　·　" + channelOf(S) + "</small>";
+}
+
+var toastTimer = null;
+function toast(msg){
+  var el = $("toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2100);
+}
+
+/* ================= 网站语言：系统自动识别 + 手动切换记住 =================
+   首次打开：navigator.languages 逐个匹配 zh/en/ja/ko/es，都不支持则 English。
+   手动切换后存 localStorage，之后优先手动选择；选「自动」清除并回到系统语言。 */
+var LANG_KEY = "promptkami-lang";
+var langAuto = true;
+function detectLang(){
+  var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+  for (var i = 0; i < list.length; i++){
+    var primary = String(list[i] || "").toLowerCase().split("-")[0];
+    if (["zh","en","ja","ko","es"].indexOf(primary) >= 0) return primary;
+  }
+  return "en";
+}
+function savedLang(){
+  try {
+    var v = localStorage.getItem(LANG_KEY);
+    return LANGS.some(function(x){ return x.code === v; }) ? v : null;
+  } catch(e){ return null; }
+}
+function storeLang(code){ /* code=null 表示回到自动 */
+  try {
+    if (code) localStorage.setItem(LANG_KEY, code);
+    else localStorage.removeItem(LANG_KEY);
+  } catch(e){}
+  langAuto = !code;
+}
+
+/* ================= 观看人数 banner =================
+   Demo 为模拟数字，集中配置在这里；正式版把 VIEWERS 换成真实统计接口返回即可，
+   tickViewers 改为轮询接口刷新。 */
+var VIEWERS = { total:128430, live:1284, liveMin:860, liveMax:1960 };
+var numFmt = null;
+function renderViewers(){
+  if (!numFmt) return;
+  $("viewersText").innerHTML = t("viewers", {
+    total:numFmt.format(VIEWERS.total), live:numFmt.format(VIEWERS.live)
+  });
+}
+function tickViewers(){
+  VIEWERS.live = Math.max(VIEWERS.liveMin, Math.min(VIEWERS.liveMax,
+    VIEWERS.live + Math.round((Math.random() - 0.44) * 56)));
+  VIEWERS.total += 1 + Math.floor(Math.random() * 7);
+  renderViewers();
+  setTimeout(tickViewers, 2600 + Math.random() * 1800);
+}
+
+function applyLang(code){
+  L = code;
+  var meta = LANGS.filter(function(x){ return x.code === code; })[0];
+  document.documentElement.lang = meta.html;
+  document.body.setAttribute("data-lang", code);
+  document.title = t("docTitle");
+  try { numFmt = new Intl.NumberFormat(meta.html); }
+  catch(e){ numFmt = new Intl.NumberFormat("en-US"); }
+  renderViewers();
+  $("langLb").textContent = code === "es" ? "Español" : meta.name;
+  $("libLb").textContent = t("lib");
+  $("likeLb").textContent = t("like");
+  $("promptLb").textContent = t("promptBtn");
+  $("epsLb").textContent = t("episodes");
+  $("obTitle").textContent = t("obTitle");
+  $("obBody").innerHTML = t("obBody");
+  $("startBtn").textContent = t("startBtn");
+  $("lockRechargeBtn").textContent = t("lockRecharge");
+  $("pH1").innerHTML = t("pH1");
+  $("pLede").textContent = t("pLede");
+  $("g1t").textContent = t("g1t"); $("g1p").textContent = t("g1p");
+  $("g2t").textContent = t("g2t"); $("g2p").textContent = t("g2p");
+  $("g3t").textContent = t("g3t"); $("g3p").textContent = t("g3p");
+  $("nowLb").textContent = t("nowLb");
+  $("pad1").textContent = t("pad1"); $("pad2").textContent = t("pad2");
+  $("pad3").textContent = t("pad3"); $("pad4").textContent = t("pad4");
+  $("priceLb").textContent = t("priceLb");
+  $("t1n").textContent = t("prod1name"); $("t1d").textContent = t("t1d");
+  $("t8n").textContent = t("t8n"); $("t8d").textContent = t("t8d");
+  $("tmn").textContent = t("prodMname"); $("tmd").textContent = t("tmd");
+  $("tmPer").textContent = t("perMonth");
+  $("openRechargeBtn").textContent = t("openRecharge");
+  $("resetBtn2").textContent = t("resetDemo");
+  $("fine1").innerHTML = t("fine1");
+  $("fine2").innerHTML = t("fine2");
+  buildTabs();
+  renderPoster($("curPoster"), S); renderInfo($("curInfo"), S);
+  syncChrome();
+}
+function langSheet(){
+  var autoName = LANGS.filter(function(x){ return x.code === detectLang(); })[0].name;
+  var rows = '<button type="button" class="lang-row' + (langAuto ? " on" : "") + '" data-setlang="auto">' +
+      '<span class="lang-name">' + t("langAuto") + ' · ' + autoName + '</span>' +
+      (langAuto ? '<span class="lang-check">✓</span>' : '') + '</button>' +
+    LANGS.map(function(x){
+    return '<button type="button" class="lang-row' + (!langAuto && x.code === L ? " on" : "") + '" data-setlang="' + x.code + '">' +
+      '<span class="lang-name">' + x.name + '</span>' +
+      (!langAuto && x.code === L ? '<span class="lang-check">✓</span>' : '') + '</button>';
+  }).join("");
+  openSheet(
+    '<div class="sheet-title">' + t("langTitle") + '</div>' +
+    '<p class="sheet-sub">' + t("langNote") + '</p>' +
+    '<div class="lang-list">' + rows + '</div>'
+  );
+}
+
+/* ================= YouTube 播放器（youtube-nocookie 直嵌） =================
+   不依赖 www.youtube.com/iframe_api 脚本：有些预览环境会拦这个脚本，
+   旧版就永远 playerReady=false，点屏幕只弹 "still loading"。
+   现在直接嵌 /embed/ iframe（静音自动播），再用 postMessage 和播放器
+   通话（播放/暂停/切集/进度/播完连播）。若嵌入被环境拦截、超时没
+   任何回音，弹兜底卡：重试 / 去 YouTube 看本集，不再死等。 */
+var ytFrame = null, frameLoaded = false, playerReady = false, ytMsgOk = false;
+var curVid = null, paused = true, ytDur = 0, ytCur = 0;
+var ytMountAt = 0, ytFailTimer = null, ytFailShown = false, ytFailDismissed = false;
+
+function ytCmd(func, args){
+  if (ytFrame && ytFrame.contentWindow){
+    try { ytFrame.contentWindow.postMessage(
+      JSON.stringify({ event:"command", func:func, args:args || [] }), "*"); } catch(e){}
+  }
+}
+function ytCall(fn){ /* 兼容旧调用点 */
+  var a = [].slice.call(arguments, 1);
+  if (fn === "loadVideoById"){ ytCmd("loadVideoById", [a[0].videoId, 0]); return; }
+  ytCmd(fn, a);
+}
+function ytWatchUrl(id){ return "https://www.youtube.com/shorts/" + id; }
+function syncYtLinks(){
+  var url = ytWatchUrl(epOf(S).id);
+  $("ytLink").href = url;
+  $("ytWatchBtn").href = url;
+  $("ytFailTitle").textContent = t("ytFailTitle");
+  $("ytFailBody").textContent = t("ytFailBody");
+  $("ytRetryBtn").textContent = t("ytRetry");
+  $("ytWatchBtn").textContent = t("ytWatch");
+  $("ytFallbackClose").textContent = t("ytKeepBrowsing");
+}
+function showYtFallback(){
+  if (isLocked(S)) return;
+  syncYtLinks();
+  $("ytFallback").classList.add("show");
+  ytFailShown = true;
+}
+function hideYtFallback(){ $("ytFallback").classList.remove("show"); }
+function armYtFailTimer(){
+  clearTimeout(ytFailTimer);
+  ytFailTimer = setTimeout(function(){
+    /* 7 秒没收到播放器任何回音：多半嵌入被拦截。只自动弹一次，
+       用户关掉后不再打扰（左上 YouTube 入口一直在）。 */
+    if (!ytMsgOk && started && !ytFailDismissed) showYtFallback();
+  }, 7000);
+}
+function mountPlayer(id){
+  curVid = id; frameLoaded = false; playerReady = false; ytMsgOk = false;
+  paused = true; ytDur = 0; ytCur = 0; ytMountAt = Date.now();
+  $("playerWrap").classList.remove("live"); $("videoShade").classList.remove("live");
+  var wrap = $("playerWrap");
+  wrap.innerHTML = "";
+  var f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + id +
+    "?autoplay=1&mute=" + (soundOn ? 0 : 1) +
+    "&playsinline=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0" +
+    "&iv_load_policy=3&cc_load_policy=0&enablejsapi=1";
+  f.title = epOf(S).title;
+  f.setAttribute("allow",
+    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+  f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+  f.addEventListener("load", function(){
+    if (f !== ytFrame) return;
+    frameLoaded = true; playerReady = true; paused = false;
+    try { f.contentWindow.postMessage(JSON.stringify({ event:"listening", id:"yt" }), "*"); } catch(e){}
+    setTimeout(function(){
+      if (f !== ytFrame || isLocked(S)) return;
+      /* 帧已加载就露出来（哪怕通话通道不通，画面本身能播） */
+      $("playerWrap").classList.add("live"); $("videoShade").classList.add("live");
+    }, 700);
+  });
+  ytFrame = f;
+  wrap.appendChild(f);
+  syncYtLinks();
+  armYtFailTimer();
+}
+window.addEventListener("message", function(e){
+  var host = "";
+  try { host = new URL(e.origin).hostname; } catch(err){ return; }
+  if (!/(^|\.)youtube(-nocookie)?\.com$/.test(host)) return;
+  var d = e.data;
+  if (typeof d === "string"){ try { d = JSON.parse(d); } catch(err){ return; } }
+  if (!d || !d.event) return;
+  ytMsgOk = true; playerReady = true; frameLoaded = true;
+  hideYtFallback();
+  if (d.event === "onReady"){
+    if (soundOn){ ytCmd("unMute"); ytCmd("setVolume", [100]); } else ytCmd("mute");
+    if (!isLocked(S)) ytCmd("playVideo");
+  }
+  if (d.event === "onStateChange"){
+    if (d.info === 1){ /* PLAYING */
+      if (isLocked(S)){ ytCmd("pauseVideo"); return; }
+      $("playerWrap").classList.add("live"); $("videoShade").classList.add("live");
+      paused = false;
+    }
+    if (d.info === 2) paused = true;  /* PAUSED */
+    if (d.info === 0) autoAdvance();  /* ENDED */
+  }
+  if ((d.event === "infoDelivery" || d.event === "initialDelivery") && d.info){
+    if (d.info.currentTime != null) ytCur = d.info.currentTime;
+    if (d.info.duration != null) ytDur = d.info.duration;
+    if (d.info.playerState === 1) paused = false;
+    if (d.info.playerState === 2) paused = true;
+  }
+});
+
+function loadCurrentVideo(){
+  hideFlash(); syncYtLinks();
+  if (isLocked(S)){
+    ytCmd("pauseVideo"); paused = true; hideYtFallback();
+    $("playerWrap").classList.remove("live"); $("videoShade").classList.remove("live");
+    return;
+  }
+  var id = epOf(S).id;
+  if (!ytFrame){ mountPlayer(id); return; }
+  if (id === curVid){
+    if (ytMsgOk){ ytCmd("seekTo", [0, true]); ytCmd("playVideo"); paused = false; }
+    else if (!frameLoaded) mountPlayer(id);
+    else ytCmd("playVideo");
+    return;
+  }
+  if (ytMsgOk){ /* 通话通道通：原地切集，保住声音状态 */
+    curVid = id; paused = true; ytDur = 0; ytCur = 0;
+    $("playerWrap").classList.remove("live"); $("videoShade").classList.remove("live");
+    ytCmd("loadVideoById", [id, 0]);
+    if (soundOn){ ytCmd("unMute"); ytCmd("setVolume", [100]); } else ytCmd("mute");
+  } else {
+    mountPlayer(id);
+  }
+}
+function autoAdvance(){
+  if (animating) return;
+  var d = dramaOf(S);
+  if (S.ep < d.eps.length - 1){
+    var nxt = { cat:S.cat, drama:S.drama, ep:S.ep+1 };
+    toast(isLocked(nxt) ? t("toastNextLocked") : t("toastAutoNext"));
+    goTo(nxt, "x", 1);
+  } else {
+    var n = (S.drama + 1) % CATS[S.cat].dramas.length;
+    toast(t("toastSeriesDone"));
+    resume[CATS[S.cat].dramas[n].g] = 0;
+    goTo({ cat:S.cat, drama:n, ep:0 }, "y", 1);
+  }
+}
+setInterval(function(){
+  var seg = $("segs").children[S.ep];
+  if (seg && ytDur > 0)
+    seg.querySelector(".fill").style.width = Math.min(100, ytCur / ytDur * 100) + "%";
+}, 200);
+
+var flashTimer = null;
+function showFlash(icon, hold){
+  var f = $("flash"); f.innerHTML = icon; f.classList.add("show");
+  clearTimeout(flashTimer);
+  if (!hold) flashTimer = setTimeout(hideFlash, 520);
+}
+function hideFlash(){ $("flash").classList.remove("show"); }
+function togglePlay(){
+  if (isLocked(S)){ rechargeSheet(); return; }
+  if (!frameLoaded){
+    /* 帧都没加载出来：别再只弹 still loading，给重试/去 YouTube 的出路 */
+    if (Date.now() - ytMountAt > 3500) showYtFallback();
+    else toast(t("toastRetrying"));
+    return;
+  }
+  if (paused){
+    if (ytMsgOk){ ytCmd("playVideo"); paused = false; }
+    else mountPlayer(epOf(S).id); /* 通话不通时借这次点击手势重挂自动播 */
+    showFlash(ICON_PLAY);
+  } else {
+    ytCmd("pauseVideo"); paused = true; showFlash(ICON_PAUSE, true);
+  }
+}
+function enableSound(){
+  if (soundOn) return;
+  soundOn = true;
+  if (ytMsgOk){ ytCmd("unMute"); ytCmd("setVolume", [100]); }
+  else if (frameLoaded && !isLocked(S)) mountPlayer(epOf(S).id); /* mute=0 重挂，借手势开声 */
+  syncChrome();
+}
+
+/* ================= 切换动画 ================= */
+var curEls, nextEls;
+function setT(els, x, y){ els.forEach(function(e){ e.style.transform = "translate3d(" + x + "px," + y + "px,0)"; }); }
+function showNext(s){
+  renderPoster($("nextPoster"), s); renderInfo($("nextInfo"), s);
+  $("nextPoster").style.visibility = "visible"; $("nextInfo").style.visibility = "visible";
+}
+function hideNext(){
+  $("nextPoster").style.visibility = "hidden"; $("nextInfo").style.visibility = "hidden";
+  setT(nextEls, 0, 0);
+}
+function finishTo(s){
+  S = s; resume[dramaOf(S).g] = S.ep;
+  VIEWERS.total += 1; renderViewers();
+  renderPoster($("curPoster"), S); renderInfo($("curInfo"), S);
+  setT(curEls, 0, 0); hideNext(); syncChrome(); loadCurrentVideo();
+}
+function goTo(s, axis, step){
+  if (animating) return;
+  if (s.cat === S.cat && s.drama === S.drama && s.ep === S.ep) return;
+  animating = true; dismissOnboard();
+  var W = $("phone").clientWidth, H = $("phone").clientHeight;
+  showNext(s);
+  setT(nextEls, axis === "x" ? step * W : 0, axis === "y" ? step * H : 0);
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    curEls.concat(nextEls).forEach(function(e){ e.classList.add("anim"); });
+    setT(curEls, axis === "x" ? -step * W : 0, axis === "y" ? -step * H : 0);
+    setT(nextEls, 0, 0);
+    setTimeout(function(){
+      curEls.concat(nextEls).forEach(function(e){ e.classList.remove("anim"); });
+      animating = false; finishTo(s);
+    }, 380);
+  }); });
+}
+function stepDrama(step){
+  var n = (S.drama + step + CATS[S.cat].dramas.length) % CATS[S.cat].dramas.length;
+  var d = CATS[S.cat].dramas[n];
+  goTo({ cat:S.cat, drama:n, ep:resume[d.g] || 0 }, "y", step);
+}
+function stepEp(step){
+  var d = dramaOf(S), n = S.ep + step;
+  if (n < 0){ toast(t("toastFirst")); return; }
+  if (n >= d.eps.length){ toast(t("toastLast")); return; }
+  goTo({ cat:S.cat, drama:S.drama, ep:n }, "x", step);
+}
+function jumpToDrama(d, ep, axis){
+  goTo({ cat:d.cat, drama:d.idx, ep:(ep != null ? ep : (resume[d.g] || 0)) }, axis || "y", 1);
+}
+
+/* ================= 手势 ================= */
+function dismissOnboard(){
+  if (started) return; started = true;
+  $("onboard").classList.add("gone");
+  setTimeout(function(){ $("onboard").style.display = "none"; }, 460);
+}
+var drag = null;
+function targetFor(axis, step){
+  if (axis === "y"){
+    var n = (S.drama + step + CATS[S.cat].dramas.length) % CATS[S.cat].dramas.length;
+    return { cat:S.cat, drama:n, ep:resume[CATS[S.cat].dramas[n].g] || 0 };
+  }
+  var d = dramaOf(S), n2 = S.ep + step;
+  if (n2 < 0 || n2 >= d.eps.length) return null;
+  return { cat:S.cat, drama:S.drama, ep:n2 };
+}
+function dragLabelFor(axis, step, target){
+  if (!target) return step > 0 ? t("dragLast") : t("dragFirst");
+  if (axis === "y") return t(step > 0 ? "dragNextSeries" : "dragPrevSeries", { title:seriesName(dramaOf(target)) });
+  var lk = isLocked(target) ? t("dragLock") : "";
+  return t(step > 0 ? "dragNextEp" : "dragPrevEp", { n:pad2(target.ep+1), lock:lk });
+}
+$("phone").addEventListener("pointerdown", function(e){
+  if (animating || $("sheetWrap").classList.contains("open")) return;
+  if (e.target.closest("button, a, .chrome, #ytFallback")) return;
+  drag = { x0:e.clientX, y0:e.clientY, dx:0, dy:0, axis:null, step:0, target:null,
+           t0:performance.now(), lx:e.clientX, ly:e.clientY, lt:performance.now(), vx:0, vy:0, id:e.pointerId };
+  try { $("phone").setPointerCapture(e.pointerId); } catch(err){}
+});
+$("phone").addEventListener("pointermove", function(e){
+  if (!drag || e.pointerId !== drag.id) return;
+  drag.dx = e.clientX - drag.x0; drag.dy = e.clientY - drag.y0;
+  var now = performance.now(), dt = Math.max(1, now - drag.lt);
+  drag.vx = (e.clientX - drag.lx) / dt; drag.vy = (e.clientY - drag.ly) / dt;
+  drag.lx = e.clientX; drag.ly = e.clientY; drag.lt = now;
+  if (!drag.axis){
+    if (Math.abs(drag.dx) < 11 && Math.abs(drag.dy) < 11) return;
+    drag.axis = Math.abs(drag.dx) > Math.abs(drag.dy) ? "x" : "y";
+    dismissOnboard();
+  }
+  var main = drag.axis === "x" ? drag.dx : drag.dy;
+  var step = main < 0 ? 1 : -1;
+  if (step !== drag.step){
+    drag.step = step; drag.target = targetFor(drag.axis, step);
+    if (drag.target) showNext(drag.target); else hideNext();
+    var lb = $("dragLabel"); lb.textContent = dragLabelFor(drag.axis, step, drag.target); lb.classList.add("show");
+  }
+  var W = $("phone").clientWidth, H = $("phone").clientHeight;
+  var m = drag.target ? main : main * 0.32;
+  if (drag.axis === "x"){ setT(curEls, m, 0); if (drag.target) setT(nextEls, m + step * W, 0); }
+  else { setT(curEls, 0, m); if (drag.target) setT(nextEls, 0, m + step * H); }
+});
+function endDrag(e){
+  if (!drag) return;
+  var d = drag; drag = null;
+  $("dragLabel").classList.remove("show");
+  if (!d.axis){
+    if (performance.now() - d.t0 < 400){
+      if (!started){ dismissOnboard(); enableSound(); ytCall("playVideo"); }
+      else togglePlay();
+    }
+    return;
+  }
+  var main = d.axis === "x" ? d.dx : d.dy;
+  var vel = d.axis === "x" ? d.vx : d.vy;
+  var size = d.axis === "x" ? $("phone").clientWidth : $("phone").clientHeight;
+  var commit = d.target && (Math.abs(main) > size * 0.16 || (Math.abs(vel) > 0.45 && Math.sign(vel) === Math.sign(main) && Math.abs(main) > 24));
+  animating = true;
+  curEls.concat(nextEls).forEach(function(el){ el.classList.add("anim"); });
+  if (commit){
+    setT(curEls, d.axis === "x" ? -d.step * size : 0, d.axis === "y" ? -d.step * size : 0);
+    setT(nextEls, 0, 0);
+  } else {
+    setT(curEls, 0, 0);
+    if (d.target) setT(nextEls, d.axis === "x" ? d.step * size : 0, d.axis === "y" ? d.step * size : 0);
+    if (!d.target && Math.abs(main) > 40)
+      toast(d.step > 0 ? t("toastLastSwipe") : t("toastFirst"));
+  }
+  setTimeout(function(){
+    curEls.concat(nextEls).forEach(function(el){ el.classList.remove("anim"); });
+    animating = false;
+    if (commit) finishTo(d.target); else hideNext();
+  }, 380);
+}
+$("phone").addEventListener("pointerup", endDrag);
+$("phone").addEventListener("pointercancel", endDrag);
+
+var wheelLock = 0;
+$("phone").addEventListener("wheel", function(e){
+  if ($("sheetWrap").classList.contains("open")) return;
+  e.preventDefault();
+  var now = performance.now();
+  if (now - wheelLock < 700 || animating) return;
+  if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 18){ wheelLock = now; stepEp(e.deltaX > 0 ? 1 : -1); }
+  else if (Math.abs(e.deltaY) > 18){ wheelLock = now; stepDrama(e.deltaY > 0 ? 1 : -1); }
+}, { passive:false });
+document.addEventListener("keydown", function(e){
+  if ($("sheetWrap").classList.contains("open")){ if (e.key === "Escape") closeSheet(); return; }
+  if (e.key === "ArrowDown"){ e.preventDefault(); stepDrama(1); }
+  else if (e.key === "ArrowUp"){ e.preventDefault(); stepDrama(-1); }
+  else if (e.key === "ArrowRight"){ e.preventDefault(); stepEp(1); }
+  else if (e.key === "ArrowLeft"){ e.preventDefault(); stepEp(-1); }
+  else if (e.key === " "){ e.preventDefault(); dismissOnboard(); togglePlay(); }
+});
+
+/* ================= 弹层：选集 / tag / 剧库 / 语言 ================= */
+function openSheet(html){
+  $("sheetBody").innerHTML = html; $("sheetBody").scrollTop = 0;
+  $("sheetWrap").classList.add("open");
+}
+function closeSheet(){ $("sheetWrap").classList.remove("open"); }
+$("backdrop").addEventListener("click", closeSheet);
+
+function cardHTML(d){
+  var on = (d.g === dramaOf(S).g);
+  return '<button type="button" class="card' + (on ? " on" : "") + '" data-drama="' + d.g + '">' +
+    '<span class="ph"><img src="' + d.img + '" alt="' + esc(seriesName(d)) + '"><span class="cnt">' +
+      t("cardCnt", { total:d.eps.length, free:FREE_EPS }) + '</span></span>' +
+    '<span class="nm">' + esc(seriesName(d)) + '</span><span class="tg">' +
+      esc(catName(CATS[d.cat])) + ' · ' + d.tags.map(tagName).map(esc).join(" · ") + '</span></button>';
+}
+function dramaSheet(){
+  var d = dramaOf(S), c = CATS[S.cat];
+  function stOf(i){ return epStatus({ cat:S.cat, drama:S.drama, ep:i }); }
+  var grid = d.eps.map(function(_, i){
+    var st = stOf(i);
+    var lb = i === S.ep ? t("watching") : st === "free" ? t("free") : t("coin1short");
+    return '<button type="button" class="ep-cell' + (i === S.ep ? " on" : "") + '" data-jumpeep="' + i + '">' +
+      '<span class="n">' + (i+1) + '</span><span class="t ' + st + '">' + lb + '</span></button>';
+  }).join("");
+  var list = d.eps.map(function(e, i){
+    var st = stOf(i);
+    var chip = i === S.ep ? '<span class="now">' + t("watching") + '</span>'
+      : st === "free" ? '<span class="chip free">' + t("free") + '</span>'
+      : '<span class="chip lock">' + t("unlock1") + '</span>';
+    return '<button type="button" class="ep-row' + (i === S.ep ? " on" : "") + '" data-jumpeep="' + i + '">' +
+      '<span class="n">EP' + pad2(i+1) + '</span><span class="tt">' + esc(e.title) + '</span>' + chip + '</button>';
+  }).join("");
+  var others = c.dramas.filter(function(x){ return x.g !== d.g; });
+  openSheet(
+    '<div class="sheet-head"><img src="' + d.img + '" alt="' + esc(seriesName(d)) + '"><div>' +
+      '<h3>' + esc(seriesName(d)) + '</h3>' +
+      '<div class="meta">' + t("metaLine", { cat:esc(catName(c)), tags:d.tags.map(tagName).map(esc).join(" · "),
+        total:d.eps.length, free:FREE_EPS, n:S.ep+1 }) +
+      '<br><span class="real">' + t("realNote", { channel:d.eps.map(function(e){ return e.channel || d.channel; }).filter(function(v,i,a){ return a.indexOf(v)===i; }).join(" / ") }) + '</span></div></div></div>' +
+    '<p class="syn">' + esc(t("syn." + d.key)) + '</p>' +
+    '<div class="sheet-sec">' + t("sheetSelect") + '</div><div class="ep-grid">' + grid + '</div>' +
+    '<div class="sheet-sec">' + t("sheetEpList") + '</div><div class="ep-list">' + list + '</div>' +
+    '<div class="sheet-sec">' + t("sheetSameType", { cat:esc(catName(c)) }) + '</div><div class="cards">' + others.map(cardHTML).join("") + '</div>'
+  );
+}
+function tagSheet(tagKey){
+  var hits = ALL.filter(function(d){ return d.tags.indexOf(tagKey) >= 0; });
+  openSheet(
+    '<div class="sheet-title">#' + esc(tagName(tagKey)) + '</div>' +
+    '<p class="sheet-sub">' + t("tagDesc", { tag:esc(tagName(tagKey)), n:hits.length }) + '</p>' +
+    '<div class="sheet-sec">' + t("tagPick") + '</div><div class="cards">' + hits.map(cardHTML).join("") + '</div>'
+  );
+}
+function catSheet(catKey){
+  var c = CATS.filter(function(x){ return x.key === catKey; })[0];
+  openSheet(
+    '<div class="sheet-title">#' + esc(catName(c)) + '</div>' +
+    '<p class="sheet-sub">' + t("tagCatDesc", { tag:esc(catName(c)), n:c.dramas.length }) + '</p>' +
+    '<div class="sheet-sec">' + t("tagPick") + '</div><div class="cards">' + c.dramas.map(cardHTML).join("") + '</div>'
+  );
+}
+function librarySheet(){
+  var html = '<div class="sheet-title">' + t("libTitle") + '</div><p class="sheet-sub">' + t("libSub") + '</p>';
+  CATS.forEach(function(c){
+    html += '<div class="sheet-sec">' + esc(catName(c)) + ' · ' + c.dramas.length + '</div><div class="cards">' + c.dramas.map(cardHTML).join("") + '</div>';
+  });
+  html += '<div class="sheet-note">' + t("libNote") + '</div>';
+  openSheet(html);
+}
+
+/* ================= 充值 / VIP / 提示词包 =================
+   三档都真实跳转 Stripe（新标签页），不模拟到账；提示词包 VIP 专享、不单卖。 */
+function rechargeSheet(){
+  dismissOnboard();
+  var cards = PRODUCTS.map(function(p){
+    var isVip = p.id === "member";
+    return '<div class="price-card' + (isVip ? " hot" : "") + '">' +
+      '<span class="coin-disc lg' + p.discCls + '">' + p.disc + '</span>' +
+      '<div class="mid"><div class="nm">' + t(p.nameKey) +
+        (p.tagKey ? '<span class="hot-tag">' + t(p.tagKey) + '</span>' : '') + '</div>' +
+      '<div class="ds">' + t(p.descKey) + '</div></div>' +
+      '<div class="buy-col"><div class="amt">' + p.price + (isVip ? '<small>' + t("perMonth") + '</small>' : '') + '</div>' +
+      '<a class="buy-btn' + (isVip ? " primary" : "") + '" href="' + p.href() + '" target="_blank" rel="noopener">' +
+        (isVip ? t("openMember") : t("buy")) + '</a></div></div>';
+  }).join("");
+  openSheet(
+    '<div class="sheet-title">' + t("rechargeTitle") + '</div>' +
+    '<p class="sheet-sub">' + t("rechargeSub", { free:FREE_EPS }) + '</p>' +
+    '<div class="price-list">' + cards + '</div>' +
+    '<div class="vip-title">' + t("vipTitle") + '</div>' +
+    '<ul class="vip-list">' + vipItemsHTML() + '</ul>' +
+    '<div class="sheet-note">' + t("rechargeNote") + '</div>' +
+    '<a class="claim-link" href="' + CLAIM_URL + '" target="_blank" rel="noopener">' + t("vipClaim") + '</a>'
+  );
+}
+function promptSheet(){
+  dismissOnboard();
+  openSheet(
+    '<div class="sheet-title">' + t("promptTitle") + '</div>' +
+    '<p class="sheet-sub">' + t("promptSub", { title:esc(epOf(S).title) }) + '</p>' +
+    '<div class="vip-title">' + t("vipTitle") + '</div>' +
+    '<ul class="vip-list">' + vipItemsHTML() + '</ul>' +
+    '<a class="cta-link" href="' + STRIPE_VIP + '" target="_blank" rel="noopener">' + t("vipCta") + '</a>' +
+    '<a class="claim-link" href="' + CLAIM_URL + '" target="_blank" rel="noopener">' + t("vipClaim") + '</a>'
+  );
+}
+
+/* ================= 点击分发 ================= */
+document.addEventListener("click", function(e){
+  var el;
+  if ((el = e.target.closest("[data-setlang]"))){
+    var pick = el.getAttribute("data-setlang"); closeSheet();
+    if (pick === "auto"){ storeLang(null); applyLang(detectLang()); }
+    else { storeLang(pick); applyLang(pick); }
+    return;
+  }
+  if (e.target.closest("[data-claim]")){ window.open(CLAIM_URL, "_blank", "noopener"); return; }
+  if (e.target.closest("[data-open-recharge]")){ rechargeSheet(); return; }
+  if ((el = e.target.closest("[data-tagcat]"))){ catSheet(el.getAttribute("data-tagcat")); return; }
+  if ((el = e.target.closest("[data-tag]"))){ tagSheet(el.getAttribute("data-tag")); return; }
+  if (e.target.closest("[data-act='drama']")){ dramaSheet(); return; }
+  if ((el = e.target.closest("[data-cat]"))){
+    var ci = +el.getAttribute("data-cat");
+    if (ci === S.cat) return;
+    var d = CATS[ci].dramas[0];
+    dismissOnboard();
+    goTo({ cat:ci, drama:0, ep:resume[d.g] || 0 }, "y", ci > S.cat ? 1 : -1);
+    toast(t("toastCatSwitch", { cat:catName(CATS[ci]) }));
+    return;
+  }
+  if ((el = e.target.closest("[data-ep]"))){
+    var ep = +el.getAttribute("data-ep");
+    if (ep !== S.ep) goTo({ cat:S.cat, drama:S.drama, ep:ep }, "x", ep > S.ep ? 1 : -1);
+    return;
+  }
+  if ((el = e.target.closest("[data-jumpeep]"))){
+    var je = +el.getAttribute("data-jumpeep"); closeSheet();
+    if (je !== S.ep) setTimeout(function(){ goTo({ cat:S.cat, drama:S.drama, ep:je }, "x", je > S.ep ? 1 : -1); }, 120);
+    return;
+  }
+  if ((el = e.target.closest("[data-drama]"))){
+    var d2 = ALL[+el.getAttribute("data-drama")]; closeSheet();
+    setTimeout(function(){ jumpToDrama(d2); }, 120);
+    return;
+  }
+  if ((el = e.target.closest("[data-pad]"))){
+    var a = el.getAttribute("data-pad");
+    if (a === "nextDrama") stepDrama(1); else if (a === "prevDrama") stepDrama(-1);
+    else if (a === "nextEp") stepEp(1); else stepEp(-1);
+    return;
+  }
+});
+$("libBtn").addEventListener("click", librarySheet);
+$("langBtn").addEventListener("click", langSheet);
+$("walletBtn").addEventListener("click", rechargeSheet);
+$("promptBtn").addEventListener("click", promptSheet);
+$("epsBtn").addEventListener("click", dramaSheet);
+$("likeBtn").addEventListener("click", function(){
+  var d = dramaOf(S); liked[d.g] = !liked[d.g]; syncChrome();
+});
+$("muteBtn").addEventListener("click", function(){
+  if (soundOn){
+    soundOn = false;
+    if (ytMsgOk) ytCmd("mute");
+    else if (frameLoaded && !isLocked(S)) mountPlayer(epOf(S).id);
+    syncChrome();
+  }
+  else { enableSound(); ytCall("playVideo"); }
+});
+$("startBtn").addEventListener("click", function(){
+  dismissOnboard(); enableSound(); ytCall("playVideo");
+  toast(t("toastStart"));
+  if (!frameLoaded && Date.now() - ytMountAt > 3500)
+    setTimeout(function(){ if (!frameLoaded) showYtFallback(); }, 1200);
+});
+$("ytRetryBtn").addEventListener("click", function(){
+  hideYtFallback(); ytFailDismissed = false;
+  toast(t("toastRetrying"));
+  mountPlayer(epOf(S).id);
+});
+$("ytFallbackClose").addEventListener("click", function(){
+  hideYtFallback(); ytFailDismissed = true;
+});
+
+/* ================= 启动 ================= */
+curEls = [$("curPoster"), $("playerWrap"), $("videoShade"), $("curInfo")];
+nextEls = [$("nextPoster"), $("nextInfo")];
+var initialLang = savedLang();
+langAuto = !initialLang;
+applyLang(initialLang || detectLang());
+mountPlayer(epOf(S).id); /* 静音自动播，先把播放器挂上 */
+setTimeout(tickViewers, 2800);
+ALL.forEach(function(d){ d.eps.forEach(function(e){ var i = new Image(); i.src = e.img; }); });
+</script>
 </body>
 </html>
