@@ -1241,6 +1241,107 @@
     .rail-btn .disc { width: 37px; height: 37px; }
     #lockOverlay { padding-top: calc(56px + env(safe-area-inset-top, 0px)); }
   }
+
+  /* ================= 付费抽屉（最高转化版） =================
+     底部奶油抽屉一屏看完不滚动：钩子+封面 → VIP 大卡默认选中
+     （最划算贴纸+3 行短权益）→ 两档金币小卡弱化次选 → 一个大 CTA
+     随选中档变文案/价钱直达 Stripe → 小字 + 已是 VIP 领取链接。
+     关闭三路：右上大 X / 点遮罩 / 下滑抽屉。 */
+  #lockOverlay { inset: 0; z-index: 60; display: block; padding: 0;
+    pointer-events: none; visibility: hidden; transition: visibility 0s .45s; }
+  #lockOverlay.show { visibility: visible; pointer-events: auto; transition: none; }
+  #payBackdrop { position: absolute; inset: 0; background: rgba(122,82,52,.38);
+    opacity: 0; transition: opacity .32s ease; }
+  #lockOverlay.show #payBackdrop { opacity: 1; }
+  .pay-drawer { position: absolute; left: 0; right: 0; bottom: 0;
+    transform: translateY(104%); transition: transform .44s var(--spring);
+    background: linear-gradient(180deg, #FFFBF3, var(--cream, #FFF6E9));
+    border-top: 3px solid #fff; border-radius: 32px 32px 0 0;
+    box-shadow: 0 -18px 50px rgba(150,92,52,.3);
+    padding: 8px 18px calc(12px + var(--sab)); touch-action: none; }
+  #lockOverlay.show .pay-drawer { transform: translateY(0); }
+  .pay-drawer.dragging { transition: none; }
+  .pay-grab { width: 46px; height: 5.5px; border-radius: 999px; background: var(--peach, #FFB59E);
+    margin: 4px auto 12px; }
+  #payClose { position: absolute; top: 12px; right: 14px; z-index: 3;
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+    background: #FFF3E2; border: 2px solid #fff; color: var(--ink-deep, #4A2E1F);
+    box-shadow: var(--shadow-soft); transition: transform .18s var(--spring); }
+  #payClose:active { transform: scale(.9); }
+  #payClose svg { width: 20px; height: 20px; }
+  .pay-head { display: flex; align-items: center; gap: 13px; padding-right: 52px; }
+  .pay-head img { width: 48px; height: 64px; object-fit: cover; object-position: center 38%;
+    border-radius: 14px; border: 2.5px solid #fff; box-shadow: var(--shadow-soft); flex: none; }
+  .pay-head h3 { margin: 0; font-size: 22px; font-weight: 900; line-height: 1.25;
+    color: var(--ink-deep, #4A2E1F); }
+  .pay-head p { margin: 3px 0 0; font-size: 12.5px; font-weight: 700; color: var(--ink-2, #8A6A52);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62vw; }
+  .pay-plans { margin-top: 16px; }
+  .pay-plan { position: relative; width: 100%; text-align: left;
+    background: var(--paper, #FFFDF8); border: 2.5px solid var(--line, #F3DFC8);
+    border-radius: 22px; box-shadow: 0 5px 16px rgba(150,92,52,.08);
+    transition: border-color .18s, background .18s, transform .18s var(--spring); }
+  .pay-plan:active { transform: scale(.985); }
+  .pay-plan.sel { border-color: var(--berry, #FF8FAB);
+    background: linear-gradient(135deg, #FFEFE3, #FFE4EE);
+    box-shadow: 0 10px 26px rgba(232,93,143,.24); }
+  .pay-ck { position: absolute; top: -10px; right: -7px; z-index: 2;
+    width: 26px; height: 26px; border-radius: 50%; display: none; place-items: center;
+    background: var(--berry-deep, #E85D8F); color: #fff; border: 2.5px solid #fff;
+    box-shadow: 0 4px 12px rgba(232,93,143,.45); }
+  .pay-ck svg { width: 14px; height: 14px; }
+  .pay-plan.sel .pay-ck { display: grid; }
+  .pay-vip { display: flex; align-items: center; gap: 13px; padding: 16px 16px 15px; }
+  .pay-sticker { position: absolute; top: -12px; left: 16px; z-index: 2;
+    padding: 3.5px 11px; border-radius: 999px; transform: rotate(-4deg);
+    background: linear-gradient(120deg, #FFE9A8, #FFC94D); border: 2px solid #fff;
+    color: #7A5200; font-size: 12px; font-weight: 900; letter-spacing: .04em;
+    box-shadow: 0 5px 14px rgba(185,122,15,.4); }
+  .pay-disc { width: 46px; height: 46px; font-size: 20px; }
+  .pay-mid { flex: 1; min-width: 0; }
+  .pay-name { display: block; font-size: 17px; font-weight: 900; color: var(--ink-deep, #4A2E1F); }
+  .pay-bens { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 5px;
+    font-size: 12.5px; font-weight: 800; color: var(--ink, #5C4030); }
+  .pay-bens span::before { content: "\2713\00A0"; color: var(--mint-deep, #2FA36F); font-weight: 900; }
+  .pay-price { flex: none; font-size: 27px; font-weight: 900; line-height: 1;
+    color: var(--ink-deep, #4A2E1F); font-variant-numeric: tabular-nums; }
+  .pay-price small { font-size: 13px; font-weight: 800; color: var(--ink-2, #8A6A52); }
+  .pay-coins { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 11px; }
+  .pay-coin { padding: 12px 15px 11px; }
+  .pay-coin .pay-name { font-size: 14.5px; color: var(--ink-2, #8A6A52); }
+  .pay-coin.sel .pay-name { color: var(--ink-deep, #4A2E1F); }
+  .pay-coin .pay-price { display: block; margin-top: 3px; font-size: 24px; }
+  .pay-coin .pay-sub { display: block; margin-top: 3px; font-size: 11.5px;
+    font-weight: 700; color: var(--ink-2, #8A6A52); }
+  #payCta { display: flex; align-items: center; justify-content: center;
+    width: 100%; min-height: 58px; margin-top: 15px; border-radius: 999px;
+    background: linear-gradient(120deg, #FFB59E, #FF8FAB 80%);
+    color: #6B2A3A; border: 2px solid rgba(255,255,255,.95);
+    box-shadow: 0 10px 26px rgba(232,93,143,.36);
+    font-size: 17.5px; font-weight: 900; text-decoration: none;
+    transition: transform .18s var(--spring); }
+  #payCta:active { transform: scale(.97); }
+  .pay-fine { margin-top: 10px; text-align: center; font-size: 11.5px;
+    font-weight: 700; color: var(--ink-2, #8A6A52); }
+  #payClaim { display: block; text-align: center; margin-top: 2px; padding: 7px 10px;
+    font-size: 12.5px; font-weight: 800; color: var(--ink-2, #8A6A52);
+    text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-height: 640px) {
+    .pay-drawer { padding-top: 5px; }
+    .pay-grab { margin-bottom: 8px; }
+    .pay-head img { width: 40px; height: 54px; }
+    .pay-head h3 { font-size: 19px; }
+    .pay-plans { margin-top: 12px; }
+    .pay-vip { padding: 12px 14px 11px; }
+    .pay-disc { width: 40px; height: 40px; font-size: 17px; }
+    .pay-price { font-size: 23px; }
+    .pay-coin { padding: 9px 13px 8px; }
+    .pay-coin .pay-price { font-size: 21px; }
+    #payCta { min-height: 52px; margin-top: 12px; font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #lockOverlay, #payBackdrop, .pay-drawer, .pay-plan, #payCta, #payClose { transition: none; }
+  }
 </style>
 </head>
 <body data-lang="zh">
@@ -1294,17 +1395,44 @@
         </a>
       </div>
     </div>
-    <div id="lockOverlay">
-      <div class="lock-card">
-        <div class="lock-disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" fill="currentColor" stroke="none"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg></div>
-        <h3 id="lockTitle"></h3>
-        <p id="lockDesc"></p>
-        <a id="unlockBtn" href="#" target="_blank" rel="noopener"></a>
-        <a id="lockRechargeBtn" href="https://buy.stripe.com/3cI3cu48v7Y5aOv7E6f7i05" target="_blank" rel="noopener"></a>
-        <div class="vip-title" id="lockVipTitle"></div>
-        <ul class="vip-list" id="lockVipList"></ul>
-        <div id="lockBal"></div>
-        <a class="claim-link" id="lockClaim" href="legacy.html#downloads" target="_blank" rel="noopener"></a>
+    <div id="lockOverlay" aria-hidden="true">
+      <div id="payBackdrop"></div>
+      <div class="pay-drawer" id="payDrawer" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+        <div class="pay-grab"></div>
+        <button id="payClose" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div class="pay-head">
+          <img id="payCover" alt="">
+          <div><h3 id="payTitle"></h3><p id="paySub"></p></div>
+        </div>
+        <div class="pay-plans" role="radiogroup">
+          <button type="button" class="pay-plan pay-vip sel" data-plan="vip" role="radio" aria-checked="true">
+            <span class="pay-sticker" id="paySticker"></span>
+            <span class="coin-disc inf pay-disc">&#8734;</span>
+            <span class="pay-mid"><span class="pay-name" id="payVipName"></span>
+              <span class="pay-bens"><span id="payBen1"></span><span id="payBen2"></span><span id="payBen3"></span></span></span>
+            <span class="pay-price">$8.99<small id="payPer"></small></span>
+            <span class="pay-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span>
+          </button>
+          <div class="pay-coins">
+            <button type="button" class="pay-plan pay-coin" data-plan="coin1" role="radio" aria-checked="false">
+              <span class="pay-name" id="payCoin1Name"></span>
+              <span class="pay-price">$0.99</span>
+              <span class="pay-sub" id="payCoin1Sub"></span>
+              <span class="pay-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span>
+            </button>
+            <button type="button" class="pay-plan pay-coin" data-plan="coin8" role="radio" aria-checked="false">
+              <span class="pay-name" id="payCoin8Name"></span>
+              <span class="pay-price">$4.99</span>
+              <span class="pay-sub" id="payCoin8Sub"></span>
+              <span class="pay-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span>
+            </button>
+          </div>
+        </div>
+        <a id="payCta" href="https://buy.stripe.com/3cI3cu48v7Y5aOv7E6f7i05" target="_blank" rel="noopener"></a>
+        <div class="pay-fine" id="payFine"></div>
+        <a id="payClaim" href="legacy.html#downloads" target="_blank" rel="noopener"></a>
       </div>
     </div>
 
@@ -2147,6 +2275,47 @@ es:{ hint:"↕ dramas · ↔ episodios", menuAria:"Menú: App / Biblioteca / Idi
 };
 Object.keys(HINT_I18N).forEach(function(k){ Object.assign(I18N[k], HINT_I18N[k]); });
 
+/* 付费抽屉文案（五语）：钩子一句、权益三短句、CTA 随档变 */
+var PAY_I18N = {
+zh:{ payHookLock:"继续看下一集", payHookWallet:"VIP 畅看全站", payHookPrompt:"下载全部提示词包",
+  paySubLock:"{series} · EP{n}", paySubWallet:"每部剧前 {free} 集免费", paySubPrompt:"{series} · 提示词包 VIP 专享",
+  payBen1:"无限看", payBen2:"提示词全下", payBen3:"随时取消",
+  payCoin1Name:"1 币", payCoin1Sub:"解锁本集", payCoin8Name:"8 币", payCoin8Sub:"约 $0.62 / 集",
+  payCtaVip:"开通 VIP · $8.99/月", payCtaCoin1:"解锁本集 · $0.99", payCtaCoin8:"买 8 币 · $4.99",
+  payFineVip:"付款后用付款邮箱开通 · 随时取消", payFineCoin:"付款后用付款邮箱开通 · 币不过期",
+  payClose:"关闭" },
+en:{ payHookLock:"Keep watching", payHookWallet:"VIP: watch everything", payHookPrompt:"Download every prompt pack",
+  paySubLock:"{series} · EP{n}", paySubWallet:"First {free} episodes of every drama are free", paySubPrompt:"{series} · Prompt packs are VIP-only",
+  payBen1:"Unlimited", payBen2:"All prompt packs", payBen3:"Cancel anytime",
+  payCoin1Name:"1 coin", payCoin1Sub:"Unlock this episode", payCoin8Name:"8 coins", payCoin8Sub:"About $0.62 / episode",
+  payCtaVip:"Go VIP · $8.99/mo", payCtaCoin1:"Unlock episode · $0.99", payCtaCoin8:"Get 8 coins · $4.99",
+  payFineVip:"Activate with your payment email · Cancel anytime", payFineCoin:"Activate with your payment email · Coins never expire",
+  payClose:"Close" },
+ja:{ payHookLock:"続きを見よう", payHookWallet:"VIPで全作品見放題", payHookPrompt:"全プロンプトパックをダウンロード",
+  paySubLock:"{series} · EP{n}", paySubWallet:"各作品の最初の{free}話は無料", paySubPrompt:"{series} · パックはVIP専用",
+  payBen1:"見放題", payBen2:"パック全部", payBen3:"いつでも解約",
+  payCoin1Name:"1コイン", payCoin1Sub:"この話を解放", payCoin8Name:"8コイン", payCoin8Sub:"約$0.62 / 話",
+  payCtaVip:"VIP加入 · $8.99/月", payCtaCoin1:"この話を解放 · $0.99", payCtaCoin8:"8コイン購入 · $4.99",
+  payFineVip:"支払い用メールで有効化 · いつでも解約", payFineCoin:"支払い用メールで有効化 · コイン無期限",
+  payClose:"閉じる" },
+ko:{ payHookLock:"다음 화 계속 보기", payHookWallet:"VIP로 전 작품 무제한", payHookPrompt:"전체 프롬프트 팩 다운로드",
+  paySubLock:"{series} · EP{n}", paySubWallet:"모든 작품 처음 {free}화 무료", paySubPrompt:"{series} · 팩은 VIP 전용",
+  payBen1:"무제한 시청", payBen2:"팩 전체 다운로드", payBen3:"언제든 해지",
+  payCoin1Name:"1코인", payCoin1Sub:"이 회차 해제", payCoin8Name:"8코인", payCoin8Sub:"약 $0.62 / 화",
+  payCtaVip:"VIP 가입 · $8.99/월", payCtaCoin1:"이 회차 해제 · $0.99", payCtaCoin8:"8코인 구매 · $4.99",
+  payFineVip:"결제 이메일로 활성화 · 언제든 해지", payFineCoin:"결제 이메일로 활성화 · 코인 무기한",
+  payClose:"닫기" },
+es:{ payHookLock:"Sigue viendo", payHookWallet:"VIP: míralo todo", payHookPrompt:"Descarga todos los packs",
+  paySubLock:"{series} · EP{n}", paySubWallet:"Los primeros {free} episodios de cada drama son gratis", paySubPrompt:"{series} · Packs solo para VIP",
+  payBen1:"Ilimitado", payBen2:"Todos los packs", payBen3:"Cancela cuando quieras",
+  payCoin1Name:"1 moneda", payCoin1Sub:"Desbloquea este episodio", payCoin8Name:"8 monedas", payCoin8Sub:"Unos $0.62 / episodio",
+  payCtaVip:"Activar VIP · $8.99/mes", payCtaCoin1:"Desbloquear episodio · $0.99", payCtaCoin8:"Comprar 8 monedas · $4.99",
+  payFineVip:"Activa con tu correo de pago · Cancela cuando quieras", payFineCoin:"Activa con tu correo de pago · Sin caducidad",
+  payClose:"Cerrar" }
+};
+Object.keys(PAY_I18N).forEach(function(k){ Object.assign(I18N[k], PAY_I18N[k]); });
+
+
 function t(key, vars){
   var parts = key.split("."), v = I18N[L], vz = I18N.zh, i;
   for (i = 0; i < parts.length; i++){ v = v && v[parts[i]]; vz = vz && vz[parts[i]]; }
@@ -2259,23 +2428,7 @@ function syncChrome(){
   $("promptBtn").style.display = hasPrompt(S) ? "" : "none";
   var lockedNow = isLocked(S);
   $("phone").classList.toggle("locked", lockedNow);
-  $("lockOverlay").classList.toggle("show", lockedNow);
-  if (lockedNow){
-    $("lockTitle").textContent = t("lockTitle", { n:S.ep+1 });
-    $("lockDesc").innerHTML = t("lockDesc", { free:FREE_EPS });
-    $("unlockBtn").textContent = t("unlockWithCoin");
-    $("unlockBtn").href = singleUrl(S);
-    $("lockRechargeBtn").textContent = t("lockRecharge");
-  $("lockVipTitle").textContent = t("vipTitle");
-  $("lockVipList").innerHTML = vipItemsHTML();
-  $("lockClaim").textContent = t("vipClaim");
-    $("lockRechargeBtn").href = STRIPE_VIP;
-    $("lockVipTitle").textContent = t("vipTitle");
-    $("lockVipList").innerHTML = vipItemsHTML();
-    $("lockBal").innerHTML = t("lockBal");
-    $("lockClaim").textContent = t("vipClaim");
-    $("lockClaim").href = CLAIM_URL;
-  }
+  syncPaywall();
   var pw = $("panelWallet");
   if (pw) pw.innerHTML = t("panelWalletBal", { free:FREE_EPS });
   $("epCount").textContent = (S.ep+1) + "/" + d.eps.length;
@@ -2372,7 +2525,6 @@ function applyLang(code){
   $("likeBtn").setAttribute("aria-label", t("like")); $("likeBtn").title = t("like");
   $("promptBtn").setAttribute("aria-label", t("promptBtn")); $("promptBtn").title = t("promptBtn");
   $("epsBtn").setAttribute("aria-label", t("episodes")); $("epsBtn").title = t("episodes");
-  $("lockRechargeBtn").textContent = t("lockRecharge");
   $("pH1").innerHTML = t("pH1");
   $("pLede").textContent = t("pLede");
   $("g1t").textContent = t("g1t"); $("g1p").textContent = t("g1p");
@@ -2707,7 +2859,10 @@ function showFlash(icon, hold){
 }
 function hideFlash(){ $("flash").classList.remove("show"); }
 function togglePlay(){
-  if (isLocked(S)){ rechargeSheet(); return; }
+  if (isLocked(S)){
+    if (performance.now() - payClosedAt < 400) return; /* 关窗那一下不算点封面重开 */
+    openPaywall("lock"); return;
+  }
   if (!hasPlayer() && ytMode !== "loading"){ mountPlayer(epOf(S).id); showFlash(ICON_PLAY); return; }
   if (paused || !playing){
     userPaused = false; hideBigPlay();
@@ -2901,6 +3056,7 @@ function endDrag(e){
   }
   if (!d.axis){
     if ($("menuPanel").classList.contains("open")){ closeMenu(); scheduleHideUI(3000); return; }
+    if (performance.now() - payClosedAt < 350) return;
     if (performance.now() - d.t0 < 400 && !d.onButton){
       if (!started){ dismissOnboard(); enableSound(); userPaused = false; hideBigPlay();
         ytCmd("playVideo"); tryUnmute(); showUI(3000); }
@@ -2939,6 +3095,7 @@ $("phone").addEventListener("pointermove", function(e){
 });
 var wheelLock = 0;
 $("phone").addEventListener("wheel", function(e){
+  if (payOpen){ e.preventDefault(); return; }
   if ($("sheetWrap").classList.contains("open")) return;
   e.preventDefault();
   var now = performance.now();
@@ -2947,6 +3104,7 @@ $("phone").addEventListener("wheel", function(e){
   else if (Math.abs(e.deltaY) > 18){ wheelLock = now; stepDrama(e.deltaY > 0 ? 1 : -1); }
 }, { passive:false });
 document.addEventListener("keydown", function(e){
+  if (payOpen){ if (e.key === "Escape") closePaywall(); return; }
   if ($("sheetWrap").classList.contains("open")){ if (e.key === "Escape") closeSheet(); return; }
   if (e.key === "ArrowDown"){ e.preventDefault(); stepDrama(1); }
   else if (e.key === "ArrowUp"){ e.preventDefault(); stepDrama(-1); }
@@ -2957,6 +3115,7 @@ document.addEventListener("keydown", function(e){
 
 /* ================= 弹层：选集 / tag / 剧库 / 语言 ================= */
 function openSheet(html){
+  if (payOpen) closePaywall();
   showUI(0); closeMenu();
   $("sheetBody").innerHTML = html; $("sheetBody").scrollTop = 0;
   $("sheetWrap").classList.add("open");
@@ -3034,42 +3193,123 @@ function librarySheet(){
   openSheet(html);
 }
 
-/* ================= 充值 / VIP / 提示词包 =================
-   三档都真实跳转 Stripe（新标签页），不模拟到账；提示词包 VIP 专享、不单卖。 */
-function rechargeSheet(){
-  dismissOnboard();
-  var cards = PRODUCTS.map(function(p){
-    var isVip = p.id === "member";
-    return '<div class="price-card' + (isVip ? " hot" : "") + '">' +
-      '<span class="coin-disc lg' + p.discCls + '">' + p.disc + '</span>' +
-      '<div class="mid"><div class="nm">' + t(p.nameKey) +
-        (p.tagKey ? '<span class="hot-tag">' + t(p.tagKey) + '</span>' : '') + '</div>' +
-      '<div class="ds">' + t(p.descKey) + '</div></div>' +
-      '<div class="buy-col"><div class="amt">' + p.price + (isVip ? '<small>' + t("perMonth") + '</small>' : '') + '</div>' +
-      '<a class="buy-btn' + (isVip ? " primary" : "") + '" href="' + p.href() + '" target="_blank" rel="noopener">' +
-        (isVip ? t("openMember") : t("buy")) + '</a></div></div>';
-  }).join("");
-  openSheet(
-    '<div class="sheet-title">' + t("rechargeTitle") + '</div>' +
-    '<p class="sheet-sub">' + t("rechargeSub", { free:FREE_EPS }) + '</p>' +
-    '<div class="price-list">' + cards + '</div>' +
-    '<div class="vip-title">' + t("vipTitle") + '</div>' +
-    '<ul class="vip-list">' + vipItemsHTML() + '</ul>' +
-    '<div class="sheet-note">' + t("rechargeNote") + '</div>' +
-    '<a class="claim-link" href="' + CLAIM_URL + '" target="_blank" rel="noopener">' + t("vipClaim") + '</a>'
-  );
+/* ================= 付费抽屉：锁集 / 钱包 / 提示词统一入口 =================
+   一屏看完：钩子+本集封面、VIP 大卡默认选中（最划算+3 短权益）、
+   1币/8币小卡次选、一个大 CTA 随选中档直达对应 Stripe。
+   关闭三路：大 X / 点遮罩 / 下滑；关后本集不再自动重开
+   （payDismissedKey 记住这一集），停在封面可继续滑走，
+   点封面或付费徽标才手动重开。 */
+var payOpen = false, payCtx = "lock", payPlan = "vip";
+var payDismissedKey = null, payClosedAt = 0;
+function payKey(){ return S.cat + "/" + S.drama + "/" + S.ep; }
+function renderPaywall(){
+  var d = dramaOf(S), e = epOf(S);
+  $("payCover").src = e.img; $("payCover").alt = e.title;
+  $("payTitle").textContent = t(payCtx === "prompt" ? "payHookPrompt"
+    : payCtx === "wallet" ? "payHookWallet" : "payHookLock");
+  $("paySub").textContent = payCtx === "wallet"
+    ? t("paySubWallet", { free:FREE_EPS })
+    : t(payCtx === "prompt" ? "paySubPrompt" : "paySubLock",
+        { series:seriesName(d), n:S.ep + 1 });
+  $("paySticker").textContent = t("prodMtag");
+  $("payVipName").textContent = t("prodMname");
+  $("payBen1").textContent = t("payBen1");
+  $("payBen2").textContent = t("payBen2");
+  $("payBen3").textContent = t("payBen3");
+  $("payPer").textContent = t("perMonth");
+  $("payCoin1Name").textContent = t("payCoin1Name");
+  $("payCoin1Sub").textContent = t("payCoin1Sub");
+  $("payCoin8Name").textContent = t("payCoin8Name");
+  $("payCoin8Sub").textContent = t("payCoin8Sub");
+  Array.prototype.forEach.call(document.querySelectorAll(".pay-plan"), function(el){
+    var on = el.getAttribute("data-plan") === payPlan;
+    el.classList.toggle("sel", on);
+    el.setAttribute("aria-checked", on ? "true" : "false");
+  });
+  var cta = $("payCta");
+  if (payPlan === "coin1"){ cta.textContent = t("payCtaCoin1"); cta.href = singleUrl(S); }
+  else if (payPlan === "coin8"){ cta.textContent = t("payCtaCoin8"); cta.href = STRIPE_COINS8; }
+  else { cta.textContent = t("payCtaVip"); cta.href = STRIPE_VIP; }
+  $("payFine").textContent = t(payPlan === "vip" ? "payFineVip" : "payFineCoin");
+  $("payClaim").textContent = t("vipClaim");
+  $("payClaim").href = CLAIM_URL;
+  $("payClose").setAttribute("aria-label", t("payClose"));
+  $("payClose").title = t("payClose");
 }
-function promptSheet(){
-  dismissOnboard();
-  openSheet(
-    '<div class="sheet-title">' + t("promptTitle") + '</div>' +
-    '<p class="sheet-sub">' + t("promptSub", { title:esc(epOf(S).title) }) + '</p>' +
-    '<div class="vip-title">' + t("vipTitle") + '</div>' +
-    '<ul class="vip-list">' + vipItemsHTML() + '</ul>' +
-    '<a class="cta-link" href="' + STRIPE_VIP + '" target="_blank" rel="noopener">' + t("vipCta") + '</a>' +
-    '<a class="claim-link" href="' + CLAIM_URL + '" target="_blank" rel="noopener">' + t("vipClaim") + '</a>'
-  );
+function openPaywall(ctx){
+  payCtx = ctx || "lock";
+  payPlan = "vip"; /* 每次打开默认选中 VIP */
+  renderPaywall();
+  closeMenu();
+  $("sheetWrap").classList.remove("open");
+  if (!payOpen){
+    payOpen = true;
+    var ov = $("lockOverlay");
+    ov.classList.add("show"); ov.setAttribute("aria-hidden", "false");
+  }
+  showUI(0);
 }
+function closePaywall(){
+  if (!payOpen) return;
+  payOpen = false;
+  payClosedAt = performance.now();
+  if (isLocked(S)) payDismissedKey = payKey(); /* 这一集关过就不再自动弹 */
+  var dr = $("payDrawer");
+  dr.classList.remove("dragging"); dr.style.transform = "";
+  $("payBackdrop").style.opacity = "";
+  var ov = $("lockOverlay");
+  ov.classList.remove("show"); ov.setAttribute("aria-hidden", "true");
+  showUI(0); scheduleHideUI(3000); /* 回到视频，UI 先亮着可继续刷 */
+}
+/* 与当前集同步：落到付费集自动弹（关过的同一集除外），
+   离开付费集自动收；开着时换集/换语言只刷新内容不重弹。 */
+function syncPaywall(){
+  if (isLocked(S)){
+    if (!payOpen && payDismissedKey !== payKey()) openPaywall("lock");
+    else if (payOpen) renderPaywall();
+  } else if (payOpen && payCtx === "lock") closePaywall();
+  else if (payOpen) renderPaywall();
+}
+function rechargeSheet(){ dismissOnboard(); openPaywall("wallet"); }
+function promptSheet(){ dismissOnboard(); openPaywall("prompt"); }
+$("payClose").addEventListener("click", closePaywall);
+$("payBackdrop").addEventListener("click", closePaywall);
+$("payDrawer").addEventListener("click", function(e){
+  var el = e.target.closest("[data-plan]");
+  if (el){ payPlan = el.getAttribute("data-plan"); renderPaywall(); }
+});
+/* 下滑关抽屉：跟手下移+遮罩渐淡，滑够 72px 松手即关，不够弹回；
+   拖动后紧跟的 click 吞掉，不误选档位/误点 CTA。 */
+var payDrag = null, payDragMoved = false;
+$("payDrawer").addEventListener("pointerdown", function(e){
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  payDrag = { y0:e.clientY, dy:0, id:e.pointerId };
+  payDragMoved = false;
+});
+$("payDrawer").addEventListener("pointermove", function(e){
+  if (!payDrag || e.pointerId !== payDrag.id) return;
+  payDrag.dy = e.clientY - payDrag.y0;
+  if (Math.abs(payDrag.dy) > 8) payDragMoved = true;
+  if (payDrag.dy > 0){
+    var dr = $("payDrawer");
+    dr.classList.add("dragging");
+    dr.style.transform = "translateY(" + payDrag.dy + "px)";
+    $("payBackdrop").style.opacity = String(Math.max(0, 1 - payDrag.dy / 320));
+  }
+});
+function endPayDrag(e){
+  if (!payDrag || e.pointerId !== payDrag.id) return;
+  var dy = payDrag.dy; payDrag = null;
+  if (dy > 72){ closePaywall(); return; }
+  var dr = $("payDrawer");
+  dr.classList.remove("dragging"); dr.style.transform = "";
+  $("payBackdrop").style.opacity = "";
+}
+$("payDrawer").addEventListener("pointerup", endPayDrag);
+$("payDrawer").addEventListener("pointercancel", endPayDrag);
+$("payDrawer").addEventListener("click", function(e){
+  if (payDragMoved){ payDragMoved = false; e.preventDefault(); e.stopPropagation(); }
+}, true);
 
 /* ================= 点击分发 ================= */
 document.addEventListener("click", function(e){
