@@ -1616,10 +1616,10 @@
 var API_URL = "https://script.google.com/macros/s/AKfycbyWj6ngazj1spVoKGI8P0fa_2BVPS6A1XCA0cGpKwKQt9gnIU8aG1SRVl0ETENQvBikKw/exec";
 
 /* ================= 数据：类型 → 合集（剧） → 集 =================
-   全部为 @promptkami / @promptkamiAI / @TwistDramaAI 已上架的真实 Shorts（共 92 集），
+   全部为 @promptkami / @promptkamiAI / @TwistDramaAI 已上架的真实 Shorts（共 164 集），
    CATS 即完整目录（类型→剧→集，含频道/tag），可直接导出到 git catalog 文档管理，
    用 youtube-nocookie 嵌入播放。 */
-function ep(id, title, channel){ return { id:id, title:title, channel:channel || null, img:"assets/yt-" + id + ".jpg" }; }
+function ep(id, title, channel){ return { id:id, title:title, channel:channel || null, img:"https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" }; }
 
 var CATS = [
  { key:"couple", accent:"#E85D8F", dramas:[
@@ -1629,8 +1629,11 @@ var CATS = [
     ep("BuNnrJBkEPg", "Their Fake-Dating Deal Survived the Party. Not the Screen Cast."),
     ep("tiJ2pLqtAgI", "He Ruined Every Blind Date. Then She Crashed His.")
   ]},
-  { key:"mbtiLove", channel:"@TwistDramaAI", tags:["romance", "exes", "comedy", "twist"], eps:[
-    ep("161jof9Kt_E", "MBTI Love House Ep.1 Part 1 | 8 Exes Move In — He Sat Right Next to Her")
+  { key:"mbtiLove", channel:"@TwistDramaAI", tags:["romance","exes","comedy","twist"], eps:[
+    ep("66iJsW3BLt0", "MBTI Love House Ep.1 Part 1 | 8 Exes Move In — He Sat Right Next to Her"),
+    ep("v-D0w1KqFKg", "MBTI Love House Ep.1 Part 2 | Her Entrance Froze the Whole House"),
+    ep("xDgfSqYgUNg", "MBTI Love House Ep.1 Part 3 | He Took the Knife From Her Ex"),
+    ep("rQdsYC1vwIE", "MBTI Love House Ep.1 Part 4 | \"I Don't Eat Cilantro\" — Then the Texts Dropped")
   ]},
   { key:"manyBoyfriends", channel:"@TwistDramaAI", tags:["romance", "exes", "mafia", "comedy", "twist"], eps:[
     ep("T4xbq45qY0E", "One Girl, Too Many Boyfriends Ep.2 | Her Second Boyfriend Is Her Boss"),
@@ -1656,6 +1659,45 @@ var CATS = [
   ]},
   { key:"acceptAnimals", channel:"@TwistDramaAI", tags:["romance", "twins", "pets", "sweet", "twist"], eps:[
     ep("xLTSjhQl3DM", "He Asked If I Could Accept Animals — Then I Had His Twins")
+  ]},
+  { key:"ancientRomance", channel:"@promptkami", tags:["romance","marriage","secret","twist","heroine"], eps:[
+    ep("u7_UftaKDkc", "She Chose a Concubine for Her Husband — Every Portrait Looked Like Her"),
+    ep("wmPoFn3DKMs", "She Threw a Ball to Pick a Husband — a Dog Stole It, and a Blind Stranger Caught It"),
+    ep("TuTFgmRHZso", "Reborn at 18, She Refused to Chase Her Ex-Husband 😱"),
+    ep("cwzbcGkihdE", "Two Brides Ran Away on Lantern Night. Then They Met Two Masked Strangers 😂"),
+    ep("BhgIEGmCRRA", "She Got Drunk and Asked a Stranger to Take Her Home. Big Mistake 😂"),
+    ep("zoswku8fhQI", "She Proposed to the Most Handsome Man She Ever Saw. He Threw Her in Jail 😂"),
+    ep("BQzbhPP0emM", "She Thought He Was a Fool. Then He Said: You Dare Run 😂"),
+    ep("w6Lgee4xriE", "She Was Dating Three Men at Once. Turns Out They Were the Same Guy 😂"),
+    ep("sc9dOD-IPVw", "She Thought It Was Just a Dream. Then He Told Her She Could Never Leave 😂"),
+    ep("3ToePfwbDBE", "He Secretly Took the No-Child Medicine. She Thought He Wanted to Trap Her 😂"),
+    ep("Bux9NZ_bbho", "She Planned the Perfect Escape With Her Best Friend. He Was Already Waiting at the Airport 😂"),
+    ep("-IkvTpK6x94", "She Threw One Ring for the Priciest Prize. It Landed on the Last Person She Expected 😂"),
+    ep("0y6iqLvjdtQ", "He Offered $100K for One Kiss. Her Counteroffer Left Him Speechless 😂 | AI Romance Drama"),
+    ep("332sfjT_HPQ", "I Had No Idea the Concubine Was Meant for YOU 😱 | AI Ancient Chinese Drama Twist"),
+    ep("lJqyO3cnfMQ", "She's the Prime Minister's Daughter 👘 | Ancient Chinese Transformation"),
+    ep("CcgPRl_ACyY", "He Swore He Would Never Marry Her… Then She Said 4 Words"),
+    ep("0TivGbgOPa0", "He Saved Her Life. She Offered Him Marriage. Her Best Friend Had Other Plans")
+  ]},
+  { key:"ancientRomanceAI", channel:"@promptkamiAI", tags:["romance","marriage","secret","twist","heroine"], eps:[
+    ep("2IBD9PGosSE", "He Chose Her Over an Heir. She Thought It Was a Trap. | AI Romance #Shorts"),
+    ep("vkBnL3D2aok", "They Packed to Escape. Their Fiancés Found Them. | AI Romance #Shorts"),
+    ep("SyqAfVxSLf0", "She Won the Royal Adviser at Ring Toss?! | AI Romance #Shorts"),
+    ep("Rtzr99jZiwk", "He Offered 100,000 for a Kiss. She Asked for a Million. | AI Romance #Shorts"),
+    ep("cXKobVRRooo", "You Can't Run From Me | AI Historical Romance"),
+    ep("7ski--EgcpQ", "Three Love Interests… One Man?! | AI Romance Plot Twist"),
+    ep("GOLa-pjKeVs", "I Thought It Was Just a Dream… | AI Historical Romance"),
+    ep("2P7UGzTGBWs", "She Fell for the Wrong Handsome Man. Then He Handed Her THIS 😂")
+  ]},
+  { key:"modernRomance", channel:"@promptkami", tags:["romance","comedy","secret","exes","sweet"], eps:[
+    ep("k8VFGkA-V-Q", "She Showed Up at His Door With Chocolate on Valentines Day…"),
+    ep("By4YAi9qj_Y", "She Waited All Night for Someone Who Never Came…"),
+    ep("AVN07pb796g", "Her Crush Said No… Then His Best Friend Showed Up Every Day"),
+    ep("uKK0LpKSlZ4", "She Gave Her Cold CEO the Wrong Pajamas. His Reply Was Ice Cold"),
+    ep("3Nu0s9ctZXY", "He Hired His Stepsister as His Fake Girlfriend — Then the Screen Exposed Everything"),
+    ep("ZwaFXB4rqm0", "He Ruined Her 108th Blind Date — So She Kissed Him to Gross Him Out"),
+    ep("WyWFaWGJhFU", "His Ex Found Out His New Girlfriend Looks Exactly Like Her — Then He Said Five Words"),
+    ep("XKbY1jabaEs", "Her Sister Tried to Seduce Him While His Wife Was at Work — Then He Mentioned a Kitchen Knife")
   ]}
  ]},
  { key:"revenge", accent:"#EE7048", dramas:[
@@ -1753,6 +1795,29 @@ var CATS = [
   { key:"promptLab", channel:"PromptKami", tags:["fantasy","twist","ai","acting"], eps:[
     ep("1A43EgUCIDs", "One Dark Knight. Twenty Art Styles."),
     ep("PO9I456egaE", "Saved Skills Aren't a Workflow.")
+  ]},
+  { key:"wuxiaWorld", channel:"@promptkami", tags:["fantasy","adventure","heroine","twist"], eps:[
+    ep("0B04Cqnr4EM", "Firing a Snowman at 1300°C — Immortal for a Thousand Years! ❄️🔥"),
+    ep("-TfhRoQ8gqU", "One Woman. One Sword. 10,000 Enemies 🍑 | AI Wuxia Action"),
+    ep("f7ztCYSny-c", "She Refused to Go to Work… So She Started Floating Instead"),
+    ep("UViZHoexP1M", "She Passed a Stranger on a Seaside Hill — Then Her Eyes Turned to Starlight"),
+    ep("r72GQ_0pM8E", "He Learned ONE Move in 10 Years — Then Heaven Told Him to Kneel"),
+    ep("s8i7pWXTiDg", "He Saved a Girl From Bullies — But the Girl Is a Demon"),
+    ep("dxw_QUKdCE8", "One Slash, No Escape ⚡ Raiden Shogun's Musou no Hitotachi | Genshin Fan Animation"),
+    ep("zS2D6Cmv1AE", "Stranded with 40 School Beauties — and I Just Activated the 'More Kids, More Blessings' System 😂 | A"),
+    ep("o0VfQMddZ-s", "The Whole Empire Is Waiting for Me to Go Bankrupt 😂 | AI Ancient Chinese Drama"),
+    ep("PuOec9kPgrA", "第一人称穿越回古代种田！46秒20镜美到窒息🌾"),
+    ep("qDUk5-kax8E", "把神话里的天庭做出来了！27 镜全 AI 生成✨")
+  ]},
+  { key:"wuxiaAI", channel:"@promptkamiAI", tags:["fantasy","adventure","heroine","twist"], eps:[
+    ep("vjdQfeA7m1k", "Surrounded. Still Time for a Drink. | AI Wuxia #Shorts"),
+    ep("hFpteRCdzKE", "The Courtyard Was Quiet. Then She Raised Her Hand. #Shorts"),
+    ep("Wv2VHx_3LXs", "She Ordered a Croissant. The Owl Had Other Plans. #Shorts")
+  ]},
+  { key:"styleLab", channel:"@promptkami", tags:["fantasy","ai","acting","twist"], eps:[
+    ep("Tt-bBzmI1yA", "China's National Treasure Just Made Its Debut 🐼✨ | Cutest Panda Ever"),
+    ep("4hKBtSOcH6U", "Batman in 20 Art Styles — 17,000 BC to Tonight 🦇 | Drawn Live in Code, Zero Images"),
+    ep("euj8RWAv2lE", "蝙蝠侠穿越 20000 年艺术史！20 种风格一次看爽🦇")
   ]}
  ]},
  { key:"comedy", accent:"#2FA36F", dramas:[
@@ -1773,6 +1838,22 @@ var CATS = [
   ]},
   { key:"gettingOld", channel:"@TwistDramaAI", tags:["comedy", "aging", "family", "twist"], eps:[
     ep("p4vGMnF4N1Y", "5 Signs You're Officially Getting Old - The Last One Hurts")
+  ]},
+  { key:"coupleDaily", channel:"@promptkami", tags:["family","comedy","sweet","marriage"], eps:[
+    ep("3-SZKYfr5J4", "Her Boyfriend Frames Her Face With His Hands — She Changes Expression Every Beat"),
+    ep("nrZN05W5SrE", "My Husband Called to Ask Who I Was Having Dinner With"),
+    ep("bO2Qj0K5NCw", "My Girlfriend Asked Which One Is the Brake While Driving"),
+    ep("jztq9XNlqpU", "My Boyfriend Walks Me Out Like a Dad Sending His Daughter to School"),
+    ep("1pdBjFIwRRA", "Her Husband Threw the Trash on the Bed at Midnight… Then It Got Weirder"),
+    ep("ftSQfWr4OgY", "Whose Phone Is This? He Proved It With Two Words"),
+    ep("PIxjIn5YuXo", "She Wants a Baby — For the Most Absurd Reason"),
+    ep("THgyS1WrRVA", "She Answered His Call Three Breaths Late — Big Mistake"),
+    ep("T0_B0-IdaFg", "He Kept Calling His Future Mother-in-Law Auntie — Then She Corrected Him"),
+    ep("ctq6i4N5Di8", "She Cannot Sleep Worried He Will Leave Her — Then She Asked One Question"),
+    ep("Gge8OY5eJy8", "He Fastened Her Seatbelt Way Too Fast — Then She Asked Who Is He"),
+    ep("FT5_gike9x8", "Her Birthday Wish Was for Her Boyfriend — Then His Face Said Everything"),
+    ep("_UunRC6IKbY", "She Left Him a Shopping List — And Every Rule Gets More Unhinged"),
+    ep("4qe6pM9Avqw", "She Lent Her Husband's Whole Salary to Her Bestie — On Their Date Night")
   ]}
  ]},
  { key:"youth", accent:"#3E96CC", dramas:[
@@ -1786,6 +1867,13 @@ var CATS = [
     ep("NasLtAqmRSc", "A Dog Stole the Bridal Ball. She Found a Very Different Suitor."),
     ep("xDU5wKNWyy8", "She Was Reborn at 18. This Time, She Won't Chase Him."),
     ep("DKlwNqAjDko", "She Asked Her Brother to Take Her Home. It Was the Prince.")
+  ]},
+  { key:"campusDays", channel:"@promptkami", tags:["campus","romance","comedy","twist"], eps:[
+    ep("PX7Zm2j7FhE", "She Fell Asleep in Class — Her Deskmate Tried to Warn Her… Then the Teacher Turned Around"),
+    ep("A-LQhTcHm0o", "His Classmate Says One Cup Holds the Pacific Ocean — Then the News Came On"),
+    ep("216CwYAifc8", "He Renamed Himself Lonely Wolf After a Fight — Dad's Reply Broke Him"),
+    ep("ObSaNO7nxVM", "Parents Called In for Early Love — Then She Asked for One Million"),
+    ep("HqmdzZLXXtY", "She Pretended to Be the School Bully's Girlfriend — He Let Her Train Him for a Month")
   ]}
  ]}
 ];
@@ -1889,13 +1977,13 @@ zh: {
   t8d:"约 $0.62 / 集，比单买省 37%，够追完一整部", tmd:"无限看 + 全部提示词包，随时取消",
   openRecharge:"打开充值 / VIP 面板", claimVip:"已是 VIP？用付款邮箱领取",
   fine1:"<b>付费怎么接的：</b>三档都走原来的 Stripe Payment Links——1 币 $0.99（带本集 ID）、8 币 $4.99、VIP $8.99/月。点购买真实跳转 Stripe，本页不模拟到账；付款后用付款邮箱绑定 / 恢复权益。提示词包不再单卖，VIP 专享，在领取页下载。",
-  fine2:"<b>内容和语言：</b>92 集全部是 @promptkami、@promptkamiAI 与 @TwistDramaAI 已上架的真实 YouTube Shorts，嵌 youtube-nocookie 播放，网站不存视频。带提示词包的剧右侧有「提示词」按钮。网站界面提供中文 / English / 日本語 / 한국어 / Español（墨西哥）五种语言：首次打开按系统/浏览器语言自动识别，手动切换后记住选择，之后优先用手动选择。",
+  fine2:"<b>内容和语言：</b>164 集全部是 @promptkami、@promptkamiAI 与 @TwistDramaAI 已上架的真实 YouTube Shorts，嵌 youtube-nocookie 播放，网站不存视频。带提示词包的剧右侧有「提示词」按钮。网站界面提供中文 / English / 日本語 / 한국어 / Español（墨西哥）五种语言：首次打开按系统/浏览器语言自动识别，手动切换后记住选择，之后优先用手动选择。",
   cats:{ couple:"爱情婚姻", revenge:"复仇逆袭", fantasy:"奇幻冒险", comedy:"搞笑日常", youth:"青春反转" },
   catsShort:{ couple:"爱情", revenge:"复仇", fantasy:"奇幻", comedy:"搞笑", youth:"青春" },
-  series:{ promptLab:"提示词实验室", coupleA:"夫妻日常大作战", coupleB:"恋爱心机局", fantasyA:"奇幻奇遇记",
+  series:{ ancientRomance:"古风恋爱局", ancientRomanceAI:"古风恋爱局·AI", modernRomance:"现代恋爱心机", wuxiaWorld:"武侠奇幻世界", wuxiaAI:"武侠江湖·AI", styleLab:"画风实验室", coupleDaily:"情侣日常大作战", campusDays:"校园青春日记", promptLab:"提示词实验室", coupleA:"夫妻日常大作战", coupleB:"恋爱心机局", fantasyA:"奇幻奇遇记",
            fantasyB:"她的主场", youthA:"校园青春", youthB:"命运反转",
            mbtiLove:"MBTI恋爱小屋", manyBoyfriends:"一个女孩太多男友", wrongSister:"娶错了姐姐", comaWait:"昏迷床边守了十年", orchidMantis:"兰花螳螂", acceptAnimals:"能接受动物吗", hiddenHeiress:"闺蜜是隐藏富豪", princessDeath:"假死的公主", back18:"重回18岁选自己", sisterShield:"姐姐是我的盾", brotherRevenge:"哥哥替我复仇", divorceCeo:"离婚当天她成总裁", fakedRich:"假装有钱人", auditionVillain:"试镜反派成主角", godWealth:"财神爷收下我的十亿", bluebird:"青鸟选中的女孩", petsHuman:"宠物全变人了", novelVillain:"穿进自己写的小说", fateGoddess:"命运女神搞砸了", raisedVillain:"我把他养成反派", moonOmega:"月神选中的Omega", seniorSister:"隐藏实力的师姐", quitJob:"辞职吧我养你", aiActors:"AI演员太较真", gettingOld:"变老的5个信号" },
-  syn:{ promptLab:"画风实验与工作流拆解——这两集都附完整提示词包，VIP 可直接下载。", coupleA:"学校来电、厨房边界、购物清单——PromptKami 夫妻日常喜剧合集，越认真越好笑。",
+  syn:{ ancientRomance:"选夫、逃婚、重生、套戒指——古风恋爱一集一个反转。", ancientRomanceAI:"他选她不选继承人，她套中了国师——古风恋爱的另一面。", modernRomance:"巧克力上门、等了一夜、假女友曝光——现代恋爱全是心机。", wuxiaWorld:"雪人烧不化、一剑敌万人、悬浮少女——武侠奇幻一集一个世界。", wuxiaAI:"被包围先喝一杯，庭院安静她抬手，羊角包与猫头鹰。", styleLab:"国宝熊猫出道、蝙蝠侠穿越两万年画风——风格实验合集。", coupleDaily:"查岗、刹车在哪、午夜倒垃圾——情侣日常越认真越好笑。", campusDays:"上课睡觉、校霸女友、家长会一百万——校园青春全是意外。", promptLab:"画风实验与工作流拆解——这两集都附完整提示词包，VIP 可直接下载。", coupleA:"学校来电、厨房边界、购物清单——PromptKami 夫妻日常喜剧合集，越认真越好笑。",
         coupleB:"吐槽老公、前任试探、假恋爱、相亲局中局，恋爱里的心机一集一个反转。",
         fantasyA:"鳄鱼、会说话的车、给裤子的蛤蟆、云端一剑——奇幻奇遇，一集一个怪世界。",
         fantasyB:"满宫男人、头上的角、自拍闪光、蜡烛替她说话。她的主场，她说了算。",
@@ -1942,7 +2030,7 @@ en: {
   tagDesc:"<b>{n} dramas</b> tagged #{tag}, across genres — tap to jump.",
   tagPick:"Tap a drama to start",
   libTitle:"Library", libSub:"By genre. Pick one, then <b>swipe up/down</b> within its genre and <b>left/right</b> through episodes.",
-  libNote:"All 27 episodes are real Shorts already published on PromptKami's two YouTube channels (@promptkami / @promptkamiAI), embedded for playback — this site stores no video. Episodes with a prompt pack show a Prompt button on the right; prompt packs are no longer sold separately — VIP only. The interface language is detected from your system on first visit; switch it anytime at the top right.",
+  libNote:"All 164 episodes are real Shorts already published on the three YouTube channels (@promptkami / @promptkamiAI / @TwistDramaAI), embedded for playback — this site stores no video. Episodes with a prompt pack show a Prompt button on the right; prompt packs are no longer sold separately — VIP only. The interface language is detected from your system on first visit; switch it anytime at the top right.",
   rechargeTitle:"Top up / Go VIP",
   rechargeSub:"Every drama's <b>first {free} episodes are free</b>. Then $0.99 per episode, 8 coins for $4.99, or VIP at $8.99/mo for unlimited viewing + every prompt pack. Buy buttons open Stripe checkout; afterwards bind / restore access with your payment email.",
   walletMember:"Monthly unlimited active", walletMemberSub:"Every drama free — no more coins needed",
@@ -1984,13 +2072,13 @@ en: {
   t8d:"About $0.62 / episode, 37% less than singles — a full drama's worth", tmd:"Unlimited + every prompt pack, cancel anytime",
   openRecharge:"Open top-up / VIP panel", claimVip:"Already VIP? Claim with payment email",
   fine1:"<b>How payment works:</b> all three plans use the existing Stripe Payment Links — 1 coin $0.99 (tagged with this episode's ID), 8 coins $4.99, VIP $8.99/mo. Buy buttons really open Stripe; this page never fakes a credit. After paying, bind / restore access with your payment email. Prompt packs are no longer sold separately — VIP only, downloaded from the claim page.",
-  fine2:"<b>Content and language:</b> all 92 episodes are real YouTube Shorts from @promptkami, @promptkamiAI and @TwistDramaAI, embedded via youtube-nocookie; the site stores no video. Episodes with a prompt pack show a Prompt button on the right. The site interface comes in 中文 / English / 日本語 / 한국어 / Español (México): auto-detected from your system/browser language on first visit, and a manual choice is remembered and takes priority after that.",
+  fine2:"<b>Content and language:</b> all 164 episodes are real YouTube Shorts from @promptkami, @promptkamiAI and @TwistDramaAI, embedded via youtube-nocookie; the site stores no video. Episodes with a prompt pack show a Prompt button on the right. The site interface comes in 中文 / English / 日本語 / 한국어 / Español (México): auto-detected from your system/browser language on first visit, and a manual choice is remembered and takes priority after that.",
   cats:{ couple:"Love & Marriage", revenge:"Revenge & Comeback", fantasy:"Fantasy", comedy:"Comedy & Daily Life", youth:"Youth & Twists" },
   catsShort:{ couple:"Love", revenge:"Revenge", fantasy:"Fantasy", comedy:"Comedy", youth:"Youth" },
-  series:{ promptLab:"Prompt Lab", coupleA:"Couple Life, Daily Battles", coupleB:"Love Games", fantasyA:"Fantasy Encounters",
+  series:{ ancientRomance:"Ancient Romance Twists", ancientRomanceAI:"Ancient Romance Twists AI", modernRomance:"Modern Romance Games", wuxiaWorld:"Wuxia Fantasy Worlds", wuxiaAI:"Wuxia AI", styleLab:"Style Lab", coupleDaily:"Couple Daily Battles", campusDays:"Campus Days", promptLab:"Prompt Lab", coupleA:"Couple Life, Daily Battles", coupleB:"Love Games", fantasyA:"Fantasy Encounters",
            fantasyB:"Her Stage", youthA:"School Days", youthB:"Fate, Rewritten",
            mbtiLove:"MBTI Love House", manyBoyfriends:"One Girl, Too Many Boyfriends", wrongSister:"He Married the Wrong Sister", comaWait:"He Waited 10 Years by Her Coma Bed", orchidMantis:"The Orchid Mantis", acceptAnimals:"Can You Accept Animals?", hiddenHeiress:"My Bestie Is a Hidden Heiress", princessDeath:"The Princess Who Faked Her Death", back18:"Back to 18, She Chose Herself", sisterShield:"My Sister, My Shield", brotherRevenge:"My Brother, My Revenge", divorceCeo:"Divorce Day, She Became CEO", fakedRich:"She Faked Being Rich", auditionVillain:"She Auditioned for the Villain", godWealth:"God of Wealth, Take My Billion", bluebird:"The Bluebird That Chose Her", petsHuman:"My Pets All Turned Human", novelVillain:"She Woke Up Inside Her Own Novel", fateGoddess:"The Fate Goddess Messed Up", raisedVillain:"I Raised Him to Be the Villain", moonOmega:"The Moon Goddess Chose the Omega", seniorSister:"Secretly Overpowered Senior Sister", quitJob:"Quit Your Job, I'll Keep You", aiActors:"My AI Actors Take It Literally", gettingOld:"5 Signs You're Getting Old" },
-  syn:{ promptLab:"Style experiments and workflow breakdowns — both episodes come with a full prompt pack, free for VIP to download.", coupleA:"A call from school, a kitchen boundary, a shopping list — PromptKami's couple comedy collection. The more serious, the funnier.",
+  syn:{ ancientRomance:"Choosing husbands, fleeing weddings, rebirth and ring toss — one twist per episode.", ancientRomanceAI:"He chose her over an heir; she won the royal adviser at ring toss.", modernRomance:"Chocolate at his door, waiting all night, fake girlfriends exposed.", wuxiaWorld:"An unmeltable snowman, one sword against ten thousand, a floating girl.", wuxiaAI:"Surrounded, still time for a drink; a quiet courtyard, a raised hand.", styleLab:"A panda debut and Batman across 20,000 years of art styles.", coupleDaily:"Check-in calls, which pedal is the brake, trash on the bed at midnight.", campusDays:"Sleeping in class, the bully's girlfriend, one million at the parent meeting.", promptLab:"Style experiments and workflow breakdowns — both episodes come with a full prompt pack, free for VIP to download.", coupleA:"A call from school, a kitchen boundary, a shopping list — PromptKami's couple comedy collection. The more serious, the funnier.",
         coupleB:"Roasting husbands, an ex probing, fake dating, blind-date traps — one twist per episode.",
         fantasyA:"A crocodile, a talking car, a toad handing out trousers, one slash from the clouds — a strange world per episode.",
         fantasyB:"A palace of men, horns in summer, a selfie flash, candles speaking for her. Her stage, her rules.",
@@ -2079,13 +2167,13 @@ ja: {
   t8d:"約$0.62 / 話、単品より37%お得。1作品分", tmd:"見放題＋全プロンプトパック、いつでも解約",
   openRecharge:"チャージ / VIPパネルを開く", claimVip:"VIPの方は支払い用メールで受取",
   fine1:"<b>決済の仕組み：</b>3プランとも既存のStripe Payment Linksを使います——1コイン$0.99（この話のID付き）、8コイン$4.99、VIP月額$8.99。購入ボタンで実際にStripeへ移動し、このページで付与を装うことはありません。支払い後は支払い用メールで特典を連携／復元。プロンプトパックは単品販売終了、VIP限定で受取ページからダウンロードできます。",
-  fine2:"<b>コンテンツと言語：</b>全92話は @promptkami、@promptkamiAI、@TwistDramaAI の実在YouTube Shortsを youtube-nocookie で埋め込み再生。サイトは動画を保持しません。プロンプトパック付きの話には右側に「プロンプト」ボタンが出ます。サイトの表示言語は中文 / English / 日本語 / 한국어 / Español（メキシコ）の5言語：初回はシステム／ブラウザの言語から自動判定し、手動で切り替えると選択が記憶されて優先されます。",
+  fine2:"<b>コンテンツと言語：</b>全164話は @promptkami、@promptkamiAI、@TwistDramaAI の実在YouTube Shortsを youtube-nocookie で埋め込み再生。サイトは動画を保持しません。プロンプトパック付きの話には右側に「プロンプト」ボタンが出ます。サイトの表示言語は中文 / English / 日本語 / 한국어 / Español（メキシコ）の5言語：初回はシステム／ブラウザの言語から自動判定し、手動で切り替えると選択が記憶されて優先されます。",
   cats:{ couple:"恋愛と結婚", revenge:"復讐と逆転", fantasy:"ファンタジー", comedy:"コメディ日常", youth:"青春と逆転" },
   catsShort:{ couple:"恋愛", revenge:"復讐", fantasy:"幻想", comedy:"笑い", youth:"青春" },
-  series:{ promptLab:"プロンプトラボ", coupleA:"夫婦の日常バトル", coupleB:"恋の駆け引き", fantasyA:"ふしぎな冒険",
+  series:{ ancientRomance:"時代劇ロマンス", ancientRomanceAI:"時代劇ロマンスAI", modernRomance:"現代ロマンス", wuxiaWorld:"武侠ファンタジー", wuxiaAI:"武侠AI", styleLab:"画風ラボ", coupleDaily:"カップル日常", campusDays:"キャンパス青春", promptLab:"プロンプトラボ", coupleA:"夫婦の日常バトル", coupleB:"恋の駆け引き", fantasyA:"ふしぎな冒険",
            fantasyB:"彼女の舞台", youthA:"学園青春", youthB:"運命の逆転",
            mbtiLove:"MBTI恋愛ハウス", manyBoyfriends:"彼氏が多すぎる彼女", wrongSister:"間違った姉と結婚した", comaWait:"昏睡の彼女を10年待った", orchidMantis:"蘭のカマキリ", acceptAnimals:"動物は大丈夫？", hiddenHeiress:"親友は隠れ令嬢", princessDeath:"死を偽った王女", back18:"18歳に戻って自分を選ぶ", sisterShield:"姉は私の盾", brotherRevenge:"兄が私の復讐を", divorceCeo:"離婚の日にCEOになった彼女", fakedRich:"お金持ちのふりをして", auditionVillain:"悪役オーディションで主役に", godWealth:"財神様、私の10億を受け取って", bluebird:"青い鳥に選ばれた少女", petsHuman:"ペットが全員人間に", novelVillain:"自分の小説の中へ", fateGoddess:"運命の女神がやらかした", raisedVillain:"彼を悪役に育てた", moonOmega:"月神に選ばれたオメガ", seniorSister:"実力を隠した姉弟子", quitJob:"仕事辞めて、私が養う", aiActors:"AI俳優が真に受けすぎる", gettingOld:"老けた5つのサイン" },
-  syn:{ promptLab:"画風実験とワークフロー解説——この2話には完全版プロンプトパック付き。VIPはそのままダウンロードできます。", coupleA:"学校からの電話、キッチンの境界線、買い物リスト。PromptKamiの夫婦コメディ集。真面目なほど笑える。",
+  syn:{ ancientRomance:"婿選び、逃婚、転生、輪投げ。時代劇ロマンスは毎回どんでん返し。", ancientRomanceAI:"彼は後継者より彼女を選び、彼女は輪投げで国師を当てた。", modernRomance:"チョコを持って訪問、一晩待ち、偽彼女バレ。現代恋愛は駆け引きだらけ。", wuxiaWorld:"溶けない雪だるま、一剣で万敵、浮遊する少女。毎回別の世界。", wuxiaAI:"包囲されても一杯、静かな庭で彼女が手を挙げる。", styleLab:"パンダデビュー、バットマン2万年の画風実験。", coupleDaily:"電話チェック、ブレーキはどれ、真夜中のゴミ。カップル日常コメディ。", campusDays:"授業で居眠り、校霸の彼女、保護者会で100万。", promptLab:"画風実験とワークフロー解説——この2話には完全版プロンプトパック付き。VIPはそのままダウンロードできます。", coupleA:"学校からの電話、キッチンの境界線、買い物リスト。PromptKamiの夫婦コメディ集。真面目なほど笑える。",
         coupleB:"夫いじり、元彼の探り、偽装恋愛、お見合いの罠。恋の駆け引きは毎話逆転。",
         fantasyA:"ワニ、しゃべる車、ズボンを渡すヒキガエル、雲からの一太刀。毎話ふしぎな世界。",
         fantasyB:"宮殿いっぱいの男たち、夏の角、自撮りの閃光、代わりに語るろうそく。彼女の舞台、彼女のルール。",
@@ -2177,10 +2265,10 @@ ko: {
   fine2:"<b>콘텐츠와 언어:</b> 전 92화는 @promptkami, @promptkamiAI, @TwistDramaAI의 실제 YouTube Shorts를 youtube-nocookie로 임베드 재생합니다. 사이트는 영상을 저장하지 않습니다. 프롬프트 팩이 있는 회차는 오른쪽에 「프롬프트」 버튼이 나타납니다. 사이트 인터페이스는 中文 / English / 日本語 / 한국어 / Español(멕시코) 5개 언어: 첫 방문 시 시스템/브라우저 언어에서 자동 감지하고, 수동 선택은 기억되어 이후 우선 적용됩니다.",
   cats:{ couple:"사랑과 결혼", revenge:"복수와 역전", fantasy:"판타지", comedy:"코미디 일상", youth:"청춘과 반전" },
   catsShort:{ couple:"사랑", revenge:"복수", fantasy:"판타지", comedy:"코미디", youth:"청춘" },
-  series:{ promptLab:"프롬프트 랩", coupleA:"부부의 일상 대작전", coupleB:"연애 심리전", fantasyA:"판타지 모험",
+  series:{ ancientRomance:"고풍 로맨스", ancientRomanceAI:"고풍 로맨스 AI", modernRomance:"현대 로맨스", wuxiaWorld:"무협 판타지", wuxiaAI:"무협 AI", styleLab:"화풍 연구소", coupleDaily:"커플 일상", campusDays:"캠퍼스 청춘", promptLab:"프롬프트 랩", coupleA:"부부의 일상 대작전", coupleB:"연애 심리전", fantasyA:"판타지 모험",
            fantasyB:"그녀의 무대", youthA:"캠퍼스 청춘", youthB:"운명 역전",
            mbtiLove:"MBTI 러브하우스", manyBoyfriends:"남자친구가 너무 많은 그녀", wrongSister:"잘못 결혼한 자매", comaWait:"혼수 상태 그녀 곁에서 10년", orchidMantis:"난초 사마귀", acceptAnimals:"동물을 받아들일 수 있어요?", hiddenHeiress:"내 친구는 숨은 재벌녀", princessDeath:"죽음을 위장한 공주", back18:"18세로 돌아가 자신을 택하다", sisterShield:"언니는 나의 방패", brotherRevenge:"오빠가 내 복수를", divorceCeo:"이혼한 날 CEO가 된 그녀", fakedRich:"부자인 척하며 살아남기", auditionVillain:"악역 오디션에서 스타로", godWealth:"재물신님, 제 10억을 받아주세요", bluebird:"파랑새가 선택한 소녀", petsHuman:"반려동물들이 사람이 됐다", novelVillain:"내가 쓴 소설 속으로", fateGoddess:"운명의 여신이 사고 쳤다", raisedVillain:"그를 악역으로 키웠다", moonOmega:"달의 여신이 선택한 오메가", seniorSister:"실력을 숨긴 사저", quitJob:"퇴사해, 내가 먹여 살릴게", aiActors:"AI 배우들이 너무 진지해", gettingOld:"나이 든 5가지 신호" },
-  syn:{ promptLab:"화풍 실험과 워크플로 분석——두 회차 모두 전체 프롬프트 팩 포함, VIP는 바로 다운로드할 수 있어요.", coupleA:"학교 전화, 주방의 경계선, 장보기 목록——PromptKami 부부 코미디 모음. 진지할수록 웃깁니다.",
+  syn:{ ancientRomance:"남편 고르기, 도망 결혼, 회귀, 고리 던지기 — 매회 반전.", ancientRomanceAI:"그는 후계자 대신 그녀를 택했고, 그녀는 고리로 국사를 맞혔다.", modernRomance:"초콜릿 들고 방문, 밤새 기다림, 가짜 여자친구 폭로 — 현대 로맨스의 심리전.", wuxiaWorld:"녹지 않는 눈사람, 만 명을 상대하는 검, 떠오르는 소녀.", wuxiaAI:"포위돼도 한 잔, 조용한 마당에서 그녀가 손을 든다.", styleLab:"판다 데뷔, 2만 년 화풍을 건너는 배트맨.", coupleDaily:"확인 전화, 브레이크가 어느 것, 한밤중 침대 위 쓰레기.", campusDays:"수업 시간 잠, 일진의 여자친구, 학부모 상담에서 백만.", promptLab:"화풍 실험과 워크플로 분석——두 회차 모두 전체 프롬프트 팩 포함, VIP는 바로 다운로드할 수 있어요.", coupleA:"학교 전화, 주방의 경계선, 장보기 목록——PromptKami 부부 코미디 모음. 진지할수록 웃깁니다.",
         coupleB:"남편 디스, 전 남친의 떠보기, 가짜 연애, 소개팅 함정. 연애 심리전은 매화 반전.",
         fantasyA:"악어, 말하는 차, 바지를 주는 두꺼비, 구름에서 내리친 한 칼. 매화 이상한 세계.",
         fantasyB:"궁전 가득한 남자들, 여름의 뿔, 셀카 플래시, 대신 말하는 촛불. 그녀의 무대, 그녀의 규칙.",
@@ -2269,13 +2357,13 @@ es: {
   t8d:"Unos $0.62 / episodio, 37% menos que suelto — un drama completo", tmd:"Ilimitado + todos los packs, cancela cuando quieras",
   openRecharge:"Abrir panel de recarga / VIP", claimVip:"¿Ya eres VIP? Reclama con tu correo de pago",
   fine1:"<b>Cómo funciona el pago:</b> los tres planes usan los Stripe Payment Links existentes — 1 moneda $0.99 (con el ID de este episodio), 8 monedas $4.99, VIP $8.99/mes. Los botones abren Stripe de verdad; esta página nunca finge un abono. Después de pagar, vincula / recupera tu acceso con tu correo de pago. Los packs de prompts ya no se venden por separado: solo VIP, desde la página de reclamo.",
-  fine2:"<b>Contenido e idioma:</b> los 92 episodios son Shorts reales de YouTube de @promptkami, @promptkamiAI y @TwistDramaAI, incrustados vía youtube-nocookie; el sitio no guarda video. Los episodios con pack de prompts muestran un botón Prompt a la derecha. La interfaz del sitio está en 中文 / English / 日本語 / 한국어 / Español (México): se detecta del idioma de tu sistema/navegador en la primera visita y una elección manual se recuerda y tiene prioridad después.",
+  fine2:"<b>Contenido e idioma:</b> los 164 episodios son Shorts reales de YouTube de @promptkami, @promptkamiAI y @TwistDramaAI, incrustados vía youtube-nocookie; el sitio no guarda video. Los episodios con pack de prompts muestran un botón Prompt a la derecha. La interfaz del sitio está en 中文 / English / 日本語 / 한국어 / Español (México): se detecta del idioma de tu sistema/navegador en la primera visita y una elección manual se recuerda y tiene prioridad después.",
   cats:{ couple:"Amor y matrimonio", revenge:"Venganza y revancha", fantasy:"Fantasía", comedy:"Comedia diaria", youth:"Juventud y giros" },
   catsShort:{ couple:"Amor", revenge:"Venganza", fantasy:"Fantasía", comedy:"Comedia", youth:"Juventud" },
-  series:{ promptLab:"Laboratorio de prompts", coupleA:"Vida en pareja", coupleB:"Juegos de amor", fantasyA:"Aventuras fantásticas",
+  series:{ ancientRomance:"Romance de época", ancientRomanceAI:"Romance de época AI", modernRomance:"Romance moderno", wuxiaWorld:"Mundos wuxia", wuxiaAI:"Wuxia IA", styleLab:"Laboratorio de estilo", coupleDaily:"Batallas de pareja", campusDays:"Días de campus", promptLab:"Laboratorio de prompts", coupleA:"Vida en pareja", coupleB:"Juegos de amor", fantasyA:"Aventuras fantásticas",
            fantasyB:"Su escenario", youthA:"Días de escuela", youthB:"Destino al revés",
            mbtiLove:"Casa del amor MBTI", manyBoyfriends:"Una chica, demasiados novios", wrongSister:"Se casó con la hermana equivocada", comaWait:"Diez años junto a su cama", orchidMantis:"La mantis orquídea", acceptAnimals:"¿Aceptas animales?", hiddenHeiress:"Mi mejor amiga es heredera oculta", princessDeath:"La princesa que fingió su muerte", back18:"A los 18, se eligió a sí misma", sisterShield:"Mi hermana, mi escudo", brotherRevenge:"Mi hermano, mi venganza", divorceCeo:"El día del divorcio se volvió CEO", fakedRich:"Fingió ser rica", auditionVillain:"Audicionó de villana y fue la estrella", godWealth:"Dios de la riqueza, toma mi fortuna", bluebird:"La niña elegida por el pájaro azul", petsHuman:"Mis mascotas se volvieron humanas", novelVillain:"Despertó dentro de su novela", fateGoddess:"La diosa del destino la regó", raisedVillain:"Lo crié para ser el villano", moonOmega:"La omega elegida por la luna", seniorSister:"La hermana mayor invencible", quitJob:"Renuncia, yo te mantengo", aiActors:"Mis actores IA se lo toman literal", gettingOld:"5 señales de que envejeces" },
-  syn:{ promptLab:"Experimentos de estilo y desgloses de flujo de trabajo: ambos episodios incluyen pack completo de prompts, gratis para VIP.", coupleA:"Una llamada de la escuela, un límite en la cocina, una lista de compras: la comedia de pareja de PromptKami. Entre más serio, más risa.",
+  syn:{ ancientRomance:"Elegir esposo, huir de la boda, renacer y lanzar el aro: un giro por episodio.", ancientRomanceAI:"Él la eligió sobre un heredero; ella ganó al consejero real con un aro.", modernRomance:"Chocolate en su puerta, esperar toda la noche, novias falsas expuestas.", wuxiaWorld:"Un muñeco de nieve inmortal, una espada contra diez mil, una chica que flota.", wuxiaAI:"Rodeada, aún hay tiempo para beber; un patio en silencio, una mano alzada.", styleLab:"El debut del panda y Batman en 20.000 años de estilos.", coupleDaily:"Llamadas de control, cuál es el freno, basura en la cama a medianoche.", campusDays:"Dormirse en clase, la novia del bravucón, un millón en la reunión de padres.", promptLab:"Experimentos de estilo y desgloses de flujo de trabajo: ambos episodios incluyen pack completo de prompts, gratis para VIP.", coupleA:"Una llamada de la escuela, un límite en la cocina, una lista de compras: la comedia de pareja de PromptKami. Entre más serio, más risa.",
         coupleB:"Burlas a los esposos, un ex que tantea, noviazgo falso, citas a ciegas con trampa: un giro por episodio.",
         fantasyA:"Un cocodrilo, un auto que habla, un sapo que da pantalones, un corte desde las nubes: un mundo raro por episodio.",
         fantasyB:"Un palacio lleno de hombres, cuernos en verano, el flash de una selfie, velas que hablan por ella. Su escenario, sus reglas.",
