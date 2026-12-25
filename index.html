@@ -1112,6 +1112,135 @@
     .tab, .tag, .rail-btn .disc, #sheet, .ep-cell, .lang-row,
     #startBtn, #unlockBtn, #appBtn, .buy-btn { transition: none; }
   }
+
+  /* ================= TikTok 式沉浸刷剧（覆盖层） =================
+     屏幕上只留：顶部细分类一行 + 右上角菜单键、右侧竖排小圆钮、
+     底部一行剧名+集数、底边细进度线。logo/App/语言/剧库/钱包/
+     观看人数/静音/YouTube 全收进右上角菜单的奶油面板。
+     播放 3 秒后 UI 自动淡出只剩视频，单击暂停并唤出，再点播放淡出。 */
+  #dots { display: none !important; }
+
+  /* 顶栏：细分类胶囊一行 + 菜单键，半透明奶油 */
+  #topbar { flex-wrap: nowrap; align-items: center; gap: 7px; row-gap: 0;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 4px;
+    transition: opacity .45s ease, transform .45s ease; }
+  #tabs { order: 0; flex: 1 1 auto; min-width: 0; gap: 5px; padding: 1px; }
+  .tab { min-height: 30px; padding: 4px 2px; font-size: 11.5px; letter-spacing: -.02em; gap: 3px; border-width: 1.5px;
+    background: rgba(255,248,238,.52); box-shadow: 0 3px 10px rgba(150,92,52,.10); }
+  .tab.on { background: color-mix(in srgb, var(--tc, #E85D8F) 40%, rgba(255,249,240,.88)); }
+  #menuBtn { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255,248,238,.62); border: 1.5px solid rgba(255,255,255,.9); color: var(--ink-deep);
+    box-shadow: var(--shadow-soft); backdrop-filter: blur(12px) saturate(1.3);
+    -webkit-backdrop-filter: blur(12px) saturate(1.3); transition: transform .18s var(--spring); }
+  #menuBtn:active { transform: scale(.9); }
+  #menuBtn svg { width: 19px; height: 19px; }
+
+  /* 右上角菜单：奶油面板 */
+  #menuPanel { position: absolute; z-index: 35; top: calc(50px + env(safe-area-inset-top, 0px)); right: 10px;
+    width: min(272px, calc(100% - 20px)); padding: 14px; border-radius: 26px;
+    background: rgba(255,250,240,.96); border: 2.5px solid #fff; box-shadow: var(--shadow-card);
+    backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    display: none; transform-origin: top right; }
+  #menuPanel.open { display: block; animation: menuPop .32s var(--spring); }
+  @keyframes menuPop { from { opacity: 0; transform: translateY(-8px) scale(.97); } }
+  @media (prefers-reduced-motion: reduce) { #menuPanel.open { animation: none; } }
+  #menuPanel #brand { background: none; border: 0; box-shadow: none; padding: 2px 4px 8px; min-height: 0; }
+  #menuPanel #brand::after { display: none; }
+  #menuPanel #brandLogo { width: 34px; height: 34px; }
+  #menuPanel .brand-word { font-size: 19px; }
+  #menuPanel #viewers, #menuPanel #catPos {
+    position: static; display: flex; align-items: center; gap: 7px; max-width: none;
+    background: none; border: 0; box-shadow: none; padding: 3px 6px; backdrop-filter: none;
+    -webkit-backdrop-filter: none; font-size: 12.5px; color: var(--ink-2); white-space: normal; }
+  #menuPanel #catPos { padding-bottom: 10px; }
+  .menu-rows { display: flex; flex-direction: column; gap: 8px; }
+  #menuPanel .menu-row { position: static; width: 100%; min-height: 46px; display: flex; align-items: center;
+    gap: 9px; padding: 9px 14px; border-radius: 16px; text-align: left; text-decoration: none;
+    font-size: 14.5px; font-weight: 800; color: var(--ink);
+    background: var(--paper); border: 2px solid var(--line); box-shadow: 0 4px 12px rgba(150,92,52,.07);
+    backdrop-filter: none; -webkit-backdrop-filter: none; transition: transform .18s var(--spring); }
+  #menuPanel .menu-row:active { transform: scale(.97); }
+  #menuPanel .menu-row svg { width: 18px; height: 18px; flex: none; }
+  #menuPanel #appBtn { justify-content: flex-start; }
+  #menuPanel #appBtn .app-dot { top: 6px; right: 10px; }
+  #menuPanel #walletBtn .plus { margin-left: auto; font-size: 17px; }
+  #menuPanel #muteDisc { width: 24px; height: 24px; display: grid; place-items: center; flex: none; color: var(--berry-deep); }
+  #menuPanel #muteDisc svg { width: 20px; height: 20px; }
+  #menuPanel #ytLink .yt-tri { flex: none; }
+  #menuPanel .menu-row { margin: 0; }
+  #menuPanel #libLb { display: inline; }
+
+  /* 右侧竖排小圆钮：喜欢 / 提示词（有包才有）/ 选集 / 全屏，无文字 */
+  #rail { right: 8px; bottom: calc(72px + var(--sab)); gap: 14px;
+    transition: opacity .45s ease, transform .45s ease; }
+  .rail-btn { min-width: 44px; min-height: 44px; gap: 0; }
+  .rail-btn .disc { width: 42px; height: 42px;
+    background: rgba(255,248,238,.66); border: 2px solid rgba(255,255,255,.9); }
+  .rail-btn svg { width: 20px; height: 20px; }
+  .rail-btn > span:last-child { display: none; }
+  .rail-btn .epcount { font-size: 12px; font-weight: 900; }
+
+  /* 底部：一行剧名小字 + 集数，tag 默认不显示（点剧名进详情看） */
+  .info { transition: opacity .45s ease; }
+  .info .block { left: 12px; right: 62px; bottom: calc(24px + var(--sab)); }
+  .title-row { padding: 4px 6px 4px 12px; background: rgba(255,248,238,.66);
+    border-color: rgba(255,255,255,.9); }
+  .drama-title { font-size: 14.5px; min-height: 26px; }
+  .ep-badge { font-size: 10.5px; padding: 2px 7px 1px; }
+  .price-badge { font-size: 10px; padding: 2px 7px; }
+  .tags { display: none; }
+  .sheet-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .sheet-tags .tag { display: inline-flex; min-height: 32px; }
+
+  /* 底边细进度线 */
+  #segs { left: 0; right: 0; bottom: calc(1px + var(--sab)); gap: 3px; padding: 0 8px;
+    transition: opacity .45s ease; }
+  .seg { height: 14px; }
+  .seg .bar { height: 2.5px; }
+
+  /* 进站提示：底部一小条奶油胶囊 + 小播放键，不挡画面、点任意处开声 */
+  #onboard { inset: auto 0 calc(66px + var(--sab)) 0; display: flex; justify-content: center;
+    padding: 0 64px 0 12px; background: none; pointer-events: none; z-index: 20;
+    transition: opacity .5s ease, transform .5s ease; }
+  #onboard.gone, #onboard.hint-faded { opacity: 0; transform: translateY(8px); pointer-events: none; }
+  .hint-capsule { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 6px;
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+    border-radius: 999px; background: rgba(255,250,240,.92); border: 2px solid #fff;
+    box-shadow: var(--shadow-card); color: var(--ink-deep); font-size: 12.5px; font-weight: 800;
+    letter-spacing: .02em; white-space: nowrap; backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px); }
+  .hint-play { width: 27px; height: 27px; border-radius: 50%; display: grid; place-items: center; flex: none;
+    background: linear-gradient(135deg, #FFB59E, #FF8FAB); color: #fff;
+    box-shadow: 0 4px 12px rgba(232,93,143,.4); animation: hintPulse 1.6s ease-in-out infinite; }
+  .hint-play svg { width: 13px; height: 13px; margin-left: 2px; }
+  @keyframes hintPulse { 50% { transform: scale(1.12); } }
+  @media (prefers-reduced-motion: reduce) { .hint-play { animation: none; } }
+
+  /* 沉浸：UI 淡出只剩视频（不可见的按钮不吃点击，点屏幕唤出） */
+  #phone.ui-hidden #topbar { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+  #phone.ui-hidden #rail { opacity: 0; transform: translateX(10px); pointer-events: none; }
+  #phone.ui-hidden .info, #phone.ui-hidden #segs { opacity: 0; pointer-events: none; }
+  #phone.ui-hidden #menuPanel { display: none; }
+
+  /* 顶栏变薄后，浮层整体上移 */
+  #dragLabel { top: calc(54px + env(safe-area-inset-top, 0px)); }
+  #ytFallback { top: calc(58px + env(safe-area-inset-top, 0px)); }
+  #lockOverlay { padding-top: calc(64px + env(safe-area-inset-top, 0px)); }
+  #toast { bottom: calc(126px + var(--sab)); }
+  @media (max-width: 1019px) {
+    #topbar { padding: calc(7px + env(safe-area-inset-top, 0px)) 9px 3px; }
+    .tab { min-height: 30px; font-size: 11.5px; }
+    #rail { right: 7px; bottom: calc(68px + var(--sab)); gap: 13px; }
+    .rail-btn .disc { width: 41px; height: 41px; }
+    .info .block { left: 11px; right: 60px; bottom: calc(22px + var(--sab)); }
+    .drama-title { font-size: 14px; }
+    #onboard { bottom: calc(62px + var(--sab)); }
+  }
+  @media (max-height: 560px) and (max-width: 1019px) {
+    #rail { gap: 9px; bottom: calc(52px + var(--sab)); }
+    .rail-btn .disc { width: 37px; height: 37px; }
+    #lockOverlay { padding-top: calc(56px + env(safe-area-inset-top, 0px)); }
+  }
 </style>
 </head>
 <body data-lang="zh">
@@ -1127,25 +1256,44 @@
     <div class="info" id="nextInfo"></div>
 
     <div class="chrome" id="topbar">
+      <nav id="tabs"></nav>
+      <button id="menuBtn" type="button" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>
+      </button>
+    </div>
+    <div id="menuPanel" role="menu">
       <div id="brand" aria-label="PromptKami">
         <svg id="brandLogo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PromptKami logo"><title>PromptKami</title><rect width="512" height="512" rx="118" fill="#FFF3DF"/><circle cx="256" cy="256" r="222" fill="none" stroke="#FFB59E" stroke-width="16"/><rect x="138" y="116" width="62" height="280" rx="31" fill="#E85D8F"/><path d="M222 258 L388 124 L388 258 Z" fill="#F59E6C" stroke="#F59E6C" stroke-width="26" stroke-linejoin="round"/><path d="M238 272 L382 396" fill="none" stroke="#F0764F" stroke-width="62" stroke-linecap="round"/><path d="M404 66l9.5 19.5L435 88l-15.5 15 3.7 21.2L404 114.4l-19.2 9.8L388.5 103 373 88l21.5-2.5z" fill="#FFC94D" stroke="#fff" stroke-width="7" stroke-linejoin="round"/></svg>
         <span class="brand-word">Prompt<em>Kami</em></span>
       </div>
-      <button id="appBtn" type="button">
+      <div id="viewers">
+        <span class="live-dot"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;flex:none"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>
+        <span id="viewersText"></span>
+      </div>
+      <div id="catPos"></div>
+      <div class="menu-rows">
+        <button class="menu-row" id="walletBtn" type="button"></button>
+      <button class="menu-row" id="appBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M12 7v6.5M9.4 11.2L12 13.8l2.6-2.6"/></svg>
         <span id="appLb">App</span><span class="app-dot"></span>
       </button>
-      <nav id="tabs"></nav>
-      <button id="langBtn" type="button" aria-label="Language / 语言">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg>
-        <span id="langLb">中文</span>
-      </button>
-      <button id="libBtn" type="button">
+      <button class="menu-row" id="libBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></svg>
         <span id="libLb">剧库</span>
       </button>
+      <button class="menu-row" id="langBtn" type="button" aria-label="Language / 语言">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg>
+        <span id="langLb">中文</span>
+      </button>
+        <button class="menu-row" id="muteBtn" type="button">
+          <span id="muteDisc"></span><span id="muteLb"></span>
+        </button>
+        <a class="menu-row" id="ytLink" href="https://www.youtube.com/@promptkamiAI" target="_blank" rel="noopener">
+          <span class="yt-tri"></span><span>YouTube ↗</span>
+        </a>
+      </div>
     </div>
-    <button class="chrome" id="walletBtn" type="button"></button>
     <div id="lockOverlay">
       <div class="lock-card">
         <div class="lock-disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" fill="currentColor" stroke="none"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg></div>
@@ -1160,15 +1308,6 @@
       </div>
     </div>
 
-    <div class="chrome" id="catPos"></div>
-    <div class="chrome" id="viewers">
-      <span class="live-dot"></span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>
-      <span id="viewersText"></span>
-    </div>
-    <a class="chrome" id="ytLink" href="https://www.youtube.com/@promptkamiAI" target="_blank" rel="noopener">
-      <span class="yt-tri"></span><span>YouTube ↗</span>
-    </a>
     <div id="ytFallback" role="alert">
       <h3 id="ytFailTitle"></h3>
       <p id="ytFailBody"></p>
@@ -1191,10 +1330,6 @@
         <span class="disc"><span class="epcount" id="epCount">1/5</span></span>
         <span id="epsLb"></span>
       </button>
-      <button class="rail-btn" id="muteBtn" type="button">
-        <span class="disc" id="muteDisc"></span>
-        <span id="muteLb"></span>
-      </button>
       <button class="rail-btn" id="fsBtn" type="button">
         <span class="disc" id="fsDisc"></span>
         <span id="fsLb"></span>
@@ -1207,12 +1342,10 @@
     <div id="flash"></div>
     <div id="toast"></div>
 
-    <div id="onboard">
-      <div class="ob-card">
-        <div class="ob-cross"><span class="a u">↑</span><span class="a d">↓</span><span class="a l">←</span><span class="a r">→</span><span class="c"></span></div>
-        <h2 id="obTitle"></h2>
-        <p id="obBody"></p>
-        <button id="startBtn" type="button"></button>
+    <div id="onboard" aria-hidden="true">
+      <div class="hint-capsule">
+        <span class="hint-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        <span id="hintText"></span>
       </div>
     </div>
 
@@ -2004,6 +2137,16 @@ es:{ appBtn:"App", appAria:"Agrega PromptKami a tu pantalla de inicio y úsalo c
 };
 Object.keys(APP_I18N).forEach(function(k){ Object.assign(I18N[k], APP_I18N[k]); });
 
+/* 沉浸刷剧：进站小提示 + 右上角菜单文案（五语） */
+var HINT_I18N = {
+zh:{ hint:"上下滑换剧 · 左右滑换集", menuAria:"菜单：App / 剧库 / 语言 / VIP" },
+en:{ hint:"↕ dramas · ↔ episodes", menuAria:"Menu: App / Library / Language / VIP" },
+ja:{ hint:"上下で作品 · 左右で話数", menuAria:"メニュー：アプリ / ライブラリ / 言語 / VIP" },
+ko:{ hint:"위아래 작품 · 좌우 회차", menuAria:"메뉴: 앱 / 라이브러리 / 언어 / VIP" },
+es:{ hint:"↕ dramas · ↔ episodios", menuAria:"Menú: App / Biblioteca / Idioma / VIP" }
+};
+Object.keys(HINT_I18N).forEach(function(k){ Object.assign(I18N[k], HINT_I18N[k]); });
+
 function t(key, vars){
   var parts = key.split("."), v = I18N[L], vz = I18N.zh, i;
   for (i = 0; i < parts.length; i++){ v = v && v[parts[i]]; vz = vz && vz[parts[i]]; }
@@ -2059,31 +2202,18 @@ function renderPoster(el, s){
   el.innerHTML = '<img class="poster" src="' + e.img + '" alt="' + esc(e.title) + '" draggable="false"><div class="shade"></div>';
 }
 function renderInfo(el, s){
-  /* 底部只留一行剧名+集数 + 一行小标签；集标题/频道/简介点剧名在弹层里看 */
-  var d = dramaOf(s), c = CATS[s.cat];
-  var shown = d.tags.slice(0, 2);
-  var tags = (hasPrompt(s)
-      ? '<button type="button" class="tag prompt-tag" data-act="prompt">' + ICON_PROMPT + esc(t("promptBtn")) + '</button>'
-      : '') +
-    '<button type="button" class="tag cat" data-tagcat="' + c.key + '"><span class="hash">#</span>' + esc(t("catsShort." + c.key)) + '</button>';
-  shown.forEach(function(k){
-    tags += '<button type="button" class="tag" data-tag="' + k + '"><span class="hash">#</span>' + esc(tagName(k)) + '</button>';
-  });
-  if (d.tags.length > shown.length)
-    tags += '<button type="button" class="tag" data-act="drama">+' + (d.tags.length - shown.length) + '</button>';
+  /* 底部只留一行剧名小字 + 集数（+付费徽标）；tag/简介/集标题点剧名进详情看 */
+  var d = dramaOf(s);
   var priceBadge = epStatus(s) === "locked"
     ? '<span class="price-badge"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5h-2.4V8a1.6 1.6 0 00-3.2 0v2.5z"/></svg>' + t("unlock1") + '</span>'
     : '';
   el.innerHTML =
-    '<div class="block">' +
-      '<div class="title-row">' +
-        '<button type="button" class="drama-title" data-act="drama"><span>' + esc(seriesName(d)) + '</span>' +
-        '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>' +
-        '<span class="ep-badge">EP' + pad2(s.ep+1) + '/' + pad2(d.eps.length) + '</span>' +
-        priceBadge +
-      '</div>' +
-      '<div class="tags">' + tags + '</div>' +
-    '</div>';
+    '<div class="block"><div class="title-row">' +
+      '<button type="button" class="drama-title" data-act="drama"><span>' + esc(seriesName(d)) + '</span>' +
+      '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>' +
+      '<span class="ep-badge">EP' + pad2(s.ep+1) + '/' + pad2(d.eps.length) + '</span>' +
+      priceBadge +
+    '</div></div>';
 }
 
 /* ================= 固定界面 ================= */
@@ -2236,9 +2366,12 @@ function applyLang(code){
   $("likeLb").textContent = t("like");
   $("promptLb").textContent = t("promptBtn");
   $("epsLb").textContent = t("episodes");
-  $("obTitle").textContent = t("obTitle");
-  $("obBody").innerHTML = t("obBody");
-  $("startBtn").textContent = t("startBtn");
+  $("hintText").textContent = t("hint");
+  $("menuBtn").setAttribute("aria-label", t("menuAria"));
+  $("menuBtn").title = t("menuAria");
+  $("likeBtn").setAttribute("aria-label", t("like")); $("likeBtn").title = t("like");
+  $("promptBtn").setAttribute("aria-label", t("promptBtn")); $("promptBtn").title = t("promptBtn");
+  $("epsBtn").setAttribute("aria-label", t("episodes")); $("epsBtn").title = t("episodes");
   $("lockRechargeBtn").textContent = t("lockRecharge");
   $("pH1").innerHTML = t("pH1");
   $("pLede").textContent = t("pLede");
@@ -2367,7 +2500,7 @@ function armWatchdog(id){
 function onPlayerPlaying(){
   if (isLocked(S)){ ytCmd("pauseVideo"); playing = false; return; }
   revealPlayer();
-  paused = false; playing = true; hideBigPlay(); applyQuality();
+  paused = false; playing = true; hideBigPlay(); applyQuality(); scheduleHideUI(3000);
   if (degradedMute){ degradedMute = false; setTimeout(tryUnmute, 700); }
   else tryUnmute(); /* 静音起播成功后再开声，不打断播放 */
 }
@@ -2581,9 +2714,11 @@ function togglePlay(){
     ytCmd("playVideo"); tryUnmute(); paused = false;
     armWatchdog(epOf(S).id);
     showFlash(ICON_PLAY);
+    showUI(900); /* 再点播放，UI 随即淡出只剩视频 */
   } else {
     userPaused = true; switchSeq++;
     ytCmd("pauseVideo"); paused = true; playing = false; showFlash(ICON_PAUSE, true);
+    showUI(0); /* 单击暂停并唤出 UI，暂停期间不自动藏 */
   }
 }
 /* 开声：只 unMute + playVideo，绝不拆掉正在播的播放器。 */
@@ -2619,7 +2754,7 @@ function finishTo(s){
 function goTo(s, axis, step){
   if (animating) return;
   if (s.cat === S.cat && s.drama === S.drama && s.ep === S.ep) return;
-  animating = true; dismissOnboard();
+  animating = true; dismissOnboard(); showUI(3000);
   loadCurrentVideo(s); /* 同步切集+播放，保住手势授权；动画只动封面/信息层 */
   var W = $("phone").clientWidth, H = $("phone").clientHeight;
   showNext(s);
@@ -2649,9 +2784,43 @@ function jumpToDrama(d, ep, axis){
   goTo({ cat:d.cat, drama:d.idx, ep:(ep != null ? ep : (resume[d.g] || 0)) }, axis || "y", 1);
 }
 
+/* ================= 沉浸 UI：播放 3 秒淡出，单击暂停唤出、再点播放淡出 ================= */
+var uiTimer = null;
+function scheduleHideUI(ms){
+  clearTimeout(uiTimer);
+  if (!started) return; /* 还没点开声前不藏，先让人看清分类和提示 */
+  uiTimer = setTimeout(function(){
+    if (playing && !userPaused && !isLocked(S) &&
+        !$("sheetWrap").classList.contains("open") && !$("menuPanel").classList.contains("open"))
+      $("phone").classList.add("ui-hidden");
+  }, ms == null ? 3000 : ms);
+}
+function showUI(hideAfterMs){
+  $("phone").classList.remove("ui-hidden");
+  clearTimeout(uiTimer);
+  if (hideAfterMs) scheduleHideUI(hideAfterMs);
+}
+function closeMenu(){ $("menuPanel").classList.remove("open"); $("menuBtn").setAttribute("aria-expanded", "false"); }
+$("menuBtn").addEventListener("click", function(e){
+  e.stopPropagation();
+  var open = $("menuPanel").classList.toggle("open");
+  $("menuBtn").setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) showUI(0); else scheduleHideUI(3000);
+});
+document.addEventListener("click", function(e){
+  if ($("menuPanel").classList.contains("open") && !e.target.closest("#menuPanel, #menuBtn")){
+    closeMenu(); scheduleHideUI(3000);
+  }
+});
+$("menuPanel").addEventListener("click", function(e){
+  if (e.target.closest("button, a")) closeMenu(); /* 点了菜单项就收起，弹层/跳转照常 */
+});
+var hintTimer = setTimeout(function(){ $("onboard").classList.add("hint-faded"); }, 2500);
+
 /* ================= 手势 ================= */
 function dismissOnboard(){
   if (started) return; started = true;
+  clearTimeout(hintTimer);
   $("onboard").classList.add("gone");
   setTimeout(function(){ $("onboard").style.display = "none"; }, 460);
 }
@@ -2687,7 +2856,7 @@ $("phone").addEventListener("pointerdown", function(e){
   if (animating || $("sheetWrap").classList.contains("open")) return;
   /* 顶栏/钱包/banner/右侧栏/集数条/付费墙/开始卡上的触摸不算刷剧手势；
      剧名和 tag 上可以起滑，滑起来后抑制 click，不误触按钮 */
-  if (e.target.closest(".chrome, #bigPlay, #ytFallback, #lockOverlay, #onboard, #sheetWrap")) return;
+  if (e.target.closest(".chrome, #menuPanel, #bigPlay, #ytFallback, #lockOverlay, #sheetWrap")) return;
   drag = { x0:e.clientX, y0:e.clientY, dx:0, dy:0, axis:null, step:0, target:null,
            onButton: !!e.target.closest("button, a"),
            t0:performance.now(), lx:e.clientX, ly:e.clientY, lt:performance.now(), vx:0, vy:0, id:e.pointerId };
@@ -2706,6 +2875,7 @@ $("phone").addEventListener("pointermove", function(e){
     suppressNextClick = true;
     clearTimeout(suppressTimer);
     suppressTimer = setTimeout(function(){ suppressNextClick = false; }, 900);
+    showUI(0);
     if (!started){ dismissOnboard(); if (!userMuted) enableSound(); }
   }
   var main = drag.axis === "x" ? drag.dx : drag.dy;
@@ -2730,8 +2900,10 @@ function endDrag(e){
     suppressTimer = setTimeout(function(){ suppressNextClick = false; }, 400);
   }
   if (!d.axis){
+    if ($("menuPanel").classList.contains("open")){ closeMenu(); scheduleHideUI(3000); return; }
     if (performance.now() - d.t0 < 400 && !d.onButton){
-      if (!started){ dismissOnboard(); enableSound(); ytCmd("playVideo"); }
+      if (!started){ dismissOnboard(); enableSound(); userPaused = false; hideBigPlay();
+        ytCmd("playVideo"); tryUnmute(); showUI(3000); }
       else togglePlay();
     }
     return;
@@ -2741,7 +2913,8 @@ function endDrag(e){
   var size = d.axis === "x" ? $("phone").clientWidth : $("phone").clientHeight;
   var commit = d.target && (Math.abs(main) > size * 0.12 || (Math.abs(vel) > 0.35 && Math.sign(vel) === Math.sign(main) && Math.abs(main) > 18));
   animating = true;
-  if (commit) loadCurrentVideo(d.target); /* pointerup 手势内同步 load+play */
+  if (commit){ loadCurrentVideo(d.target); showUI(3000); } /* pointerup 手势内同步 load+play，立即自动播 */
+  else scheduleHideUI(3000);
   curEls.concat(nextEls).forEach(function(el){ el.classList.add("anim"); });
   if (commit){
     setT(curEls, d.axis === "x" ? -d.step * size : 0, d.axis === "y" ? -d.step * size : 0);
@@ -2761,6 +2934,9 @@ function endDrag(e){
 $("phone").addEventListener("pointerup", endDrag);
 $("phone").addEventListener("pointercancel", endDrag);
 
+$("phone").addEventListener("pointermove", function(e){
+  if (e.pointerType === "mouse" && !drag && started && playing) showUI(3000);
+});
 var wheelLock = 0;
 $("phone").addEventListener("wheel", function(e){
   if ($("sheetWrap").classList.contains("open")) return;
@@ -2776,15 +2952,16 @@ document.addEventListener("keydown", function(e){
   else if (e.key === "ArrowUp"){ e.preventDefault(); stepDrama(-1); }
   else if (e.key === "ArrowRight"){ e.preventDefault(); stepEp(1); }
   else if (e.key === "ArrowLeft"){ e.preventDefault(); stepEp(-1); }
-  else if (e.key === " "){ e.preventDefault(); dismissOnboard(); togglePlay(); }
+  else if (e.key === " "){ e.preventDefault(); if (!started){ dismissOnboard(); enableSound(); ytCmd("playVideo"); showUI(3000); } else togglePlay(); }
 });
 
 /* ================= 弹层：选集 / tag / 剧库 / 语言 ================= */
 function openSheet(html){
+  showUI(0); closeMenu();
   $("sheetBody").innerHTML = html; $("sheetBody").scrollTop = 0;
   $("sheetWrap").classList.add("open");
 }
-function closeSheet(){ $("sheetWrap").classList.remove("open"); }
+function closeSheet(){ $("sheetWrap").classList.remove("open"); scheduleHideUI(3000); }
 $("backdrop").addEventListener("click", closeSheet);
 
 function cardHTML(d){
@@ -2822,6 +2999,11 @@ function dramaSheet(){
         total:d.eps.length, free:FREE_EPS, n:S.ep+1 }) +
       '<br><span class="real">' + t("realNote", { channel:d.eps.map(function(e){ return e.channel || d.channel; }).filter(function(v,i,a){ return a.indexOf(v)===i; }).join(" / ") }) + '</span></div></div></div>' +
     '<p class="syn">' + esc(t("syn." + d.key)) + '</p>' +
+    '<div class="sheet-tags">' +
+      (hasPrompt(S) ? '<button type="button" class="tag prompt-tag" data-act="prompt">' + ICON_PROMPT + esc(t("promptBtn")) + '</button>' : '') +
+      '<button type="button" class="tag cat" data-tagcat="' + c.key + '"><span class="hash">#</span>' + esc(catName(c)) + '</button>' +
+      d.tags.map(function(k){ return '<button type="button" class="tag" data-tag="' + k + '"><span class="hash">#</span>' + esc(tagName(k)) + '</button>'; }).join("") +
+    '</div>' +
     '<div class="sheet-sec">' + t("sheetSelect") + '</div><div class="ep-grid">' + grid + '</div>' +
     '<div class="sheet-sec">' + t("sheetEpList") + '</div><div class="ep-list">' + list + '</div>' +
     '<div class="sheet-sec">' + t("sheetSameType", { cat:esc(catName(c)) }) + '</div><div class="cards">' + others.map(cardHTML).join("") + '</div>'
@@ -2941,22 +3123,16 @@ $("walletBtn").addEventListener("click", rechargeSheet);
 $("promptBtn").addEventListener("click", promptSheet);
 $("epsBtn").addEventListener("click", dramaSheet);
 $("likeBtn").addEventListener("click", function(){
-  var d = dramaOf(S); liked[d.g] = !liked[d.g]; syncChrome();
+  var d = dramaOf(S); liked[d.g] = !liked[d.g]; syncChrome(); showUI(3000);
 });
 $("muteBtn").addEventListener("click", function(){
+  scheduleHideUI(3000);
   if (soundOn){
     soundOn = false; userMuted = true;
     ytCmd("mute");
     syncChrome();
   }
   else { userPaused = false; enableSound(); ytCmd("playVideo"); syncChrome(); }
-});
-$("startBtn").addEventListener("click", function(){
-  /* 点完立刻播第一集：已在静音播就只 unMute 不打断；没播起来就借手势重挂 */
-  dismissOnboard(); userPaused = false; hideBigPlay(); enableSound();
-  if (!hasPlayer() && ytMode !== "loading") mountPlayer(epOf(S).id);
-  else { revealPlayer(); ytCmd("playVideo"); tryUnmute(); armWatchdog(epOf(S).id); }
-  toast(t("toastStart"));
 });
 $("ytRetryBtn").addEventListener("click", function(){
   hideYtFallback(); ytFailDismissed = false; userPaused = false;
@@ -2967,7 +3143,7 @@ $("ytRetryBtn").addEventListener("click", function(){
 /* 大播放按钮：用户手势内必播——开声授权 + playVideo，仍不行看门狗再催 */
 $("bigPlay").addEventListener("click", function(){
   if (isLocked(S)) return;
-  userPaused = false; hideBigPlay(); dismissOnboard();
+  userPaused = false; hideBigPlay(); dismissOnboard(); showUI(3000);
   revealPlayer();
   enableSound();
   if (!hasPlayer() && ytMode !== "loading"){ mountPlayer(epOf(S).id); return; }
@@ -2985,6 +3161,7 @@ function fsFallback(){
   toast(t("fsUnsupported"));
 }
 $("fsBtn").addEventListener("click", function(){
+  showUI(3000);
   var phone = $("phone");
   if (document.fullscreenElement || document.webkitFullscreenElement){
     var exit = document.exitFullscreen || document.webkitExitFullscreen;
@@ -3064,7 +3241,7 @@ $("appBtn").addEventListener("click", function(){
   if (deferredInstall){
     var p = deferredInstall; deferredInstall = null;
     try {
-      p.prompt();
+      var installPrompt = p.prompt; installPrompt.call(p);
       if (p.userChoice) p.userChoice.then(function(r){
         if (r && r.outcome === "accepted") syncAppBtn();
         else deferredInstall = null; /* 拒绝后事件失效，下次点按钮走图文步骤 */
