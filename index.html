@@ -7,6 +7,11 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20fill%3D%27%230a0a0f%27%2F%3E%3Ccircle%20cx%3D%27256%27%20cy%3D%27256%27%20r%3D%27232%27%20fill%3D%27none%27%20stroke%3D%27%23ff8a00%27%20stroke-width%3D%2710%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%27118%27%20width%3D%2760%27%20height%3D%27276%27%20rx%3D%2720%27%20fill%3D%27%23ffffff%27%2F%3E%3Cpath%20d%3D%27M218%20262%20L392%20118%20L392%20262%20Z%27%20fill%3D%27%23ff8a00%27%20stroke%3D%27%23ff8a00%27%20stroke-width%3D%2718%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M232%20266%20L388%20394%27%20fill%3D%27none%27%20stroke%3D%27%23ff8a00%27%20stroke-width%3D%2760%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E" />
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20fill%3D%27%230a0a0f%27%2F%3E%3Ccircle%20cx%3D%27256%27%20cy%3D%27256%27%20r%3D%27232%27%20fill%3D%27none%27%20stroke%3D%27%23ff8a00%27%20stroke-width%3D%2710%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%27118%27%20width%3D%2760%27%20height%3D%27276%27%20rx%3D%2720%27%20fill%3D%27%23ffffff%27%2F%3E%3Cpath%20d%3D%27M218%20262%20L392%20118%20L392%20262%20Z%27%20fill%3D%27%23ff8a00%27%20stroke%3D%27%23ff8a00%27%20stroke-width%3D%2718%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M232%20266%20L388%20394%27%20fill%3D%27none%27%20stroke%3D%27%23ff8a00%27%20stroke-width%3D%2760%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E" />
 <meta name="theme-color" content="#0a0a0f" />
+<link rel="manifest" href="manifest.json" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="PromptKami" />
 <meta name="description" content="PromptKami — AI Short Dramas. Swipe up/down for dramas, left/right for episodes." />
 <meta property="og:site_name" content="PromptKami" />
 <meta property="og:title" content="PromptKami — AI Short Dramas" />
@@ -35,7 +40,7 @@
   /* ---------- phone / stage ---------- */
   #phone {
     --sab: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
-    --accent: #ff8a00;
+    --accent: #f43f7f;
     position: relative; width: 100%; max-width: 100vw; height: 100vh; height: 100dvh; height: var(--appH, 100dvh);
     overflow: hidden; background: #000; container-type: size;
     flex: none; user-select: none; -webkit-user-select: none;
@@ -567,6 +572,160 @@
     #onboard { padding-top: calc(96px + env(safe-area-inset-top, 0px)); }
     #lockOverlay { padding-top: calc(140px + env(safe-area-inset-top, 0px)); }
   }
+
+  /* ---------- UI 收敛：视频为主角 ----------
+     顶部薄毛玻璃 + 五分类各一色（爱情粉/复仇红橙/奇幻紫/搞笑绿/青春青，
+     当前色经 --accent 同步到进度条/圆点/集数徽标）；底部只留一行剧名+集数
+     +一行小标签，简介/集标题/频道收进点剧名展开的弹层；遮罩轻薄。 */
+  .layer .shade { background: linear-gradient(180deg, rgba(0,0,0,.42) 0, rgba(0,0,0,0) 15%, rgba(0,0,0,0) 72%, rgba(0,0,0,.38) 92%, rgba(0,0,0,.66) 100%); }
+  #videoShade { background: linear-gradient(180deg, rgba(0,0,0,.42) 0, rgba(0,0,0,0) 15%, rgba(0,0,0,0) 72%, rgba(0,0,0,.38) 92%, rgba(0,0,0,.66) 100%); }
+
+  /* 顶栏：更薄更透 */
+  #topbar { z-index: 22; /* 盖过开始卡：没点开始也能点 App/语言/剧库/分类 */
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 4px; gap: 6px; row-gap: 6px; }
+  #brand { min-height: 34px; padding: 2px 11px 2px 2px; gap: 7px;
+    background: rgba(10,10,14,.34); border-color: rgba(255,255,255,.13); }
+  #brandLogo { width: 28px; height: 28px; }
+  .brand-word { font-size: 16px; }
+  #langBtn, #libBtn { min-height: 34px; padding: 6px 10px; font-size: 12.5px; gap: 4px;
+    background: rgba(10,10,14,.34); border-color: rgba(255,255,255,.16); }
+  #langBtn svg, #libBtn svg { width: 14px; height: 14px; }
+
+  /* App 按钮：品牌行里最醒目的一颗，引导添加到主屏幕 */
+  #appBtn { position: relative; flex: none; min-height: 34px; display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 13px 6px 10px; border-radius: 999px; font-size: 13.5px; font-weight: 900; letter-spacing: .02em;
+    color: #fff; background: linear-gradient(120deg, #ff8a00, #f43f7f 72%);
+    box-shadow: 0 5px 18px rgba(244,63,127,.42); }
+  #appBtn svg { width: 15px; height: 15px; flex: none; }
+  #appBtn:active { transform: scale(.95); }
+  #appBtn .app-dot { position: absolute; top: -2px; right: -2px; width: 9px; height: 9px; border-radius: 50%;
+    background: #2ee6a8; border: 2px solid rgba(10,10,14,.85); animation: appDot 1.9s ease-out infinite; }
+  @keyframes appDot { 70% { box-shadow: 0 0 0 6px rgba(46,230,168,0); } 100% { box-shadow: 0 0 0 0 rgba(46,230,168,0); } }
+  @media (prefers-reduced-motion: reduce) { #appBtn .app-dot { animation: none; } }
+
+  /* 分类 tab：未选带该色圆点+描边，选中整块该色填充白字 */
+  #tabs { gap: 5px; justify-content: flex-start; padding: 2px 1px; overflow: hidden; }
+  .tab { flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 34px; padding: 6px 4px; letter-spacing: -.01em;
+    font-size: 13px; font-weight: 800; color: rgba(255,255,255,.92); text-shadow: 0 1px 6px rgba(0,0,0,.45);
+    background: rgba(10,10,14,.36); border: 1.5px solid rgba(255,255,255,.28);
+    border-color: color-mix(in srgb, var(--tc, #fff) 68%, transparent); backdrop-filter: blur(10px);
+    transition: background .22s, border-color .22s, transform .15s; }
+  .tab .tab-lb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tab .dot { width: 6.5px; height: 6.5px; border-radius: 50%; flex: none; background: var(--tc, #fff);
+    box-shadow: 0 0 8px var(--tc, transparent); }
+  .tab:active { transform: scale(.95); }
+  .tab.on { background: var(--tc, var(--accent)); border-color: var(--tc, var(--accent)); color: #fff; font-weight: 900;
+    box-shadow: 0 5px 18px rgba(0,0,0,.35), 0 4px 16px color-mix(in srgb, var(--tc, #000) 48%, transparent); }
+  .tab.on .dot { background: #fff; box-shadow: none; }
+  .tab.on::after { display: none; }
+
+  /* 浮动小条：更薄更透，整体上移给视频让位 */
+  #walletBtn { top: calc(92px + env(safe-area-inset-top, 0px)); right: 10px; min-height: 32px;
+    font-size: 12px; padding: 4px 10px 4px 5px; background: rgba(10,10,14,.36); }
+  #catPos { top: calc(95px + env(safe-area-inset-top, 0px)); left: 12px; font-size: 11px; letter-spacing: .02em;
+    padding: 5px 9px; background: rgba(10,10,14,.34); max-width: calc(100% - 168px); }
+  #viewers { top: calc(128px + env(safe-area-inset-top, 0px)); left: 12px; font-size: 11.5px;
+    padding: 5px 10px 5px 9px; background: rgba(10,10,14,.34); border-color: rgba(255,255,255,.12); }
+  #ytLink { top: calc(128px + env(safe-area-inset-top, 0px)); left: auto; right: 10px; padding: 6px 10px;
+    font-size: 11.5px; background: rgba(10,10,14,.34); border-color: rgba(255,255,255,.12); }
+  #dragLabel { top: calc(164px + env(safe-area-inset-top, 0px)); color: #fff; }
+  #ytFallback { top: calc(168px + env(safe-area-inset-top, 0px)); }
+
+  /* 底部信息：一行剧名+集数，一行小标签，其余收进弹层 */
+  .info .block { left: 14px; right: 60px; bottom: calc(40px + var(--sab)); }
+  .title-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .drama-title { flex: 0 1 auto; min-width: 0; min-height: 30px; padding: 2px 0; gap: 3px;
+    font-size: 16px; font-weight: 800; line-height: 1.25; letter-spacing: .01em;
+    text-shadow: 0 1px 10px rgba(0,0,0,.75); }
+  .drama-title > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .drama-title .chev { width: 14px; height: 14px; opacity: .8; transform: translateY(1px); }
+  .ep-badge { flex: none; font-size: 11px; padding: 3px 8px 2px; border-radius: 999px;
+    background: var(--accent); color: #fff; letter-spacing: .05em; }
+  .price-badge { flex: none; font-size: 10.5px; padding: 3px 8px; border-radius: 999px; }
+  .tags { flex-wrap: nowrap; gap: 5px; margin-top: 6px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  .tag { min-height: 26px; font-size: 11.5px; font-weight: 700; padding: 4px 9px; flex: none;
+    background: rgba(10,10,14,.36); border-color: rgba(255,255,255,.2); }
+  .tag.cat { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tag.cat .hash { opacity: .75; }
+  .tag:active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* 右侧按钮栏：缩小、半透明 */
+  #rail { right: 8px; bottom: calc(82px + var(--sab)); gap: 11px; }
+  .rail-btn { min-width: 46px; min-height: 46px; gap: 2px; }
+  .rail-btn .disc { width: 40px; height: 40px; background: rgba(10,10,14,.36); border-color: rgba(255,255,255,.18); }
+  .rail-btn svg { width: 20px; height: 20px; }
+  .rail-btn span { font-size: 10px; opacity: .95; }
+  .rail-btn .epcount { font-size: 12.5px; }
+  #promptBtn .disc { background: rgba(61,39,0,.42); }
+  #fsBtn .disc { background: rgba(10,10,14,.4); }
+
+  /* 集数进度条更细，当前分类色 */
+  #segs { left: 10px; right: 10px; bottom: calc(4px + var(--sab)); gap: 4px; }
+  .seg { height: 28px; }
+  .seg .bar { height: 3.5px; background: rgba(255,255,255,.26); }
+  #toast { bottom: calc(150px + var(--sab)); }
+
+  /* 分类色填充上的文字一律白字（粉/红橙/紫/绿/青都读得清） */
+  #startBtn, #unlockBtn, #ytRetryBtn, .cta-link, .ep-cell.on, .ep-row .now,
+  .price-card.hot .buy-btn, .buy-btn.primary, .price-card .hot-tag { color: #fff; }
+  .ep-cell.on .t, .ep-cell.on .t.locked, .ep-cell.on .t.free { color: rgba(255,255,255,.78); }
+  #priceBox .pad button.primary { color: #fff; }
+
+  /* 添加到主屏幕引导弹层 */
+  .app-hero { display: flex; align-items: center; gap: 14px; margin: 6px 0 4px; }
+  .app-hero img, .app-hero svg { width: 54px; height: 54px; border-radius: 14px; flex: none;
+    box-shadow: 0 10px 26px rgba(0,0,0,.45); }
+  .app-steps { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .app-steps li { display: flex; align-items: center; gap: 13px; padding: 13px 14px; border-radius: 16px;
+    background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.1);
+    font-size: 14.5px; font-weight: 700; line-height: 1.55; }
+  .app-steps .ic { width: 40px; height: 40px; border-radius: 12px; flex: none; display: grid; place-items: center;
+    background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); }
+  .app-steps .ic svg { width: 21px; height: 21px; }
+  .app-steps .no { flex: none; margin-left: auto; font-family: Archivo, sans-serif; font-weight: 800;
+    font-size: 13px; color: rgba(255,255,255,.38); }
+
+  @media (max-width: 1019px) {
+    #topbar { padding: calc(7px + env(safe-area-inset-top, 0px)) 9px 3px; gap: 5px; row-gap: 6px; }
+    #brand { min-height: 33px; padding: 2px 10px 2px 2px; gap: 6px; }
+    #brandLogo { width: 27px; height: 27px; }
+    .brand-word { font-size: 15.5px; }
+    #appBtn { min-height: 33px; padding: 5px 12px 5px 9px; font-size: 13px; }
+    #langBtn, #libBtn { min-height: 33px; padding: 5px 9px; font-size: 12px; }
+    .tab { min-height: 33px; padding: 5px 3px; font-size: 12px; gap: 4px; }
+    #walletBtn { top: calc(86px + env(safe-area-inset-top, 0px)); right: 9px; }
+    #catPos { top: calc(89px + env(safe-area-inset-top, 0px)); left: 11px; }
+    #viewers { top: calc(122px + env(safe-area-inset-top, 0px)); left: 11px; font-size: 11px; }
+    #ytLink { top: calc(122px + env(safe-area-inset-top, 0px)); right: 9px; font-size: 11px; }
+    #dragLabel { top: calc(156px + env(safe-area-inset-top, 0px)); }
+    #ytFallback { top: calc(158px + env(safe-area-inset-top, 0px)); }
+    #onboard { padding-top: calc(152px + env(safe-area-inset-top, 0px)); }
+    #lockOverlay { padding-top: calc(160px + env(safe-area-inset-top, 0px)); }
+    .info .block { left: 13px; right: 58px; bottom: calc(38px + var(--sab)); }
+    .drama-title { font-size: 15.5px; }
+    #rail { right: 7px; bottom: calc(78px + var(--sab)); gap: 10px; }
+    .rail-btn .disc { width: 38px; height: 38px; }
+    .rail-btn svg { width: 19px; height: 19px; }
+  }
+  @media (max-width: 430px) {
+    /* 品牌行塞不下时剧库只留图标（aria 已标注），App 按钮不缩水 */
+    #libLb { display: none; }
+    #libBtn { padding: 5px 9px; }
+  }
+  @media (max-width: 360px) {
+    .brand-word { font-size: 14.5px; }
+    #appBtn { padding: 5px 10px 5px 8px; }
+    .tab { font-size: 12.5px; padding: 5px 3px; gap: 4px; }
+    .info .block { right: 56px; }
+  }
+  @media (max-height: 560px) and (max-width: 1019px) {
+    #onboard { padding-top: calc(84px + env(safe-area-inset-top, 0px)); }
+    #lockOverlay { padding-top: calc(128px + env(safe-area-inset-top, 0px)); }
+    #rail { gap: 7px; bottom: calc(60px + var(--sab)); }
+    .rail-btn .disc { width: 35px; height: 35px; }
+  }
 </style>
 </head>
 <body data-lang="zh">
@@ -586,6 +745,10 @@
         <svg id="brandLogo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="PromptKami logo"><title>PromptKami</title><rect width="512" height="512" fill="#0a0a0f"/><circle cx="256" cy="256" r="232" fill="none" stroke="#ff8a00" stroke-width="10"/><rect x="140" y="118" width="60" height="276" rx="20" fill="#ffffff"/><path d="M218 262 L392 118 L392 262 Z" fill="#ff8a00" stroke="#ff8a00" stroke-width="18" stroke-linejoin="round"/><path d="M232 266 L388 394" fill="none" stroke="#ff8a00" stroke-width="60" stroke-linecap="round"/></svg>
         <span class="brand-word">Prompt<em>Kami</em></span>
       </div>
+      <button id="appBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M12 7v6.5M9.4 11.2L12 13.8l2.6-2.6"/></svg>
+        <span id="appLb">App</span><span class="app-dot"></span>
+      </button>
       <nav id="tabs"></nav>
       <button id="langBtn" type="button" aria-label="Language / 语言">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg>
@@ -738,7 +901,7 @@
 function ep(id, title, channel){ return { id:id, title:title, channel:channel || null, img:"https://i.ytimg.com/vi/" + id + "/oardefault.jpg" }; }
 
 var CATS = [
- { key:"couple", accent:"#ff8a00", dramas:[
+ { key:"couple", accent:"#f43f7f", dramas:[
   { key:"coupleB", channel:"@promptkamiAI", tags:["romance","comedy","secret","exes","marriage"], eps:[
     ep("-ZqABx7X8JQ", "They Roasted Their Husbands. Then the Masks Came Off."),
     ep("--fDc6jwV5w", "Her Ex Asks About a Familiar Face in Her Photos"),
@@ -774,7 +937,7 @@ var CATS = [
     ep("xLTSjhQl3DM", "He Asked If I Could Accept Animals — Then I Had His Twins")
   ]}
  ]},
- { key:"revenge", accent:"#ff2e4d", dramas:[
+ { key:"revenge", accent:"#f0442e", dramas:[
   { key:"hiddenHeiress", channel:"@TwistDramaAI", tags:["heiress", "revenge", "comeback", "divorce", "sister"], eps:[
     ep("Sd5VMybhBFs", "My Bestie Is a Hidden Heiress Ep.1 | My Best Friend Was Secretly a Billionaire"),
     ep("GpFkOxCnJnQ", "My Bestie Is a Hidden Heiress Ep.2 | She Hid Her Fortune and Lived as a Waitress"),
@@ -813,7 +976,7 @@ var CATS = [
     ep("VHz03jc9A-U", "She Auditioned for the Villain Role — And Became the Star")
   ]}
  ]},
- { key:"fantasy", accent:"#b26bff", dramas:[
+ { key:"fantasy", accent:"#9333ea", dramas:[
   { key:"fantasyA", channel:"@promptkami", tags:["fantasy","adventure","twist","heroine"], eps:[
     ep("7IMZm9rwZhY", "She Asked the Crocodile for One Test Bite. Big Mistake?"),
     ep("mBmQTntFU6w", "She Picked One Treasure. Then the Car Spoke. (Part 2)"),
@@ -871,7 +1034,7 @@ var CATS = [
     ep("PO9I456egaE", "Saved Skills Aren't a Workflow.")
   ]}
  ]},
- { key:"comedy", accent:"#ffd60a", dramas:[
+ { key:"comedy", accent:"#16a34a", dramas:[
   { key:"coupleA", channel:"@promptkamiAI", tags:["family","comedy","sweet","marriage"], eps:[
     ep("45EFtoRgRso", "Their Son's School Calls. The Couple Has Other Questions."),
     ep("er6d5BbYFqs", "A Kitchen Flirtation Meets a Very Firm Boundary"),
@@ -891,7 +1054,7 @@ var CATS = [
     ep("p4vGMnF4N1Y", "5 Signs You're Officially Getting Old - The Last One Hurts")
   ]}
  ]},
- { key:"youth", accent:"#2dd4ee", dramas:[
+ { key:"youth", accent:"#0891b2", dramas:[
   { key:"youthA", channel:"@promptkamiAI", tags:["campus","romance","twist","comedy"], eps:[
     ep("21tghl6IcLs", "A Classroom Joke Takes a Very Strange Turn"),
     ep("9mt1bHB5Vg8", "She Used the School Bully's Name. Then He Showed Up."),
@@ -1405,6 +1568,56 @@ es: {
 }
 };
 
+/* 「App」添加到主屏幕引导文案（五语），合并进 I18N */
+var APP_I18N = {
+zh:{ appBtn:"App", appAria:"把 PromptKami 添加到主屏幕，当 App 用",
+  appTitle:"添加到主屏幕，当 App 用",
+  appSub:"不用下载、不用占空间：把 PromptKami 放到手机主屏幕，点图标直接全屏刷剧，就像装了个 App。",
+  appIosSafari:"先用 Safari 打开这个页面（微信/其他 App 里打开的，点右上角在 Safari 中打开）",
+  appIos1:"点浏览器底部的「分享」按钮", appIos2:"在菜单里选「添加到主屏幕」", appIos3:"点右上角「添加」，主屏幕就多了一个 PromptKami 图标",
+  appAnd1:"点浏览器右上角的「⋮」菜单", appAnd2:"选「安装应用」或「添加到主屏幕」", appAnd3:"点「安装 / 添加」，主屏幕就多了一个 PromptKami 图标",
+  appDesk1:"点地址栏右侧的「安装」图标（或浏览器菜单）", appDesk2:"选「安装 PromptKami」", appDesk3:"之后从桌面 / 任务栏图标直接打开，全屏刷剧",
+  appNote:"添加后从图标打开是全屏的，没有浏览器地址栏挡画面。删掉图标就是卸载，不留痕迹。",
+  appInstalled:"已添加到主屏幕，下次点图标直接刷" },
+en:{ appBtn:"App", appAria:"Add PromptKami to your Home Screen and use it like an app",
+  appTitle:"Add to Home Screen, use it like an app",
+  appSub:"No download, no storage: put PromptKami on your Home Screen and tap the icon for a full-screen feed, just like a real app.",
+  appIosSafari:"Open this page in Safari first (if you opened it inside another app, use its menu to open in Safari)",
+  appIos1:"Tap the Share button at the bottom of the browser", appIos2:"Choose “Add to Home Screen” in the menu", appIos3:"Tap “Add” — a PromptKami icon appears on your Home Screen",
+  appAnd1:"Tap the ⋮ menu at the top right of the browser", appAnd2:"Choose “Install app” or “Add to Home screen”", appAnd3:"Tap Install / Add — a PromptKami icon appears on your Home Screen",
+  appDesk1:"Click the install icon at the right of the address bar (or the browser menu)", appDesk2:"Choose “Install PromptKami”", appDesk3:"Open it from your desktop / taskbar icon anytime, full screen",
+  appNote:"Opened from the icon it's full screen — no browser bar over the video. Deleting the icon uninstalls it, nothing left behind.",
+  appInstalled:"Added to your Home Screen — tap the icon next time" },
+ja:{ appBtn:"アプリ", appAria:"PromptKamiをホーム画面に追加してアプリのように使う",
+  appTitle:"ホーム画面に追加してアプリのように",
+  appSub:"ダウンロード不要、容量も使いません。PromptKamiをホーム画面に置けば、アイコンをタップするだけで全画面で見られます。",
+  appIosSafari:"まずSafariでこのページを開いてください（他のアプリ内で開いた場合はメニューからSafariで開く）",
+  appIos1:"ブラウザ下部の「共有」ボタンをタップ", appIos2:"メニューで「ホーム画面に追加」を選択", appIos3:"右上の「追加」をタップ。ホーム画面にPromptKamiのアイコンが増えます",
+  appAnd1:"ブラウザ右上の「⋮」メニューをタップ", appAnd2:"「アプリをインストール」または「ホーム画面に追加」を選択", appAnd3:"「インストール / 追加」をタップ。ホーム画面にアイコンが増えます",
+  appDesk1:"アドレスバー右側のインストールアイコン（またはブラウザメニュー）をクリック", appDesk2:"「PromptKamiをインストール」を選択", appDesk3:"デスクトップ / タスクバーのアイコンからいつでも全画面で開けます",
+  appNote:"アイコンから開くと全画面で、ブラウザのバーが動画を遮りません。アイコンを消せばアンインストール完了です。",
+  appInstalled:"ホーム画面に追加しました。次回はアイコンをタップ" },
+ko:{ appBtn:"앱", appAria:"PromptKami를 홈 화면에 추가해 앱처럼 사용하기",
+  appTitle:"홈 화면에 추가해 앱처럼 쓰세요",
+  appSub:"다운로드도, 저장 공간도 필요 없습니다. PromptKami를 홈 화면에 두면 아이콘을 눌러 전체 화면으로 바로 볼 수 있어요.",
+  appIosSafari:"먼저 Safari에서 이 페이지를 여세요 (다른 앱 안에서 열었다면 메뉴에서 Safari로 열기)",
+  appIos1:"브라우저 아래쪽의 공유 버튼을 누르세요", appIos2:"메뉴에서 '홈 화면에 추가'를 선택하세요", appIos3:"오른쪽 위 '추가'를 누르면 홈 화면에 PromptKami 아이콘이 생깁니다",
+  appAnd1:"브라우저 오른쪽 위 ⋮ 메뉴를 누르세요", appAnd2:"'앱 설치' 또는 '홈 화면에 추가'를 선택하세요", appAnd3:"설치/추가를 누르면 홈 화면에 아이콘이 생깁니다",
+  appDesk1:"주소창 오른쪽의 설치 아이콘(또는 브라우저 메뉴)을 클릭하세요", appDesk2:"'PromptKami 설치'를 선택하세요", appDesk3:"바탕화면/작업 표시줄 아이콘으로 언제든 전체 화면으로 여세요",
+  appNote:"아이콘으로 열면 전체 화면이라 브라우저 바가 영상을 가리지 않습니다. 아이콘을 지우면 삭제 완료입니다.",
+  appInstalled:"홈 화면에 추가됐어요. 다음엔 아이콘을 누르세요" },
+es:{ appBtn:"App", appAria:"Agrega PromptKami a tu pantalla de inicio y úsalo como app",
+  appTitle:"Agrégalo a tu pantalla de inicio, úsalo como app",
+  appSub:"Sin descargar nada ni ocupar espacio: pon PromptKami en tu pantalla de inicio y toca el ícono para ver a pantalla completa, como una app de verdad.",
+  appIosSafari:"Abre primero esta página en Safari (si la abriste dentro de otra app, usa su menú para abrirla en Safari)",
+  appIos1:"Toca el botón Compartir en la parte inferior del navegador", appIos2:"Elige «Añadir a pantalla de inicio» en el menú", appIos3:"Toca «Añadir»: aparecerá el ícono de PromptKami en tu pantalla de inicio",
+  appAnd1:"Toca el menú ⋮ en la esquina superior derecha del navegador", appAnd2:"Elige «Instalar app» o «Añadir a pantalla de inicio»", appAnd3:"Toca Instalar / Añadir: aparecerá el ícono en tu pantalla de inicio",
+  appDesk1:"Haz clic en el ícono de instalación a la derecha de la barra de direcciones (o el menú del navegador)", appDesk2:"Elige «Instalar PromptKami»", appDesk3:"Ábrelo desde el ícono del escritorio / barra de tareas, a pantalla completa",
+  appNote:"Desde el ícono se abre a pantalla completa, sin la barra del navegador sobre el video. Borrar el ícono lo desinstala por completo.",
+  appInstalled:"Agregado a tu pantalla de inicio: toca el ícono la próxima vez" }
+};
+Object.keys(APP_I18N).forEach(function(k){ Object.assign(I18N[k], APP_I18N[k]); });
+
 function t(key, vars){
   var parts = key.split("."), v = I18N[L], vz = I18N.zh, i;
   for (i = 0; i < parts.length; i++){ v = v && v[parts[i]]; vz = vz && vz[parts[i]]; }
@@ -1458,31 +1671,36 @@ function renderPoster(el, s){
   el.innerHTML = '<img class="poster" src="' + e.img + '" alt="' + esc(e.title) + '" draggable="false"><div class="shade"></div>';
 }
 function renderInfo(el, s){
-  var d = dramaOf(s), c = CATS[s.cat], e = epOf(s);
-  var tags = '<button type="button" class="tag cat" data-tagcat="' + c.key + '"><span class="hash">#</span>' + esc(catName(c)) + '</button>';
-  d.tags.forEach(function(k){
+  /* 底部只留一行剧名+集数 + 一行小标签；集标题/频道/简介点剧名在弹层里看 */
+  var d = dramaOf(s), c = CATS[s.cat];
+  var shown = d.tags.slice(0, 2);
+  var tags = '<button type="button" class="tag cat" data-tagcat="' + c.key + '"><span class="hash">#</span>' + esc(t("catsShort." + c.key)) + '</button>';
+  shown.forEach(function(k){
     tags += '<button type="button" class="tag" data-tag="' + k + '"><span class="hash">#</span>' + esc(tagName(k)) + '</button>';
   });
-  var st = epStatus(s);
-  var priceBadge =
-    st === "free"   ? '<span class="price-badge free">' + t("free") + '</span>' :
-    '<span class="price-badge"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5h-2.4V8a1.6 1.6 0 00-3.2 0v2.5z"/></svg>' + t("unlock1") + '</span>';
+  if (d.tags.length > shown.length)
+    tags += '<button type="button" class="tag" data-act="drama">+' + (d.tags.length - shown.length) + '</button>';
+  var priceBadge = epStatus(s) === "locked"
+    ? '<span class="price-badge"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5h-2.4V8a1.6 1.6 0 00-3.2 0v2.5z"/></svg>' + t("unlock1") + '</span>'
+    : '';
   el.innerHTML =
     '<div class="block">' +
-      '<div class="badges"><span class="ep-badge">EP' + pad2(s.ep+1) + ' / ' + pad2(d.eps.length) + '</span>' +
-      priceBadge +
-      '<span class="src-badge real">' + channelOf(s) + '</span></div>' +
-      '<button type="button" class="drama-title" data-act="drama"><span>' + esc(seriesName(d)) + '</span>' +
-      '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>' +
-      '<div class="ep-title">' + esc(t("epTitle", { n:s.ep+1, title:e.title })) + '</div>' +
+      '<div class="title-row">' +
+        '<button type="button" class="drama-title" data-act="drama"><span>' + esc(seriesName(d)) + '</span>' +
+        '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>' +
+        '<span class="ep-badge">EP' + pad2(s.ep+1) + '/' + pad2(d.eps.length) + '</span>' +
+        priceBadge +
+      '</div>' +
       '<div class="tags">' + tags + '</div>' +
     '</div>';
 }
 
 /* ================= 固定界面 ================= */
 function buildTabs(){
+  /* 每分类一色：--tc 驱动圆点/描边/选中填充，与 --accent（当前分类）同源 */
   $("tabs").innerHTML = CATS.map(function(c, i){
-    return '<button type="button" class="tab" data-cat="' + i + '" aria-label="' + esc(catName(c)) + '">' + esc(t("catsShort." + c.key)) + '</button>';
+    return '<button type="button" class="tab" data-cat="' + i + '" style="--tc:' + c.accent + '" aria-label="' + esc(catName(c)) + '">' +
+      '<span class="dot"></span><span class="tab-lb">' + esc(t("catsShort." + c.key)) + '</span></button>';
   }).join("");
 }
 var ICON_MUTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6.5 9H3v6h3.5L11 19V5z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
@@ -1620,6 +1838,10 @@ function applyLang(code){
   renderViewers();
   $("langLb").textContent = { zh:"中文", en:"EN", ja:"日本語", ko:"한국어", es:"ES" }[code] || meta.name;
   $("libLb").textContent = t("lib");
+  $("libBtn").setAttribute("aria-label", t("lib"));
+  $("appLb").textContent = t("appBtn");
+  $("appBtn").setAttribute("aria-label", t("appAria"));
+  $("appBtn").title = t("appAria");
   $("likeLb").textContent = t("like");
   $("promptLb").textContent = t("promptBtn");
   $("epsLb").textContent = t("episodes");
@@ -2231,7 +2453,7 @@ function catSheet(catKey){
 function librarySheet(){
   var html = '<div class="sheet-title">' + t("libTitle") + '</div><p class="sheet-sub">' + t("libSub") + '</p>';
   CATS.forEach(function(c){
-    html += '<div class="sheet-sec">' + esc(catName(c)) + ' · ' + c.dramas.length + '</div><div class="cards">' + c.dramas.map(cardHTML).join("") + '</div>';
+    html += '<div class="sheet-sec" style="color:' + c.accent + '">' + esc(catName(c)) + ' · ' + c.dramas.length + '</div><div class="cards">' + c.dramas.map(cardHTML).join("") + '</div>';
   });
   html += '<div class="sheet-note">' + t("libNote") + '</div>';
   openSheet(html);
@@ -2388,6 +2610,77 @@ document.addEventListener("webkitfullscreenchange", onFsChange);
 $("ytFallbackClose").addEventListener("click", function(){
   hideYtFallback(); ytFailDismissed = true;
 });
+
+/* ================= 「App」添加到主屏幕 =================
+   Chrome/安卓支持 beforeinstallprompt 时点按钮直接弹系统安装；
+   iOS Safari 没有该接口，弹图文步骤（分享→添加到主屏幕→添加）；
+   安卓没拿到安装事件时给 Chrome 菜单步骤，桌面给地址栏安装步骤。
+   已从主屏幕图标打开（standalone）时隐藏按钮，不再打扰。 */
+var deferredInstall = null;
+function isStandalone(){
+  return (window.matchMedia && (window.matchMedia("(display-mode: standalone)").matches ||
+    window.matchMedia("(display-mode: fullscreen)").matches ||
+    window.matchMedia("(display-mode: minimal-ui)").matches)) ||
+    window.navigator.standalone === true;
+}
+function syncAppBtn(){ $("appBtn").style.display = isStandalone() ? "none" : ""; }
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault(); deferredInstall = e; syncAppBtn();
+});
+window.addEventListener("appinstalled", function(){
+  deferredInstall = null; syncAppBtn(); toast(t("appInstalled"));
+});
+var APP_ICONS = {
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 6.5L12 2.8l4 3.7"/><path d="M5 12.5V20a1.6 1.6 0 001.6 1.6h10.8A1.6 1.6 0 0019 20v-7.5"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>',
+  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg>',
+  safari:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>'
+};
+function appSheet(){
+  dismissOnboard();
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var steps;
+  if (isIOS){
+    var inSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|MicroMessenger/i.test(ua);
+    steps = (inSafari ? [] : [[APP_ICONS.safari, t("appIosSafari")]]).concat([
+      [APP_ICONS.share, t("appIos1")], [APP_ICONS.plus, t("appIos2")], [APP_ICONS.check, t("appIos3")]
+    ]);
+  } else if (isAndroid){
+    steps = [[APP_ICONS.menu, t("appAnd1")], [APP_ICONS.down, t("appAnd2")], [APP_ICONS.check, t("appAnd3")]];
+  } else {
+    steps = [[APP_ICONS.down, t("appDesk1")], [APP_ICONS.plus, t("appDesk2")], [APP_ICONS.check, t("appDesk3")]];
+  }
+  openSheet(
+    '<div class="app-hero">' +
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PromptKami"><rect width="512" height="512" fill="#0a0a0f"/><circle cx="256" cy="256" r="232" fill="none" stroke="#ff8a00" stroke-width="10"/><rect x="140" y="118" width="60" height="276" rx="20" fill="#ffffff"/><path d="M218 262 L392 118 L392 262 Z" fill="#ff8a00" stroke="#ff8a00" stroke-width="18" stroke-linejoin="round"/><path d="M232 266 L388 394" fill="none" stroke="#ff8a00" stroke-width="60" stroke-linecap="round"/></svg>' +
+      '<div><div class="sheet-title" style="margin:0">' + t("appTitle") + '</div></div></div>' +
+    '<p class="sheet-sub">' + t("appSub") + '</p>' +
+    '<ol class="app-steps">' + steps.map(function(s, i){
+      return '<li><span class="ic">' + s[0] + '</span><span>' + s[1] + '</span><span class="no">' + (i+1) + '</span></li>';
+    }).join("") + '</ol>' +
+    '<div class="sheet-note">' + t("appNote") + '</div>'
+  );
+}
+$("appBtn").addEventListener("click", function(){
+  if (deferredInstall){
+    var p = deferredInstall; deferredInstall = null;
+    try {
+      p.prompt();
+      if (p.userChoice) p.userChoice.then(function(r){
+        if (r && r.outcome === "accepted") syncAppBtn();
+        else deferredInstall = null; /* 拒绝后事件失效，下次点按钮走图文步骤 */
+      }).catch(function(){});
+    } catch(e){ appSheet(); }
+    return;
+  }
+  appSheet();
+});
+syncAppBtn();
 
 /* ================= 启动 ================= */
 /* 真实可视高度（iOS Safari 工具栏伸缩时跟随），无横滚无橡皮筋 */
