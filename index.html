@@ -11,10 +11,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; height: 100%; }
+  html, body { margin: 0; height: 100%; overscroll-behavior: none; }
   body {
     font-family: "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
-    background: #070709; color: #f5f3ef; overflow: hidden;
+    background: #070709; color: #f5f3ef; overflow: hidden; position: fixed; inset: 0; width: 100%;
   }
   button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; padding: 0; }
   img { display: block; }
@@ -22,23 +22,32 @@
   /* ambient blurred poster behind everything (desktop) */
   #ambient { position: fixed; inset: -60px; background-size: cover; background-position: center;
     filter: blur(70px) saturate(1.2) brightness(.42); transition: opacity .6s; z-index: 0; }
-  #app { position: relative; z-index: 1; height: 100dvh; display: flex; align-items: center; justify-content: center; gap: 56px; }
+  #app { position: relative; z-index: 1; height: 100vh; height: 100dvh; height: var(--appH, 100dvh);
+    display: flex; align-items: center; justify-content: center; gap: 56px; overflow: hidden; }
 
   /* ---------- phone / stage ---------- */
   #phone {
     --sab: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
     --accent: #ff8a00;
-    position: relative; width: 100%; height: 100dvh; overflow: hidden; background: #000;
-    flex: none; touch-action: none; user-select: none; -webkit-user-select: none;
+    position: relative; width: 100%; max-width: 100vw; height: 100vh; height: 100dvh; height: var(--appH, 100dvh);
+    overflow: hidden; background: #000; container-type: size;
+    flex: none; user-select: none; -webkit-user-select: none;
   }
+  /* 滑动手势只锁舞台层；顶栏/按钮/弹层保留正常点击与滚动，不被 touch-action:none 连累 */
+  .layer, .info, #playerWrap, #videoShade, #onboard { touch-action: none; }
+  .chrome, #sheetWrap, #lockOverlay, #ytFallback, button, a { touch-action: manipulation; }
+  #tabs { touch-action: pan-x; } #sheetBody { touch-action: pan-y; overscroll-behavior: contain; }
   .layer { position: absolute; inset: 0; will-change: transform; }
   .layer img.poster { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; pointer-events: none; }
   .layer .shade { position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(180deg, rgba(0,0,0,.5) 0, rgba(0,0,0,0) 17%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 78%, rgba(0,0,0,.9) 100%); }
   #curPoster { z-index: 1; } #nextPoster { z-index: 2; visibility: hidden; }
-  #playerWrap { position: absolute; inset: 0; z-index: 3; opacity: 0; transition: opacity .35s; pointer-events: none; will-change: transform; background: #000; }
+  #playerWrap { position: absolute; inset: 0; z-index: 3; opacity: 0; transition: opacity .25s; pointer-events: none; will-change: transform; background: #000; overflow: hidden; }
   #playerWrap.live, #videoShade.live { opacity: 1; }
-  #playerWrap iframe, #playerWrap #yt { width: 100%; height: 100%; border: 0; pointer-events: none; }
+  /* 9:16 视频 cover 铺满：iframe 按舞台尺寸放大居中裁切，不留上下大黑边 */
+  #playerWrap iframe, #playerWrap #yt { position: absolute; left: 50%; top: 50%; border: 0; pointer-events: none;
+    width: 100%; height: 100%; transform: translate(-50%, -50%);
+    width: max(100cqw, 56.25cqh); height: max(100cqh, 177.78cqw); }
   #videoShade { position: absolute; inset: 0; z-index: 3; pointer-events: none; will-change: transform; opacity: 0; transition: opacity .35s;
     background: linear-gradient(180deg, rgba(0,0,0,.55) 0, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 58%, rgba(0,0,0,.5) 80%, rgba(0,0,0,.9) 100%); }
   .info { position: absolute; inset: 0; z-index: 4; pointer-events: none; will-change: transform; }
@@ -294,7 +303,7 @@
   /* ---------- desktop side panel ---------- */
   #panel { display: none; }
   @media (min-width: 1020px) {
-    #phone { width: min(412px, 44vw); height: min(880px, calc(100dvh - 40px)); border-radius: 44px;
+    #phone { width: min(412px, 44vw); height: min(880px, calc(var(--appH, 100dvh) - 40px)); border-radius: 44px;
       border: 1px solid rgba(255,255,255,.22); box-shadow: 0 40px 100px rgba(0,0,0,.65), 0 0 0 9px #101014, 0 0 0 10px rgba(255,255,255,.14);
       --sab: 12px; }
     #panel { display: block; width: 384px; max-height: calc(100dvh - 48px); overflow-y: auto; scrollbar-width: none; padding: 8px 4px; }
@@ -432,6 +441,77 @@
   .price-card.hot a.buy-btn { color: #140b00; }
   #promptBtn .disc { border-color: rgba(247,183,49,.75); background: rgba(61,39,0,.55); color: #f7b731; }
   #promptBtn span:last-child { color: #f7b731; }
+
+  /* ---------- 手机优先适配（iPhone ~390x844 为准） ----------
+     顶部只留三行：tabs+语言+剧库 / 类型位置+钱包 / 观看banner+YouTube，
+     互不重叠；tabs 一行横滑且 min-width:0 不撑宽页面。 */
+  #tabs { min-width: 0; }
+  #catPos { max-width: 54%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #viewers { max-width: calc(100% - 128px); overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 1019px) {
+    #phone { width: 100vw; }
+    #topbar { padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 4px; gap: 6px; }
+    .tab { font-size: 15px; padding: 8px 9px; min-height: 40px; }
+    #langBtn, #libBtn { min-height: 40px; padding: 8px 10px; font-size: 12.5px; gap: 4px; }
+    #walletBtn { top: calc(54px + env(safe-area-inset-top, 0px)); right: 10px; min-height: 36px;
+      font-size: 12.5px; padding: 5px 10px 5px 6px; }
+    #catPos { top: calc(56px + env(safe-area-inset-top, 0px)); left: 12px; font-size: 11px; letter-spacing: .02em;
+      padding: 6px 9px; max-width: calc(100% - 158px); }
+    #viewers { top: calc(98px + env(safe-area-inset-top, 0px)); left: 12px; font-size: 11.5px; padding: 6px 10px 6px 9px; }
+    #ytLink { top: calc(98px + env(safe-area-inset-top, 0px)); left: auto; right: 10px; padding: 7px 10px; font-size: 11.5px; }
+    #dragLabel { top: calc(138px + env(safe-area-inset-top, 0px)); }
+    #ytFallback { top: calc(140px + env(safe-area-inset-top, 0px)); width: min(324px, calc(100% - 32px)); }
+    #dots { right: 4px; }
+    /* 右侧按钮栏：四键（喜欢/提示词/选集/静音）小屏也完整可见 */
+    #rail { right: 8px; bottom: calc(86px + var(--sab)); gap: 12px; }
+    .rail-btn { min-width: 52px; min-height: 52px; gap: 3px; }
+    .rail-btn .disc { width: 46px; height: 46px; }
+    .rail-btn span { font-size: 10.5px; }
+    /* 底部剧名/集数/标签：给右侧栏让位，不被集数条压住 */
+    .info .block { left: 14px; right: 68px; bottom: calc(42px + var(--sab)); }
+    .drama-title { font-size: 21px; min-height: 34px; }
+    .ep-title { font-size: 13.5px; -webkit-line-clamp: 2; }
+    .badges { gap: 6px; margin-bottom: 7px; }
+    .ep-badge { font-size: 12px; padding: 4px 8px 3px; }
+    .tags { gap: 6px; margin-top: 9px; }
+    .tag { min-height: 34px; font-size: 12px; padding: 6px 10px; }
+    #segs { left: 10px; right: 10px; bottom: calc(4px + var(--sab)); gap: 4px; }
+    .seg { height: 32px; }
+    #toast { bottom: calc(168px + var(--sab)); max-width: calc(100% - 32px); }
+    /* 开始卡：紧凑，不再整屏遮住视频 */
+    #onboard { padding: calc(120px + env(safe-area-inset-top, 0px)) 0 calc(40px + var(--sab)); }
+    .ob-card { width: min(330px, calc(100% - 36px)); margin: 0; padding: 16px 20px 18px; max-height: 100%; overflow-y: auto; }
+    .ob-cross { width: 84px; height: 84px; margin-bottom: 6px; }
+    .ob-card h2 { font-size: 19px; }
+    .ob-card p { font-size: 13.5px; line-height: 1.65; }
+    #startBtn { width: 100%; min-height: 52px; padding: 13px 16px; font-size: 15.5px; margin-top: 15px; }
+    /* 付费墙小屏完整可见可点，可滚动 */
+    #lockOverlay { padding: calc(132px + env(safe-area-inset-top, 0px)) 16px calc(96px + var(--sab)); }
+    .lock-card { width: min(340px, 100%); max-height: 100%; }
+    /* 弹层 */
+    #sheet { max-height: 88dvh; max-height: calc(var(--appH, 100dvh) * .88); }
+    #sheetBody { padding: 10px 16px calc(20px + var(--sab)); }
+    .cards { gap: 9px; }
+    .price-card { gap: 11px; padding: 14px 12px; }
+    .coin-disc.lg { width: 48px; height: 48px; font-size: 18px; }
+    .buy-btn { min-width: 78px; min-height: 44px; padding: 10px 12px; }
+    .price-card .amt { font-size: 19px; }
+  }
+  @media (max-width: 360px) {
+    .tab { font-size: 14px; padding: 8px 7px; }
+    #langBtn, #libBtn { padding: 8px 8px; font-size: 12px; }
+    #viewers { font-size: 11px; max-width: calc(100% - 118px); }
+    .drama-title { font-size: 19.5px; }
+    .info .block { right: 64px; }
+  }
+  /* 矮屏（横屏/小窗）：压缩顶部与开始卡，保证按钮可达 */
+  @media (max-height: 560px) and (max-width: 1019px) {
+    #onboard { padding-top: calc(52px + env(safe-area-inset-top, 0px)); }
+    .ob-cross { display: none; }
+    #rail { gap: 8px; bottom: calc(64px + var(--sab)); }
+    .rail-btn .disc { width: 42px; height: 42px; }
+    #lockOverlay { padding-top: calc(96px + env(safe-area-inset-top, 0px)); padding-bottom: calc(56px + var(--sab)); }
+  }
 </style>
 </head>
 <body data-lang="zh">
@@ -1221,7 +1301,10 @@ function syncChrome(){
   document.documentElement.style.setProperty("--pacc", c.accent);
   Array.prototype.forEach.call($("tabs").children, function(tb, i){
     tb.classList.toggle("on", i === S.cat);
-    if (i === S.cat) tb.scrollIntoView({ behavior:"smooth", inline:"center", block:"nearest" });
+    if (i === S.cat){ /* 只滚 tabs 自己，别把整页带偏 */
+      var box = $("tabs");
+      try { box.scrollTo({ left: tb.offsetLeft - (box.clientWidth - tb.clientWidth) / 2, behavior:"smooth" }); } catch(e){}
+    }
   });
   $("catPos").innerHTML = t("catPos", { cat:esc(catName(c)), a:S.drama+1, b:c.dramas.length });
   $("dots").innerHTML = c.dramas.map(function(_, i){ return '<i class="' + (i===S.drama?"on":"") + '"></i>'; }).join("");
@@ -1328,7 +1411,7 @@ function applyLang(code){
   try { numFmt = new Intl.NumberFormat(meta.html); }
   catch(e){ numFmt = new Intl.NumberFormat("en-US"); }
   renderViewers();
-  $("langLb").textContent = code === "es" ? "Español" : meta.name;
+  $("langLb").textContent = { zh:"中文", en:"EN", ja:"日本語", ko:"한국어", es:"ES" }[code] || meta.name;
   $("libLb").textContent = t("lib");
   $("likeLb").textContent = t("like");
   $("promptLb").textContent = t("promptBtn");
@@ -1384,6 +1467,11 @@ function langSheet(){
 var ytFrame = null, frameLoaded = false, playerReady = false, ytMsgOk = false;
 var curVid = null, paused = true, ytDur = 0, ytCur = 0;
 var ytMountAt = 0, ytFailTimer = null, ytFailShown = false, ytFailDismissed = false;
+/* 自动播放状态：audioAuthorized=用户已点过任意处（记住，之后切集带声音）；
+   userMuted=用户主动静音（之后点任意处不再自动开声）；
+   playing=播放器真的在播；userPaused=用户主动暂停（看门狗不跟他抢）。 */
+var audioAuthorized = false, userMuted = false, playing = false, userPaused = false;
+var mountSeq = 0, mountedMuted = true, autoRemounts = 0, unmuteTriedAt = 0;
 
 function ytCmd(func, args){
   if (ytFrame && ytFrame.contentWindow){
@@ -1414,23 +1502,53 @@ function showYtFallback(){
   ytFailShown = true;
 }
 function hideYtFallback(){ $("ytFallback").classList.remove("show"); }
-function armYtFailTimer(){
-  clearTimeout(ytFailTimer);
-  ytFailTimer = setTimeout(function(){
-    /* 7 秒没收到播放器任何回音：多半嵌入被拦截。只自动弹一次，
-       用户关掉后不再打扰（左上 YouTube 入口一直在）。 */
-    if (!ytMsgOk && started && !ytFailDismissed) showYtFallback();
-  }, 7000);
+function tryUnmute(){
+  if (!soundOn || !audioAuthorized || isLocked(S)) return;
+  unmuteTriedAt = Date.now();
+  ytCmd("unMute"); ytCmd("setVolume", [100]); ytCmd("playVideo");
 }
-function mountPlayer(id){
+function armYtFailTimer(seq, id){
+  clearTimeout(ytFailTimer);
+  /* 看门狗：挂载后没真正在播就催播；带声音被 iOS 拦下时自动重挂静音版，
+     保证至少静音自动播，绝不停在封面。用户主动暂停时不干预。 */
+  setTimeout(function(){
+    if (seq !== mountSeq || playing || userPaused || isLocked(S)) return;
+    if (ytFrame && ytFrame.contentWindow){
+      try { ytFrame.contentWindow.postMessage(JSON.stringify({ event:"listening", id:"yt" }), "*"); } catch(e){}
+    }
+    ytCmd("playVideo"); tryUnmute();
+  }, 1000);
+  setTimeout(function(){
+    if (seq !== mountSeq || playing || userPaused || isLocked(S)) return;
+    if (autoRemounts < 2 && (!mountedMuted || !frameLoaded)){
+      autoRemounts++;
+      mountPlayer(id, { forceMute:true });
+    } else { ytCmd("playVideo"); tryUnmute(); }
+  }, 2400);
+  setTimeout(function(){
+    if (seq !== mountSeq || playing || userPaused || isLocked(S)) return;
+    if (autoRemounts < 2){ autoRemounts++; mountPlayer(id, { forceMute:true }); }
+    else { ytCmd("playVideo"); tryUnmute(); }
+  }, 4600);
+  ytFailTimer = setTimeout(function(){
+    /* 6 秒还没播起来且播放器无回音：多半嵌入被拦截，弹兜底卡（只弹一次）。 */
+    if (seq === mountSeq && !playing && !ytMsgOk && started && !ytFailDismissed) showYtFallback();
+  }, 6000);
+}
+function mountPlayer(id, opts){
+  opts = opts || {};
+  var seq = ++mountSeq;
   curVid = id; frameLoaded = false; playerReady = false; ytMsgOk = false;
-  paused = true; ytDur = 0; ytCur = 0; ytMountAt = Date.now();
+  paused = true; playing = false; ytDur = 0; ytCur = 0; ytMountAt = Date.now();
+  /* 未授权/不要声音/强制保底时一律 mute=1 自动播；已授权且要声音才 mute=0，
+     被拦下看门狗会重挂静音版。开始按钮绝不再拆掉正在播的静音播放器硬换带声版。 */
+  mountedMuted = !!(opts.forceMute || !soundOn || !audioAuthorized);
   $("playerWrap").classList.remove("live"); $("videoShade").classList.remove("live");
   var wrap = $("playerWrap");
   wrap.innerHTML = "";
   var f = document.createElement("iframe");
   f.src = "https://www.youtube-nocookie.com/embed/" + id +
-    "?autoplay=1&mute=" + (soundOn ? 0 : 1) +
+    "?autoplay=1&mute=" + (mountedMuted ? 1 : 0) +
     "&playsinline=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0" +
     "&iv_load_policy=3&cc_load_policy=0&enablejsapi=1";
   f.title = epOf(S).title;
@@ -1439,18 +1557,23 @@ function mountPlayer(id){
   f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
   f.addEventListener("load", function(){
     if (f !== ytFrame) return;
-    frameLoaded = true; playerReady = true; paused = false;
+    frameLoaded = true; playerReady = true;
     try { f.contentWindow.postMessage(JSON.stringify({ event:"listening", id:"yt" }), "*"); } catch(e){}
-    setTimeout(function(){
-      if (f !== ytFrame || isLocked(S)) return;
-      /* 帧已加载就露出来（哪怕通话通道不通，画面本身能播） */
-      $("playerWrap").classList.add("live"); $("videoShade").classList.add("live");
-    }, 700);
+    if (!isLocked(S) && !userPaused){
+      ytCmd("playVideo"); tryUnmute();
+      /* 先露封面，等播放器回音（onReady/PLAYING）再露画面；
+         通话通道不通但画面在播时，2.8 秒后兜底露出，别白屏盖封面 */
+      setTimeout(function(){
+        if (seq === mountSeq && frameLoaded && !isLocked(S)){
+          $("playerWrap").classList.add("live"); $("videoShade").classList.add("live");
+        }
+      }, 2800);
+    }
   });
   ytFrame = f;
   wrap.appendChild(f);
   syncYtLinks();
-  armYtFailTimer();
+  armYtFailTimer(seq, id);
 }
 window.addEventListener("message", function(e){
   var host = "";
@@ -1462,49 +1585,51 @@ window.addEventListener("message", function(e){
   ytMsgOk = true; playerReady = true; frameLoaded = true;
   hideYtFallback();
   if (d.event === "onReady"){
-    if (soundOn){ ytCmd("unMute"); ytCmd("setVolume", [100]); } else ytCmd("mute");
-    if (!isLocked(S)) ytCmd("playVideo");
+    if (soundOn && audioAuthorized) tryUnmute(); else ytCmd("mute");
+    if (!isLocked(S) && !userPaused){
+      ytCmd("playVideo");
+      $("playerWrap").classList.add("live"); $("videoShade").classList.add("live");
+    }
   }
   if (d.event === "onStateChange"){
     if (d.info === 1){ /* PLAYING */
-      if (isLocked(S)){ ytCmd("pauseVideo"); return; }
+      if (isLocked(S)){ ytCmd("pauseVideo"); playing = false; return; }
       $("playerWrap").classList.add("live"); $("videoShade").classList.add("live");
-      paused = false;
+      paused = false; playing = true;
+      if (mountedMuted) tryUnmute(); /* 静音起播成功后再开声，不打断播放 */
     }
-    if (d.info === 2) paused = true;  /* PAUSED */
-    if (d.info === 0) autoAdvance();  /* ENDED */
+    if (d.info === 2){ paused = true; playing = false; }  /* PAUSED */
+    if (d.info === 0){ playing = false; autoAdvance(); }  /* ENDED */
   }
   if ((d.event === "infoDelivery" || d.event === "initialDelivery") && d.info){
     if (d.info.currentTime != null) ytCur = d.info.currentTime;
     if (d.info.duration != null) ytDur = d.info.duration;
-    if (d.info.playerState === 1) paused = false;
-    if (d.info.playerState === 2) paused = true;
+    if (d.info.playerState === 1){ paused = false; playing = true; }
+    if (d.info.playerState === 2){ paused = true; playing = false; }
   }
 });
 
 function loadCurrentVideo(){
-  hideFlash(); syncYtLinks();
+  hideFlash(); syncYtLinks(); userPaused = false;
   if (isLocked(S)){
-    ytCmd("pauseVideo"); paused = true; hideYtFallback();
+    ytCmd("pauseVideo"); paused = true; playing = false; hideYtFallback();
     $("playerWrap").classList.remove("live"); $("videoShade").classList.remove("live");
+    if (!ytMsgOk && ytFrame){ /* 通话不通就拆掉帧，确保付费集不出声 */
+      $("playerWrap").innerHTML = ""; ytFrame = null; curVid = null; frameLoaded = false;
+    }
     return;
   }
   var id = epOf(S).id;
-  if (!ytFrame){ mountPlayer(id); return; }
-  if (id === curVid){
-    if (ytMsgOk){ ytCmd("seekTo", [0, true]); ytCmd("playVideo"); paused = false; }
-    else if (!frameLoaded) mountPlayer(id);
+  if (id === curVid && ytFrame){
+    if (ytMsgOk){ ytCmd("seekTo", [0, true]); ytCmd("playVideo"); tryUnmute(); paused = false; }
+    else if (!frameLoaded || !playing){ autoRemounts = 0; mountPlayer(id); }
     else ytCmd("playVideo");
     return;
   }
-  if (ytMsgOk){ /* 通话通道通：原地切集，保住声音状态 */
-    curVid = id; paused = true; ytDur = 0; ytCur = 0;
-    $("playerWrap").classList.remove("live"); $("videoShade").classList.remove("live");
-    ytCmd("loadVideoById", [id, 0]);
-    if (soundOn){ ytCmd("unMute"); ytCmd("setVolume", [100]); } else ytCmd("mute");
-  } else {
-    mountPlayer(id);
-  }
+  /* 每次切集重建 iframe src（autoplay+mute 参数齐全），再 postMessage playVideo；
+     已授权带声音播，被 iOS 拦下看门狗自动降级静音播。 */
+  autoRemounts = 0;
+  mountPlayer(id);
 }
 function autoAdvance(){
   if (animating) return;
@@ -1535,26 +1660,34 @@ function showFlash(icon, hold){
 function hideFlash(){ $("flash").classList.remove("show"); }
 function togglePlay(){
   if (isLocked(S)){ rechargeSheet(); return; }
-  if (!frameLoaded){
-    /* 帧都没加载出来：别再只弹 still loading，给重试/去 YouTube 的出路 */
-    if (Date.now() - ytMountAt > 3500) showYtFallback();
-    else toast(t("toastRetrying"));
+  if (!ytFrame){ autoRemounts = 0; mountPlayer(epOf(S).id); showFlash(ICON_PLAY); return; }
+  if (!frameLoaded && !playing){
+    /* 帧都没加载出来：借这次点击手势立刻重挂自动播，别只弹 still loading */
+    autoRemounts = 0; mountPlayer(epOf(S).id); showFlash(ICON_PLAY);
     return;
   }
-  if (paused){
-    if (ytMsgOk){ ytCmd("playVideo"); paused = false; }
-    else mountPlayer(epOf(S).id); /* 通话不通时借这次点击手势重挂自动播 */
+  if (paused || !playing){
+    userPaused = false;
+    if (ytMsgOk){ ytCmd("playVideo"); tryUnmute(); paused = false; }
+    else { autoRemounts = 0; mountPlayer(epOf(S).id); } /* 通话不通时借手势重挂 */
     showFlash(ICON_PLAY);
   } else {
-    ytCmd("pauseVideo"); paused = true; showFlash(ICON_PAUSE, true);
+    userPaused = true;
+    ytCmd("pauseVideo"); paused = true; playing = false; showFlash(ICON_PAUSE, true);
   }
 }
+/* 开声：只 unMute + playVideo，绝不拆掉正在播的播放器。
+   只有通话通道不通且没在播时，才借手势重挂（看门狗保底静音播）。 */
 function enableSound(){
-  if (soundOn) return;
-  soundOn = true;
-  if (ytMsgOk){ ytCmd("unMute"); ytCmd("setVolume", [100]); }
-  else if (frameLoaded && !isLocked(S)) mountPlayer(epOf(S).id); /* mute=0 重挂，借手势开声 */
-  syncChrome();
+  audioAuthorized = true; userMuted = false;
+  var wasOn = soundOn; soundOn = true;
+  if (!isLocked(S)){
+    if (ytMsgOk){ tryUnmute(); setTimeout(tryUnmute, 350); setTimeout(tryUnmute, 900); }
+    else if (!playing && ytFrame){ autoRemounts = 0; mountPlayer(epOf(S).id); }
+    else if (!ytFrame){ autoRemounts = 0; mountPlayer(epOf(S).id); }
+    /* 正在静音播但通话不通：先不打断，下次切集重挂时带声音 */
+  }
+  if (!wasOn) syncChrome();
 }
 
 /* ================= 切换动画 ================= */
@@ -1612,7 +1745,19 @@ function dismissOnboard(){
   $("onboard").classList.add("gone");
   setTimeout(function(){ $("onboard").style.display = "none"; }, 460);
 }
-var drag = null;
+var drag = null, suppressNextClick = false, suppressTimer = null;
+/* 首次点任意处 = 音频授权：记住，之后切集自动带声音；主动静音后不再自动开 */
+document.addEventListener("pointerdown", function(){
+  if (audioAuthorized) return;
+  audioAuthorized = true;
+  if (started && !userMuted && !soundOn) enableSound();
+  else if (soundOn) tryUnmute();
+}, true);
+document.addEventListener("click", function(e){
+  if (!suppressNextClick) return;
+  suppressNextClick = false;
+  e.preventDefault(); e.stopPropagation();
+}, true);
 function targetFor(axis, step){
   if (axis === "y"){
     var n = (S.drama + step + CATS[S.cat].dramas.length) % CATS[S.cat].dramas.length;
@@ -1630,10 +1775,14 @@ function dragLabelFor(axis, step, target){
 }
 $("phone").addEventListener("pointerdown", function(e){
   if (animating || $("sheetWrap").classList.contains("open")) return;
-  if (e.target.closest("button, a, .chrome, #ytFallback")) return;
+  /* 顶栏/钱包/banner/右侧栏/集数条/付费墙/开始卡上的触摸不算刷剧手势；
+     剧名和 tag 上可以起滑，滑起来后抑制 click，不误触按钮 */
+  if (e.target.closest(".chrome, #ytFallback, #lockOverlay, #onboard, #sheetWrap")) return;
   drag = { x0:e.clientX, y0:e.clientY, dx:0, dy:0, axis:null, step:0, target:null,
+           onButton: !!e.target.closest("button, a"),
            t0:performance.now(), lx:e.clientX, ly:e.clientY, lt:performance.now(), vx:0, vy:0, id:e.pointerId };
-  try { $("phone").setPointerCapture(e.pointerId); } catch(err){}
+  /* 按钮上起滑不抢捕获，否则轻点剧名/tag 的 click 会被改投到舞台 */
+  if (!drag.onButton){ try { $("phone").setPointerCapture(e.pointerId); } catch(err){} }
 });
 $("phone").addEventListener("pointermove", function(e){
   if (!drag || e.pointerId !== drag.id) return;
@@ -1642,9 +1791,12 @@ $("phone").addEventListener("pointermove", function(e){
   drag.vx = (e.clientX - drag.lx) / dt; drag.vy = (e.clientY - drag.ly) / dt;
   drag.lx = e.clientX; drag.ly = e.clientY; drag.lt = now;
   if (!drag.axis){
-    if (Math.abs(drag.dx) < 11 && Math.abs(drag.dy) < 11) return;
+    if (Math.abs(drag.dx) < 8 && Math.abs(drag.dy) < 8) return;
     drag.axis = Math.abs(drag.dx) > Math.abs(drag.dy) ? "x" : "y";
-    dismissOnboard();
+    suppressNextClick = true;
+    clearTimeout(suppressTimer);
+    suppressTimer = setTimeout(function(){ suppressNextClick = false; }, 900);
+    if (!started){ dismissOnboard(); if (!userMuted) enableSound(); }
   }
   var main = drag.axis === "x" ? drag.dx : drag.dy;
   var step = main < 0 ? 1 : -1;
@@ -1662,9 +1814,14 @@ function endDrag(e){
   if (!drag) return;
   var d = drag; drag = null;
   $("dragLabel").classList.remove("show");
+  if (d.axis){ /* 滑完紧跟的 click 必须吞掉，长滑也不误触 */
+    suppressNextClick = true;
+    clearTimeout(suppressTimer);
+    suppressTimer = setTimeout(function(){ suppressNextClick = false; }, 400);
+  }
   if (!d.axis){
-    if (performance.now() - d.t0 < 400){
-      if (!started){ dismissOnboard(); enableSound(); ytCall("playVideo"); }
+    if (performance.now() - d.t0 < 400 && !d.onButton){
+      if (!started){ dismissOnboard(); enableSound(); ytCmd("playVideo"); }
       else togglePlay();
     }
     return;
@@ -1672,7 +1829,7 @@ function endDrag(e){
   var main = d.axis === "x" ? d.dx : d.dy;
   var vel = d.axis === "x" ? d.vx : d.vy;
   var size = d.axis === "x" ? $("phone").clientWidth : $("phone").clientHeight;
-  var commit = d.target && (Math.abs(main) > size * 0.16 || (Math.abs(vel) > 0.45 && Math.sign(vel) === Math.sign(main) && Math.abs(main) > 24));
+  var commit = d.target && (Math.abs(main) > size * 0.12 || (Math.abs(vel) > 0.35 && Math.sign(vel) === Math.sign(main) && Math.abs(main) > 18));
   animating = true;
   curEls.concat(nextEls).forEach(function(el){ el.classList.add("anim"); });
   if (commit){
@@ -1874,22 +2031,24 @@ $("likeBtn").addEventListener("click", function(){
 });
 $("muteBtn").addEventListener("click", function(){
   if (soundOn){
-    soundOn = false;
+    soundOn = false; userMuted = true;
     if (ytMsgOk) ytCmd("mute");
-    else if (frameLoaded && !isLocked(S)) mountPlayer(epOf(S).id);
+    else if (playing && !isLocked(S)){ autoRemounts = 0; mountPlayer(epOf(S).id, { forceMute:true }); }
     syncChrome();
   }
-  else { enableSound(); ytCall("playVideo"); }
+  else { userPaused = false; enableSound(); ytCmd("playVideo"); syncChrome(); }
 });
 $("startBtn").addEventListener("click", function(){
-  dismissOnboard(); enableSound(); ytCall("playVideo");
+  /* 点完立刻播第一集：已在静音播就只 unMute 不打断；没播起来就借手势重挂 */
+  dismissOnboard(); userPaused = false; enableSound();
+  if (!ytFrame || (!playing && !ytMsgOk)){ autoRemounts = 0; mountPlayer(epOf(S).id); }
+  else { ytCmd("playVideo"); tryUnmute(); }
   toast(t("toastStart"));
-  if (!frameLoaded && Date.now() - ytMountAt > 3500)
-    setTimeout(function(){ if (!frameLoaded) showYtFallback(); }, 1200);
 });
 $("ytRetryBtn").addEventListener("click", function(){
-  hideYtFallback(); ytFailDismissed = false;
+  hideYtFallback(); ytFailDismissed = false; userPaused = false;
   toast(t("toastRetrying"));
+  autoRemounts = 0;
   mountPlayer(epOf(S).id);
 });
 $("ytFallbackClose").addEventListener("click", function(){
@@ -1897,6 +2056,15 @@ $("ytFallbackClose").addEventListener("click", function(){
 });
 
 /* ================= 启动 ================= */
+/* 真实可视高度（iOS Safari 工具栏伸缩时跟随），无横滚无橡皮筋 */
+function setAppH(){
+  var h = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+  if (h > 0) document.documentElement.style.setProperty("--appH", h + "px");
+}
+setAppH();
+window.addEventListener("resize", setAppH);
+window.addEventListener("orientationchange", function(){ setTimeout(setAppH, 60); });
+if (window.visualViewport) window.visualViewport.addEventListener("resize", setAppH);
 curEls = [$("curPoster"), $("playerWrap"), $("videoShade"), $("curInfo")];
 nextEls = [$("nextPoster"), $("nextInfo")];
 var initialLang = savedLang();
