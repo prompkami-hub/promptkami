@@ -1342,6 +1342,67 @@
   @media (prefers-reduced-motion: reduce) {
     #lockOverlay, #payBackdrop, .pay-drawer, .pay-plan, #payCta, #payClose { transition: none; }
   }
+
+  /* ================= 邮箱登录（奶油弹层） ================= */
+  #loginBtn svg { color: var(--berry-deep, #E85D8F); }
+  #loginLb { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #loginSub { flex: none; font-size: 11.5px; font-weight: 800; color: var(--ink-2, #8A6A52); }
+  .login-form { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .login-input { width: 100%; min-height: 56px; border-radius: 18px; padding: 0 16px;
+    background: var(--paper, #FFFDF8); border: 2px solid var(--line, #F3DFC8);
+    font-size: 16px; font-weight: 700; color: var(--ink-deep, #4A2E1F);
+    box-shadow: 0 4px 12px rgba(150,92,52,.07); outline: none; -webkit-appearance: none; appearance: none; }
+  .login-input::placeholder { color: var(--ink-2, #8A6A52); font-weight: 600; }
+  .login-input:focus { border-color: var(--berry, #FF8FAB);
+    box-shadow: 0 0 0 4px rgba(255,143,171,.22); }
+  .login-input.code { text-align: center; font-size: 24px; letter-spacing: .38em; text-indent: .38em;
+    font-variant-numeric: tabular-nums; }
+  .login-cta { display: flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 56px; border-radius: 999px; text-decoration: none;
+    background: linear-gradient(120deg, #FFB59E, #FF8FAB 80%);
+    color: #6B2A3A; border: 2px solid rgba(255,255,255,.95);
+    box-shadow: 0 10px 26px rgba(232,93,143,.32);
+    font-size: 16.5px; font-weight: 900; transition: transform .18s var(--spring); }
+  .login-cta:active { transform: scale(.97); }
+  .login-cta[disabled] { opacity: .55; pointer-events: none; }
+  .login-err { display: none; padding: 11px 14px; border-radius: 16px; font-size: 13px;
+    font-weight: 800; line-height: 1.5; color: #A63A2A;
+    background: #FFE9E4; border: 1.5px solid #FFC4B8; }
+  .login-err.show { display: block; }
+  .login-alt { display: flex; justify-content: space-between; gap: 10px; }
+  .login-alt button { padding: 8px 4px; background: none; border: none;
+    font-size: 13px; font-weight: 800; color: var(--ink-2, #8A6A52);
+    text-decoration: underline; text-underline-offset: 3px; }
+  .login-alt button[disabled] { opacity: .5; text-decoration: none; }
+  .acct-mail { font-size: 16px; font-weight: 900; color: var(--ink-deep, #4A2E1F);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .acct-lines { margin-top: 12px; display: flex; flex-direction: column; gap: 9px; }
+  .acct-line { display: flex; align-items: center; gap: 10px; padding: 13px 15px;
+    border-radius: 18px; background: var(--paper, #FFFDF8);
+    border: 2px solid var(--line, #F3DFC8); font-size: 14px; font-weight: 800;
+    color: var(--ink, #5C4030); box-shadow: 0 4px 12px rgba(150,92,52,.07); }
+  .acct-line .coin-disc { flex: none; }
+  .acct-btns { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .acct-btn { display: flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 50px; border-radius: 999px; text-decoration: none;
+    background: #FFF3E2; border: 2px solid var(--peach, #FFB59E); color: #9A4A2E;
+    font-size: 15px; font-weight: 900; transition: transform .18s var(--spring); }
+  .acct-btn:active { transform: scale(.97); }
+  .acct-btn.plain { background: none; border-color: transparent; color: var(--ink-2, #8A6A52);
+    min-height: 42px; font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; }
+  /* 付费抽屉：扣币解锁 + 登录入口（按钮化） */
+  #payCoinUnlock { display: none; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 54px; margin-top: 14px; border-radius: 999px;
+    background: linear-gradient(120deg, #FFE9A8, #FFC94D);
+    border: 2px solid rgba(255,255,255,.95); color: #7A5200;
+    box-shadow: 0 10px 24px rgba(185,122,15,.32);
+    font-size: 16px; font-weight: 900; transition: transform .18s var(--spring); }
+  #payCoinUnlock.show { display: flex; }
+  #payCoinUnlock:active { transform: scale(.97); }
+  #payClaim { width: 100%; background: none; border: none; font: inherit; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) {
+    .login-cta, .acct-btn, #payCoinUnlock { transition: none; }
+  }
 </style>
 </head>
 <body data-lang="zh">
@@ -1374,6 +1435,10 @@
       </div>
       <div id="catPos"></div>
       <div class="menu-rows">
+      <button class="menu-row" id="loginBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg>
+        <span id="loginLb"></span><span id="loginSub"></span>
+      </button>
         <button class="menu-row" id="walletBtn" type="button"></button>
       <button class="menu-row" id="appBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M12 7v6.5M9.4 11.2L12 13.8l2.6-2.6"/></svg>
@@ -1406,6 +1471,7 @@
           <img id="payCover" alt="">
           <div><h3 id="payTitle"></h3><p id="paySub"></p></div>
         </div>
+        <button type="button" id="payCoinUnlock"></button>
         <div class="pay-plans" role="radiogroup">
           <button type="button" class="pay-plan pay-vip sel" data-plan="vip" role="radio" aria-checked="true">
             <span class="pay-sticker" id="paySticker"></span>
@@ -1432,7 +1498,7 @@
         </div>
         <a id="payCta" href="https://buy.stripe.com/3cI3cu48v7Y5aOv7E6f7i05" target="_blank" rel="noopener"></a>
         <div class="pay-fine" id="payFine"></div>
-        <a id="payClaim" href="legacy.html#downloads" target="_blank" rel="noopener"></a>
+        <button type="button" id="payClaim"></button>
       </div>
     </div>
 
@@ -1541,11 +1607,19 @@
 </div>
 
 <script>
+/* ================= 后端接口（Google Sheet + Apps Script） =================
+   部署后把 Apps Script Web App 地址填到这里，例如
+   var API_URL = "https://script.google.com/macros/s/XXXX/exec";
+   接口（全部 GET）：?action=sendCode&email= / ?action=verify&email=&code=
+   / ?action=me&email= ，verify/me 返回 { ok:true, ent:{ vip, coins, expires } }，
+   失败 { ok:false, error:"not_found" | "bad_code" }。 */
+var API_URL = "https://script.google.com/macros/s/AKfycbyWj6ngazj1spVoKGI8P0fa_2BVPS6A1XCA0cGpKwKQt9gnIU8aG1SRVl0ETENQvBikKw/exec";
+
 /* ================= 数据：类型 → 合集（剧） → 集 =================
    全部为 @promptkami / @promptkamiAI / @TwistDramaAI 已上架的真实 Shorts（共 92 集），
    CATS 即完整目录（类型→剧→集，含频道/tag），可直接导出到 git catalog 文档管理，
    用 youtube-nocookie 嵌入播放。 */
-function ep(id, title, channel){ return { id:id, title:title, channel:channel || null, img:"https://i.ytimg.com/vi/" + id + "/oardefault.jpg" }; }
+function ep(id, title, channel){ return { id:id, title:title, channel:channel || null, img:"assets/yt-" + id + ".jpg" }; }
 
 var CATS = [
  { key:"couple", accent:"#E85D8F", dramas:[
@@ -2315,6 +2389,125 @@ es:{ payHookLock:"Sigue viendo", payHookWallet:"VIP: míralo todo", payHookPromp
 };
 Object.keys(PAY_I18N).forEach(function(k){ Object.assign(I18N[k], PAY_I18N[k]); });
 
+/* 邮箱登录 / 账号 / 扣币文案（五语） */
+var AUTH_I18N = {
+zh:{ loginBtn:"登录", loginSoonSub:"即将开通", loginTitle:"邮箱登录",
+  loginSub:"输入付款时用的邮箱，我们发 6 位验证码给你。登录后 VIP / 金币自动开通。",
+  emailPh:"付款邮箱", sendCode:"发送验证码", sending:"发送中…",
+  codeSub:"验证码已发到 {email}，请查收邮箱（含垃圾邮件）。", codePh:"6 位验证码",
+  verifyBtn:"登录并开通", verifying:"验证中…", resend:"重新发送", resendIn:"{s} 秒后可重发",
+  changeEmail:"换个邮箱",
+  loginSoon:"邮箱登录即将开通。先保留好付款邮箱，开通后在这里登录即可解锁 VIP / 金币。",
+  errEmail:"邮箱格式不对，再检查一下", errCode:"验证码是 6 位数字",
+  errNet:"网络不给力，稍后再试", errServer:"没成功，再试一次",
+  loginOkVip:"登录成功 · VIP 到 {date}", loginOkCoins:"登录成功 · 余额 {coins} 币", loginOk:"登录成功",
+  accountTitle:"我的账号", vipUntil:"VIP 有效期至 {date}", coinsBal:"金币余额 {coins} 币",
+  notVip:"还没开通 VIP", logout:"退出登录", loggedOut:"已退出登录",
+  refreshBtn:"刷新权益", refreshed:"权益已刷新",
+  payLogin:"已付款？用付款邮箱登录解锁",
+  coinUnlockBtn:"用 1 币解锁本集 · 余额 {coins} 币",
+  toastCoinUnlocked:"已解锁本集 · 余额 {coins} 币",
+  promptDlTitle:"提示词包 · VIP 专享", promptDlSub:"你是 VIP，全部提示词包都能下载。",
+  promptDlCta:"去下载提示词包", menuVip:"VIP 至 {date}", menuCoins:"{coins} 币",
+  vipClaim:"已付款？用付款邮箱登录解锁", claimVip:"已付款？用付款邮箱登录解锁",
+  payFineVip:"付款后用付款邮箱登录开通 · 随时取消", payFineCoin:"付款后用付款邮箱登录开通 · 币不过期",
+  rechargeNote:"提示词包不再单独出售：只有 VIP 能下载全部提示词包。付款在 Stripe 安全完成，付完用付款邮箱登录，本页自动开通 VIP / 金币，提示词包登录后即可下载。",
+  fine1:"<b>付费怎么接的：</b>三档都走原来的 Stripe Payment Links——1 币 $0.99（带本集 ID）、8 币 $4.99、VIP $8.99/月。点购买真实跳转 Stripe；付款后用付款邮箱登录，VIP / 金币自动开通，付费集用币解锁。提示词包不再单卖，VIP 登录后下载。" },
+en:{ loginBtn:"Log in", loginSoonSub:"Coming soon", loginTitle:"Log in with email",
+  loginSub:"Enter the email you paid with and we'll send a 6-digit code. VIP / coins activate right after login.",
+  emailPh:"Payment email", sendCode:"Send code", sending:"Sending…",
+  codeSub:"Code sent to {email} — check your inbox (and spam).", codePh:"6-digit code",
+  verifyBtn:"Log in & activate", verifying:"Verifying…", resend:"Resend code", resendIn:"Resend in {s}s",
+  changeEmail:"Use another email",
+  loginSoon:"Email login is coming soon. Keep your payment email handy — once it's live, log in here to unlock VIP / coins.",
+  errEmail:"That email doesn't look right", errCode:"The code is 6 digits",
+  errNet:"Network hiccup — try again in a moment", errServer:"That didn't work — try again",
+  loginOkVip:"Logged in · VIP until {date}", loginOkCoins:"Logged in · {coins} coins", loginOk:"Logged in",
+  accountTitle:"My account", vipUntil:"VIP until {date}", coinsBal:"Balance: {coins} coins",
+  notVip:"VIP not active yet", logout:"Log out", loggedOut:"Logged out",
+  refreshBtn:"Refresh access", refreshed:"Access refreshed",
+  payLogin:"Already paid? Log in with your payment email",
+  coinUnlockBtn:"Unlock with 1 coin · {coins} left",
+  toastCoinUnlocked:"Unlocked · {coins} coins left",
+  promptDlTitle:"Prompt packs · VIP only", promptDlSub:"You're VIP — every prompt pack is yours to download.",
+  promptDlCta:"Download prompt packs", menuVip:"VIP to {date}", menuCoins:"{coins} coins",
+  vipClaim:"Already paid? Log in with your payment email", claimVip:"Already paid? Log in with your payment email",
+  payFineVip:"Log in with your payment email to activate · Cancel anytime",
+  payFineCoin:"Log in with your payment email to activate · Coins never expire",
+  rechargeNote:"Prompt packs are no longer sold separately: only VIP members can download them all. Payment is completed securely on Stripe — afterwards log in with your payment email and VIP / coins activate here; prompt packs download right after login.",
+  fine1:"<b>How payment works:</b> all three plans use the existing Stripe Payment Links — 1 coin $0.99 (tagged with this episode's ID), 8 coins $4.99, VIP $8.99/mo. Buy buttons really open Stripe; after paying, log in with your payment email and VIP / coins activate automatically, paid episodes unlock with coins. Prompt packs are no longer sold separately — VIP downloads them after login." },
+ja:{ loginBtn:"ログイン", loginSoonSub:"近日公開", loginTitle:"メールでログイン",
+  loginSub:"支払いに使ったメールを入力すると6桁のコードを送ります。ログイン後、VIP／コインが自動で有効になります。",
+  emailPh:"支払い用メール", sendCode:"コードを送信", sending:"送信中…",
+  codeSub:"{email} にコードを送りました。受信箱（迷惑メールも）を確認してください。", codePh:"6桁のコード",
+  verifyBtn:"ログインして有効化", verifying:"確認中…", resend:"コードを再送", resendIn:"{s}秒後に再送可能",
+  changeEmail:"別のメールを使う",
+  loginSoon:"メールログインは近日公開です。支払い用メールを手元に用意してください。公開後、ここでログインすればVIP／コインが解放されます。",
+  errEmail:"メールアドレスの形式が正しくありません", errCode:"コードは6桁の数字です",
+  errNet:"通信エラーです。少し待って再試行してください", errServer:"失敗しました。もう一度お試しください",
+  loginOkVip:"ログイン成功 · VIPは{date}まで", loginOkCoins:"ログイン成功 · 残高{coins}コイン", loginOk:"ログイン成功",
+  accountTitle:"マイアカウント", vipUntil:"VIP有効期限 {date}", coinsBal:"コイン残高 {coins}コイン",
+  notVip:"VIPはまだ有効ではありません", logout:"ログアウト", loggedOut:"ログアウトしました",
+  refreshBtn:"特典を更新", refreshed:"特典を更新しました",
+  payLogin:"支払い済み？支払い用メールでログイン",
+  coinUnlockBtn:"1コインで解放 · 残高{coins}コイン",
+  toastCoinUnlocked:"解放しました · 残高{coins}コイン",
+  promptDlTitle:"プロンプトパック · VIP専用", promptDlSub:"VIPなので全パックをダウンロードできます。",
+  promptDlCta:"パックをダウンロード", menuVip:"VIP {date}まで", menuCoins:"{coins}コイン",
+  vipClaim:"支払い済み？支払い用メールでログイン", claimVip:"支払い済み？支払い用メールでログイン",
+  payFineVip:"支払い用メールでログインして有効化 · いつでも解約",
+  payFineCoin:"支払い用メールでログインして有効化 · コイン無期限",
+  rechargeNote:"プロンプトパックの単品販売は終了しました。全パックをダウンロードできるのはVIPだけです。支払いはStripeで安全に完了し、支払い用メールでログインすればVIP／コインがここで有効になり、パックもログイン後すぐダウンロードできます。",
+  fine1:"<b>支払いの仕組み：</b>3プランとも既存のStripe Payment Linksを使います——1コイン$0.99（この話のID付き）、8コイン$4.99、VIP月額$8.99。購入ボタンで本当にStripeへ移動し、支払い後に支払い用メールでログインすればVIP／コインが自動で有効になり、有料話はコインで解放できます。パックの単品販売は終了し、VIPがログイン後にダウンロードします。" },
+ko:{ loginBtn:"로그인", loginSoonSub:"곧 오픈", loginTitle:"이메일 로그인",
+  loginSub:"결제에 쓴 이메일을 입력하면 6자리 코드를 보내드립니다. 로그인하면 VIP/코인이 자동으로 활성화됩니다.",
+  emailPh:"결제 이메일", sendCode:"코드 보내기", sending:"보내는 중…",
+  codeSub:"{email}(으)로 코드를 보냈어요. 받은편지함(스팸함 포함)을 확인하세요.", codePh:"6자리 코드",
+  verifyBtn:"로그인하고 활성화", verifying:"확인 중…", resend:"코드 다시 보내기", resendIn:"{s}초 후 재전송",
+  changeEmail:"다른 이메일 사용",
+  loginSoon:"이메일 로그인이 곧 오픈합니다. 결제 이메일을 준비해 두세요. 오픈 후 여기서 로그인하면 VIP/코인이 해제됩니다.",
+  errEmail:"이메일 형식이 올바르지 않아요", errCode:"코드는 6자리 숫자예요",
+  errNet:"네트워크 문제예요. 잠시 후 다시 시도하세요", errServer:"실패했어요. 다시 시도하세요",
+  loginOkVip:"로그인 성공 · VIP {date}까지", loginOkCoins:"로그인 성공 · 잔액 {coins}코인", loginOk:"로그인 성공",
+  accountTitle:"내 계정", vipUntil:"VIP 유효기간 {date}까지", coinsBal:"코인 잔액 {coins}코인",
+  notVip:"아직 VIP가 아니에요", logout:"로그아웃", loggedOut:"로그아웃했어요",
+  refreshBtn:"혜택 새로고침", refreshed:"혜택을 새로고침했어요",
+  payLogin:"이미 결제하셨나요? 결제 이메일로 로그인",
+  coinUnlockBtn:"1코인으로 해제 · 잔액 {coins}코인",
+  toastCoinUnlocked:"해제했어요 · 잔액 {coins}코인",
+  promptDlTitle:"프롬프트 팩 · VIP 전용", promptDlSub:"VIP라서 전체 팩을 다운로드할 수 있어요.",
+  promptDlCta:"팩 다운로드하기", menuVip:"VIP {date}까지", menuCoins:"{coins}코인",
+  vipClaim:"이미 결제하셨나요? 결제 이메일로 로그인", claimVip:"이미 결제하셨나요? 결제 이메일로 로그인",
+  payFineVip:"결제 이메일로 로그인해 활성화 · 언제든 해지",
+  payFineCoin:"결제 이메일로 로그인해 활성화 · 코인 무기한",
+  rechargeNote:"프롬프트 팩은 더 이상 따로 팔지 않습니다. 전체 팩은 VIP만 다운로드할 수 있어요. 결제는 Stripe에서 안전하게 완료되며, 결제 이메일로 로그인하면 VIP/코인이 여기서 활성화되고 팩도 로그인 후 바로 다운로드할 수 있습니다.",
+  fine1:"<b>결제 방식:</b> 세 가지 모두 기존 Stripe Payment Links를 씁니다——1코인 $0.99(이 회차 ID 포함), 8코인 $4.99, VIP 월 $8.99. 구매 버튼은 실제로 Stripe로 이동하고, 결제 후 결제 이메일로 로그인하면 VIP/코인이 자동 활성화되며 유료 회차는 코인으로 해제합니다. 팩은 따로 팔지 않고 VIP가 로그인 후 다운로드합니다." },
+es:{ loginBtn:"Iniciar sesión", loginSoonSub:"Muy pronto", loginTitle:"Inicia sesión con tu correo",
+  loginSub:"Escribe el correo con el que pagaste y te enviamos un código de 6 dígitos. VIP / monedas se activan al iniciar sesión.",
+  emailPh:"Correo de pago", sendCode:"Enviar código", sending:"Enviando…",
+  codeSub:"Código enviado a {email}: revisa tu bandeja (y spam).", codePh:"Código de 6 dígitos",
+  verifyBtn:"Iniciar sesión y activar", verifying:"Verificando…", resend:"Reenviar código", resendIn:"Reenviar en {s}s",
+  changeEmail:"Usar otro correo",
+  loginSoon:"El inicio de sesión por correo llega muy pronto. Ten a mano tu correo de pago: cuando esté activo, inicia sesión aquí para desbloquear VIP / monedas.",
+  errEmail:"Ese correo no parece válido", errCode:"El código tiene 6 dígitos",
+  errNet:"Problema de red: inténtalo en un momento", errServer:"No funcionó: inténtalo de nuevo",
+  loginOkVip:"Sesión iniciada · VIP hasta {date}", loginOkCoins:"Sesión iniciada · {coins} monedas", loginOk:"Sesión iniciada",
+  accountTitle:"Mi cuenta", vipUntil:"VIP hasta {date}", coinsBal:"Saldo: {coins} monedas",
+  notVip:"VIP aún no activo", logout:"Cerrar sesión", loggedOut:"Sesión cerrada",
+  refreshBtn:"Actualizar acceso", refreshed:"Acceso actualizado",
+  payLogin:"¿Ya pagaste? Inicia sesión con tu correo de pago",
+  coinUnlockBtn:"Desbloquear con 1 moneda · quedan {coins}",
+  toastCoinUnlocked:"Desbloqueado · quedan {coins} monedas",
+  promptDlTitle:"Packs de prompts · Solo VIP", promptDlSub:"Eres VIP: puedes descargar todos los packs.",
+  promptDlCta:"Descargar los packs", menuVip:"VIP hasta {date}", menuCoins:"{coins} monedas",
+  vipClaim:"¿Ya pagaste? Inicia sesión con tu correo de pago", claimVip:"¿Ya pagaste? Inicia sesión con tu correo de pago",
+  payFineVip:"Inicia sesión con tu correo de pago para activar · Cancela cuando quieras",
+  payFineCoin:"Inicia sesión con tu correo de pago para activar · Sin caducidad",
+  rechargeNote:"Los packs ya no se venden por separado: solo VIP puede descargarlos todos. El pago se completa de forma segura en Stripe; después inicia sesión con tu correo de pago y VIP / monedas se activan aquí, y los packs se descargan tras iniciar sesión.",
+  fine1:"<b>Cómo funciona el pago:</b> los tres planes usan los Stripe Payment Links existentes: 1 moneda $0.99 (con el ID de este episodio), 8 monedas $4.99, VIP $8.99/mes. Los botones abren Stripe de verdad; tras pagar, inicia sesión con tu correo de pago y VIP / monedas se activan automáticamente, y los episodios de pago se desbloquean con monedas. Los packs ya no se venden por separado: VIP los descarga tras iniciar sesión." }
+};
+Object.keys(AUTH_I18N).forEach(function(k){ Object.assign(I18N[k], AUTH_I18N[k]); });
+
 
 function t(key, vars){
   var parts = key.split("."), v = I18N[L], vz = I18N.zh, i;
@@ -2338,6 +2531,155 @@ var STRIPE_SINGLE = "https://buy.stripe.com/00w8wO6gD929f4L4rUf7i00";
 var STRIPE_COINS8 = "https://buy.stripe.com/9B64gy48vbah5ub7E6f7i04?client_reference_id=coins-8";
 var STRIPE_VIP = "https://buy.stripe.com/3cI3cu48v7Y5aOv7E6f7i05";
 var CLAIM_URL = "legacy.html#downloads";
+
+/* ================= 邮箱登录 / 权益（后端 Google Sheet + Apps Script） =================
+   auth 存 localStorage：{ email, vip, coins, expires, serverCoins, unlocked[] }
+   coins 是本地余额（扣币解锁只扣本地并记录已解锁集 id）；
+   serverCoins 是后端报的累计币数，每次打开 me 刷新时按差额增减本地余额，
+   这样新买的币会到账、已扣的币不会被刷新「退回」。 */
+var AUTH_KEY = "promptkami-auth";
+var auth = null;
+/* 本地 auth 只作缓存、不可信：本次打开须经后端 verify/me 确认后
+   authConfirmed 才为 true，VIP/金币/已解锁集在此之前一律不生效
+   （防改 localStorage 伪造解锁；离线时 fail-closed 保持上锁）。 */
+var authConfirmed = false;
+function loadAuth(){
+  if (!API_URL) return; /* 后端未部署前不信任本地权益，防伪造 localStorage 解锁 */
+  try {
+    var v = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
+    if (v && v.email){
+      auth = { email:String(v.email), vip:!!v.vip,
+        token:(v.token ? String(v.token) : null),
+        coins:Math.max(0, parseInt(v.coins, 10) || 0),
+        expires:(v.expires == null ? null : v.expires),
+        serverCoins:(v.serverCoins == null ? null : Math.max(0, parseInt(v.serverCoins, 10) || 0)),
+        unlocked:Array.isArray(v.unlocked) ? v.unlocked : [] };
+    }
+  } catch(e){ auth = null; }
+}
+function saveAuth(){
+  try {
+    if (auth) localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
+    else localStorage.removeItem(AUTH_KEY);
+  } catch(e){}
+}
+loadAuth();
+function expiresMs(){
+  if (!auth || auth.expires == null || auth.expires === "") return null;
+  if (typeof auth.expires === "number")
+    return auth.expires < 1e12 ? auth.expires * 1000 : auth.expires;
+  var ms = Date.parse(auth.expires);
+  return isNaN(ms) ? null : ms;
+}
+function vipActive(){
+  if (!authConfirmed || !auth || !auth.vip) return false;
+  var ms = expiresMs();
+  return ms == null || ms > Date.now(); /* 到期日解析不了就信后端的 vip 标记 */
+}
+function fmtExpires(){
+  var ms = expiresMs();
+  if (ms == null) return auth && auth.expires ? String(auth.expires).slice(0, 10) : "";
+  var d = new Date(ms);
+  return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+}
+/* 全部 GET：Apps Script 302 跳转后带 CORS 头，简单请求无预检 */
+function apiGet(params){
+  var qs = Object.keys(params).map(function(k){
+    return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]);
+  }).join("&");
+  var url = API_URL + (API_URL.indexOf("?") >= 0 ? "&" : "?") + qs;
+  var opt = { method:"GET", cache:"no-store" };
+  var timer = null;
+  if (window.AbortController){
+    var ctl = new AbortController(); opt.signal = ctl.signal;
+    timer = setTimeout(function(){ ctl.abort(); }, 20000);
+  }
+  return fetch(url, opt).then(function(r){
+    if (timer) clearTimeout(timer);
+    return r.text();
+  }).then(function(txt){
+    var data = null;
+    try { data = JSON.parse(txt); } catch(e){}
+    if (!data || typeof data !== "object") throw new Error("bad-response");
+    if (data.ok === false || data.success === false || data.error){
+      var se = new Error(String(data.error || data.message || "server-error"));
+      se.server = true; /* 后端明确拒绝（区别于网络失败） */
+      throw se;
+    }
+    return data;
+  }, function(err){ if (timer) clearTimeout(timer); throw err; });
+}
+/* 后端字段容错：{vip,coins,expires} 嵌在 ent 里（也兼容 user/data/顶层），命名也可能略不同 */
+function normEntitlement(data){
+  var d = (data && (data.ent || data.user || data.data)) || data || {};
+  var vip = d.vip === true || d.vip === 1 || d.vip === "true" ||
+            d.isVip === true || d.is_vip === true;
+  var coins = parseInt(d.coins != null ? d.coins : d.balance, 10);
+  var expires = d.expires != null ? d.expires :
+    (d.expiresAt != null ? d.expiresAt :
+    (d.vipExpires != null ? d.vipExpires : (d.expire != null ? d.expire : null)));
+  var token = d.token || d.session || d.sessionToken || null;
+  return { vip:vip, coins:isNaN(coins) ? 0 : Math.max(0, coins),
+           expires:expires, token:token ? String(token) : null };
+}
+function applyEntitlement(ent, isRefresh){
+  if (!auth) return;
+  authConfirmed = true; /* 只在 verify/me 成功后调用 */
+  if (ent.token) auth.token = ent.token; /* 后端签发的会话 token，me 时带上校验 */
+  auth.vip = ent.vip;
+  auth.expires = ent.expires;
+  if (isRefresh && auth.serverCoins != null)
+    /* 本地余额封顶后端累计币数：改 localStorage 刷的假币确认后清掉 */
+    auth.coins = Math.min(ent.coins, Math.max(0, auth.coins + (ent.coins - auth.serverCoins)));
+  else auth.coins = ent.coins;
+  auth.serverCoins = ent.coins;
+  saveAuth();
+}
+/* 权益变化后与播放器/付费墙对齐：新解锁就开播，新上锁就暂停弹付费 */
+function entitlementChanged(wasLocked){
+  renderInfo($("curInfo"), S);
+  var nowLocked = isLocked(S);
+  if (nowLocked) payDismissedKey = null;
+  syncChrome();
+  if (wasLocked && !nowLocked){
+    if (payOpen) closePaywall();
+    loadCurrentVideo();
+  } else if (!wasLocked && nowLocked){
+    switchSeq++; ytCmd("pauseVideo"); paused = true; playing = false; hidePlayer();
+  }
+}
+/* 每次打开刷新权益（API 未部署或未登录时静默跳过） */
+function refreshEntitlement(manual){
+  if (!API_URL || !auth) return Promise.resolve(false);
+  var wasLocked = isLocked(S);
+  var params = { action:"me", email:auth.email };
+  if (auth.token) params.token = auth.token;
+  return apiGet(params).then(function(data){
+    applyEntitlement(normEntitlement(data), true);
+    entitlementChanged(wasLocked);
+    if (manual) toast(t("refreshed"));
+    return true;
+  }).catch(function(err){
+    if (err && err.server){ /* 后端不认这份权益（伪造/已撤销）：清掉本地登录态 */
+      auth = null; authConfirmed = false; saveAuth(); entitlementChanged(wasLocked);
+    }
+    return false;
+  });
+}
+function syncAuthUI(){
+  var lb = $("loginLb"), sub = $("loginSub");
+  if (!lb || !sub) return;
+  if (auth){
+    lb.textContent = auth.email;
+    sub.textContent = vipActive() ? t("menuVip", { date:fmtExpires() })
+                                  : t("menuCoins", { coins:auth.coins });
+    $("loginBtn").setAttribute("aria-label", t("accountTitle") + " · " + auth.email);
+  } else {
+    lb.textContent = t("loginBtn");
+    sub.textContent = API_URL ? "" : t("loginSoonSub");
+    $("loginBtn").setAttribute("aria-label", t("loginTitle"));
+  }
+}
 /* 旧站有提示词包的 YouTube ID：集 id 在此列表才显示「提示词」按钮 */
 var PROMPT_IDS = ["cXKobVRRooo","7ski--EgcpQ","GOLa-pjKeVs","2IBD9PGosSE","vkBnL3D2aok",
   "SyqAfVxSLf0","Rtzr99jZiwk","1A43EgUCIDs","zwxbhjrLsxM","vjdQfeA7m1k","hFpteRCdzKE",
@@ -2356,7 +2698,12 @@ function dramaOf(s){ return CATS[s.cat].dramas[s.drama]; }
 function epOf(s){ return dramaOf(s).eps[s.ep]; }
 function channelOf(s){ return epOf(s).channel || dramaOf(s).channel; }
 function epKey(s){ return dramaOf(s).g + "-" + s.ep; }
-function isLocked(s){ return s.ep >= FREE_EPS; }
+function isLocked(s){
+  if (s.ep < FREE_EPS) return false;
+  if (vipActive()) return false; /* VIP 全站解锁 */
+  if (authConfirmed && auth && auth.unlocked.indexOf(epOf(s).id) >= 0) return false; /* 扣币解锁过的集 */
+  return true;
+}
 function epStatus(s){
   if (s.ep < FREE_EPS) return "free";
   return isLocked(s) ? "locked" : "open";
@@ -2373,8 +2720,11 @@ function renderPoster(el, s){
 function renderInfo(el, s){
   /* 底部只留一行剧名小字 + 集数（+付费徽标）；tag/简介/集标题点剧名进详情看 */
   var d = dramaOf(s);
-  var priceBadge = epStatus(s) === "locked"
+  var _st = epStatus(s);
+  var priceBadge = _st === "locked"
     ? '<span class="price-badge"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5h-2.4V8a1.6 1.6 0 00-3.2 0v2.5z"/></svg>' + t("unlock1") + '</span>'
+    : _st === "open"
+    ? '<span class="price-badge free">' + esc(vipActive() ? t("memberFree") : t("unlocked")) + '</span>'
     : '';
   el.innerHTML =
     '<div class="block"><div class="title-row">' +
@@ -2424,13 +2774,20 @@ function syncChrome(){
   }).join("");
   var wb = $("walletBtn");
   wb.setAttribute("aria-label", t("walletAria"));
-  wb.innerHTML = '<span class="coin-disc sm inf">∞</span>' + t("walletBtnLb") + '<span class="plus">+</span>';
+  wb.innerHTML = vipActive()
+    ? '<span class="coin-disc sm inf">∞</span>' + t("memberActive")
+    : auth && auth.coins > 0
+    ? '<span class="coin-disc sm">' + auth.coins + '</span>' + t("walletBtnLb") + '<span class="plus">+</span>'
+    : '<span class="coin-disc sm inf">∞</span>' + t("walletBtnLb") + '<span class="plus">+</span>';
+  syncAuthUI();
   $("promptBtn").style.display = hasPrompt(S) ? "" : "none";
   var lockedNow = isLocked(S);
   $("phone").classList.toggle("locked", lockedNow);
   syncPaywall();
   var pw = $("panelWallet");
-  if (pw) pw.innerHTML = t("panelWalletBal", { free:FREE_EPS });
+  if (pw) pw.innerHTML = vipActive() ? t("panelWalletMember", { coins:auth.coins })
+    : auth ? t("walletBal", { coins:auth.coins }) + " · " + esc(auth.email)
+    : t("panelWalletBal", { free:FREE_EPS });
   $("epCount").textContent = (S.ep+1) + "/" + d.eps.length;
   $("likeBtn").classList.toggle("liked", !!liked[d.g]);
   $("muteDisc").innerHTML = soundOn ? ICON_SOUND : ICON_MUTE;
@@ -2445,7 +2802,9 @@ function syncChrome(){
   var stNow = epStatus(S);
   $("nowState").innerHTML = esc(catName(c)) + " · 《" + esc(seriesName(d)) + "》" +
     "<small>" + esc(t("epTitle", { n:S.ep+1, title:epOf(S).title })) +
-    "　·　" + (stNow === "free" ? t("free") : t("unlock1")) + (hasPrompt(S) ? "　·　" + t("promptBtn") : "") +
+    "　·　" + (stNow === "free" ? t("free") : stNow === "open"
+      ? (vipActive() ? t("memberFree") : t("unlocked")) : t("unlock1")) +
+    (hasPrompt(S) ? "　·　" + t("promptBtn") : "") +
     "　·　" + channelOf(S) + "</small>";
 }
 
@@ -3138,7 +3497,8 @@ function dramaSheet(){
   function stOf(i){ return epStatus({ cat:S.cat, drama:S.drama, ep:i }); }
   var grid = d.eps.map(function(_, i){
     var st = stOf(i);
-    var lb = i === S.ep ? t("watching") : st === "free" ? t("free") : t("coin1short");
+    var lb = i === S.ep ? t("watching") : st === "free" ? t("free")
+      : st === "open" ? t("unlocked") : t("coin1short");
     return '<button type="button" class="ep-cell' + (i === S.ep ? " on" : "") + '" data-jumpeep="' + i + '">' +
       '<span class="n">' + (i+1) + '</span><span class="t ' + st + '">' + lb + '</span></button>';
   }).join("");
@@ -3146,6 +3506,7 @@ function dramaSheet(){
     var st = stOf(i);
     var chip = i === S.ep ? '<span class="now">' + t("watching") + '</span>'
       : st === "free" ? '<span class="chip free">' + t("free") + '</span>'
+      : st === "open" ? '<span class="chip open">' + t("unlocked") + '</span>'
       : '<span class="chip lock">' + t("unlock1") + '</span>';
     return '<button type="button" class="ep-row' + (i === S.ep ? " on" : "") + '" data-jumpeep="' + i + '">' +
       '<span class="n">EP' + pad2(i+1) + '</span><span class="tt">' + esc(e.title) + '</span>' + chip + '</button>';
@@ -3208,9 +3569,15 @@ function renderPaywall(){
   $("payTitle").textContent = t(payCtx === "prompt" ? "payHookPrompt"
     : payCtx === "wallet" ? "payHookWallet" : "payHookLock");
   $("paySub").textContent = payCtx === "wallet"
-    ? t("paySubWallet", { free:FREE_EPS })
+    ? (vipActive() ? t("vipUntil", { date:fmtExpires() })
+      : auth ? t("coinsBal", { coins:auth.coins })
+      : t("paySubWallet", { free:FREE_EPS }))
     : t(payCtx === "prompt" ? "paySubPrompt" : "paySubLock",
         { series:seriesName(d), n:S.ep + 1 });
+  var cu = $("payCoinUnlock");
+  var canCoin = payCtx === "lock" && authConfirmed && auth && !vipActive() && auth.coins > 0 && isLocked(S);
+  cu.classList.toggle("show", !!canCoin);
+  if (canCoin) cu.textContent = t("coinUnlockBtn", { coins:auth.coins });
   $("paySticker").textContent = t("prodMtag");
   $("payVipName").textContent = t("prodMname");
   $("payBen1").textContent = t("payBen1");
@@ -3231,8 +3598,7 @@ function renderPaywall(){
   else if (payPlan === "coin8"){ cta.textContent = t("payCtaCoin8"); cta.href = STRIPE_COINS8; }
   else { cta.textContent = t("payCtaVip"); cta.href = STRIPE_VIP; }
   $("payFine").textContent = t(payPlan === "vip" ? "payFineVip" : "payFineCoin");
-  $("payClaim").textContent = t("vipClaim");
-  $("payClaim").href = CLAIM_URL;
+  $("payClaim").textContent = auth ? t("accountTitle") + " · " + auth.email : t("payLogin");
   $("payClose").setAttribute("aria-label", t("payClose"));
   $("payClose").title = t("payClose");
 }
@@ -3271,7 +3637,28 @@ function syncPaywall(){
   else if (payOpen) renderPaywall();
 }
 function rechargeSheet(){ dismissOnboard(); openPaywall("wallet"); }
-function promptSheet(){ dismissOnboard(); openPaywall("prompt"); }
+function promptSheet(){
+  dismissOnboard();
+  if (!vipActive()){ openPaywall("prompt"); return; }
+  openSheet(
+    '<div class="sheet-title">' + t("promptDlTitle") + '</div>' +
+    '<p class="sheet-sub">' + t("promptDlSub") + '</p>' +
+    '<div class="acct-btns"><a class="login-cta" href="' + CLAIM_URL +
+      '" target="_blank" rel="noopener">' + t("promptDlCta") + '</a></div>'
+  );
+}
+/* 扣 1 币解锁本集（本地扣 + 记录集 id，重看不再扣） */
+function coinUnlockCurrent(){
+  if (!authConfirmed || !auth || vipActive() || auth.coins < 1 || !isLocked(S)) return;
+  var wasLocked = isLocked(S);
+  auth.coins -= 1;
+  if (auth.unlocked.indexOf(epOf(S).id) < 0) auth.unlocked.push(epOf(S).id);
+  saveAuth();
+  toast(t("toastCoinUnlocked", { coins:auth.coins }));
+  entitlementChanged(wasLocked); /* 关抽屉 + 立即开播 */
+}
+$("payCoinUnlock").addEventListener("click", coinUnlockCurrent);
+$("payClaim").addEventListener("click", function(){ loginSheet(payCtx); });
 $("payClose").addEventListener("click", closePaywall);
 $("payBackdrop").addEventListener("click", closePaywall);
 $("payDrawer").addEventListener("click", function(e){
@@ -3311,6 +3698,175 @@ $("payDrawer").addEventListener("click", function(e){
   if (payDragMoved){ payDragMoved = false; e.preventDefault(); e.stopPropagation(); }
 }, true);
 
+/* ================= 邮箱登录弹层：付款邮箱 → 6 位验证码 → 开通权益 =================
+   API_URL 未部署时只显示「即将开通」，不发请求、不报错。 */
+var loginState = { email:"", step:"email", busy:false, resendAt:0, timer:null, fromCtx:null };
+function loginSheet(fromCtx){
+  dismissOnboard();
+  loginState.fromCtx = fromCtx || null;
+  if (auth){ accountSheet(); return; }
+  loginState.step = "email"; loginState.busy = false;
+  renderLoginSheet();
+}
+function loginErr(msg){
+  var el = $("loginErr");
+  if (!el) return;
+  el.textContent = msg || "";
+  el.classList.toggle("show", !!msg);
+}
+function renderLoginSheet(){
+  clearInterval(loginState.timer);
+  if (!API_URL){
+    openSheet(
+      '<div class="sheet-title">' + t("loginTitle") + '</div>' +
+      '<p class="sheet-sub">' + t("loginSub") + '</p>' +
+      '<div class="sheet-note">' + t("loginSoon") + '</div>'
+    );
+    return;
+  }
+  if (loginState.step === "email"){
+    openSheet(
+      '<div class="sheet-title">' + t("loginTitle") + '</div>' +
+      '<p class="sheet-sub">' + t("loginSub") + '</p>' +
+      '<form class="login-form" id="loginForm" novalidate>' +
+        '<input class="login-input" id="loginEmail" type="email" inputmode="email" ' +
+          'autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="' +
+          esc(t("emailPh")) + '" value="' + esc(loginState.email) + '">' +
+        '<div class="login-err" id="loginErr" role="alert"></div>' +
+        '<button class="login-cta" id="loginSend" type="submit">' + t("sendCode") + '</button>' +
+      '</form>'
+    );
+    $("loginForm").addEventListener("submit", function(e){
+      e.preventDefault(); sendLoginCode();
+    });
+    setTimeout(function(){ var i = $("loginEmail"); if (i) i.focus({ preventScroll:true }); }, 350);
+  } else {
+    openSheet(
+      '<div class="sheet-title">' + t("loginTitle") + '</div>' +
+      '<p class="sheet-sub">' + t("codeSub", { email:esc(loginState.email) }) + '</p>' +
+      '<form class="login-form" id="loginForm" novalidate>' +
+        '<input class="login-input code" id="loginCode" type="text" inputmode="numeric" ' +
+          'autocomplete="one-time-code" maxlength="6" placeholder="' + esc(t("codePh")) + '">' +
+        '<div class="login-err" id="loginErr" role="alert"></div>' +
+        '<button class="login-cta" id="loginVerify" type="submit">' + t("verifyBtn") + '</button>' +
+        '<div class="login-alt">' +
+          '<button type="button" id="loginChange">' + t("changeEmail") + '</button>' +
+          '<button type="button" id="loginResend">' + t("resend") + '</button>' +
+        '</div>' +
+      '</form>'
+    );
+    $("loginForm").addEventListener("submit", function(e){
+      e.preventDefault(); verifyLoginCode();
+    });
+    $("loginCode").addEventListener("input", function(){
+      this.value = this.value.replace(/\D/g, "").slice(0, 6);
+      if (this.value.length === 6) verifyLoginCode(); /* 输满 6 位自动验证 */
+    });
+    $("loginChange").addEventListener("click", function(){
+      loginState.step = "email"; renderLoginSheet();
+    });
+    $("loginResend").addEventListener("click", function(){ sendLoginCode(true); });
+    tickResend();
+    setTimeout(function(){ var i = $("loginCode"); if (i) i.focus({ preventScroll:true }); }, 350);
+  }
+}
+function tickResend(){
+  clearInterval(loginState.timer);
+  function upd(){
+    var b = $("loginResend");
+    if (!b){ clearInterval(loginState.timer); return; }
+    var left = Math.ceil((loginState.resendAt - Date.now()) / 1000);
+    if (left > 0){ b.disabled = true; b.textContent = t("resendIn", { s:left }); }
+    else { b.disabled = false; b.textContent = t("resend"); clearInterval(loginState.timer); }
+  }
+  upd();
+  loginState.timer = setInterval(upd, 500);
+}
+function setLoginBusy(busy, btnId, busyKey, idleKey){
+  loginState.busy = busy;
+  var b = $(btnId);
+  if (b){ b.disabled = busy; b.textContent = t(busy ? busyKey : idleKey); }
+}
+function sendLoginCode(isResend){
+  if (loginState.busy || !API_URL) return;
+  var email = loginState.email;
+  if (!isResend){
+    email = ($("loginEmail").value || "").trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ loginErr(t("errEmail")); return; }
+    loginState.email = email;
+  }
+  loginErr("");
+  setLoginBusy(true, "loginSend", "sending", "sendCode");
+  apiGet({ action:"sendCode", email:email }).then(function(){
+    loginState.busy = false;
+    loginState.resendAt = Date.now() + 60000;
+    loginState.step = "code";
+    renderLoginSheet();
+  }).catch(function(err){
+    setLoginBusy(false, "loginSend", "sending", "sendCode");
+    loginErr(err && err.message && err.message !== "bad-response" &&
+      !/abort|fetch|network/i.test(err.message) ? err.message : t("errNet"));
+    if (isResend) tickResend();
+  });
+}
+function verifyLoginCode(){
+  if (loginState.busy || !API_URL) return;
+  var code = ($("loginCode").value || "").replace(/\D/g, "");
+  if (code.length !== 6){ loginErr(t("errCode")); return; }
+  loginErr("");
+  setLoginBusy(true, "loginVerify", "verifying", "verifyBtn");
+  var wasLocked = isLocked(S), ctx = loginState.fromCtx;
+  apiGet({ action:"verify", email:loginState.email, code:code }).then(function(data){
+    loginState.busy = false;
+    auth = { email:loginState.email, vip:false, coins:0, expires:null,
+             token:null, serverCoins:null, unlocked:[] };
+    applyEntitlement(normEntitlement(data), false);
+    closeSheet();
+    toast(vipActive() ? t("loginOkVip", { date:fmtExpires() })
+      : auth.coins > 0 ? t("loginOkCoins", { coins:auth.coins }) : t("loginOk"));
+    entitlementChanged(wasLocked);
+    if (isLocked(S)) openPaywall("lock"); /* 只有金币：回抽屉扣币解锁 */
+    else if (ctx === "prompt" && vipActive()) promptSheet();
+  }).catch(function(err){
+    setLoginBusy(false, "loginVerify", "verifying", "verifyBtn");
+    loginErr(err && err.message && err.message !== "bad-response" &&
+      !/abort|fetch|network/i.test(err.message) ? err.message : t("errNet"));
+  });
+}
+/* 已登录：账号弹层（邮箱 + VIP 到期/金币 + 刷新 + 退出） */
+function accountSheet(){
+  if (!auth) { loginSheet(); return; }
+  openSheet(
+    '<div class="sheet-title">' + t("accountTitle") + '</div>' +
+    '<div class="acct-mail">' + esc(auth.email) + '</div>' +
+    '<div class="acct-lines">' +
+      '<div class="acct-line"><span class="coin-disc sm inf">∞</span>' +
+        (vipActive() ? t("vipUntil", { date:fmtExpires() }) : t("notVip")) + '</div>' +
+      '<div class="acct-line"><span class="coin-disc sm">' + auth.coins + '</span>' +
+        t("coinsBal", { coins:auth.coins }) + '</div>' +
+    '</div>' +
+    '<div class="acct-btns">' +
+      (vipActive() ? '<a class="login-cta" href="' + CLAIM_URL +
+        '" target="_blank" rel="noopener">' + t("promptDlCta") + '</a>' : '') +
+      (API_URL ? '<button type="button" class="acct-btn" id="acctRefresh">' +
+        t("refreshBtn") + '</button>' : '') +
+      '<button type="button" class="acct-btn plain" id="acctLogout">' + t("logout") + '</button>' +
+    '</div>'
+  );
+  var rb = $("acctRefresh");
+  if (rb) rb.addEventListener("click", function(){
+    rb.disabled = true;
+    refreshEntitlement(true).then(function(){ if (auth) accountSheet(); });
+  });
+  $("acctLogout").addEventListener("click", function(){
+    var wasLocked = isLocked(S);
+    auth = null; authConfirmed = false; saveAuth();
+    closeSheet();
+    toast(t("loggedOut"));
+    entitlementChanged(wasLocked);
+  });
+}
+
 /* ================= 点击分发 ================= */
 document.addEventListener("click", function(e){
   var el;
@@ -3320,7 +3876,7 @@ document.addEventListener("click", function(e){
     else { storeLang(pick); applyLang(pick); }
     return;
   }
-  if (e.target.closest("[data-claim]")){ window.open(CLAIM_URL, "_blank", "noopener"); return; }
+  if (e.target.closest("[data-claim]")){ loginSheet("wallet"); return; }
   if (e.target.closest("[data-open-recharge]")){ rechargeSheet(); return; }
   if ((el = e.target.closest("[data-tagcat]"))){ catSheet(el.getAttribute("data-tagcat")); return; }
   if ((el = e.target.closest("[data-tag]"))){ tagSheet(el.getAttribute("data-tag")); return; }
@@ -3357,6 +3913,7 @@ document.addEventListener("click", function(e){
     return;
   }
 });
+$("loginBtn").addEventListener("click", function(){ loginSheet(); });
 $("libBtn").addEventListener("click", librarySheet);
 $("langBtn").addEventListener("click", langSheet);
 $("walletBtn").addEventListener("click", rechargeSheet);
@@ -3515,6 +4072,7 @@ langAuto = !initialLang;
 applyLang(initialLang || detectLang());
 setAppH();
 mountPlayer(epOf(S).id); /* 静音自动播，先把播放器挂上 */
+refreshEntitlement(); /* 已登录则向后端刷新 VIP/金币（API 未部署时跳过） */
 setTimeout(tickViewers, 2800);
 CATS[S.cat].dramas.forEach(function(d){ var i = new Image(); i.src = d.img; });
 </script>
