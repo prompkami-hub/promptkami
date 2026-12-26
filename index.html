@@ -1634,7 +1634,7 @@
 var API_URL = "https://script.google.com/macros/s/AKfycbyWj6ngazj1spVoKGI8P0fa_2BVPS6A1XCA0cGpKwKQt9gnIU8aG1SRVl0ETENQvBikKw/exec";
 
 /* ================= 数据：类型 → 合集（剧） → 集 =================
-   全部为 @promptkami / @promptkamiAI / @TwistDramaAI 已上架的真实 Shorts（共 162 集），
+   全部为 @promptkami / @promptkamiAI / @TwistDramaAI / @DuanJuShiJie 已上架的真实 Shorts（共 172 集），
    CATS 即完整目录（类型→剧→集，含频道/tag），可直接导出到 git catalog 文档管理，
    用 youtube-nocookie 嵌入播放。 */
 function ep(id, title, channel){ return { id:id, title:title, channel:channel || null, img:"https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" }; }
@@ -1651,7 +1651,17 @@ var CATS = [
     ep("66iJsW3BLt0", "MBTI Love House Ep.1 Part 1 | 8 Exes Move In — He Sat Right Next to Her"),
     ep("v-D0w1KqFKg", "MBTI Love House Ep.1 Part 2 | Her Entrance Froze the Whole House"),
     ep("xDgfSqYgUNg", "MBTI Love House Ep.1 Part 3 | He Took the Knife From Her Ex"),
-    ep("rQdsYC1vwIE", "MBTI Love House Ep.1 Part 4 | \"I Don't Eat Cilantro\" — Then the Texts Dropped")
+    ep("rQdsYC1vwIE", "MBTI Love House Ep.1 Part 4 | \"I Don't Eat Cilantro\" — Then the Texts Dropped"),
+    ep("q7zLgvU6eLM", "MBTI Love House Ep.2 Part 1 | First Night With Their Exes — Who Texts Who?", "@DuanJuShiJie"),
+    ep("8yXZyNwDwjM", "MBTI Love House Ep.2 Part 2 | She Got 2 Texts — And Her Ex Chose Her", "@DuanJuShiJie"),
+    ep("gWONrTXcCrE", "MBTI Love House Ep.2 Part 3 | Zero Texts for Her — Then the Date Task Dropped", "@DuanJuShiJie"),
+    ep("y6aZF5JFbKU", "MBTI Love House Ep.2 Part 4 | Chatting With Her Crush's Ex — 'We've Been Everywhere'", "@DuanJuShiJie"),
+    ep("YVYR0jfK65w", "MBTI Love House Ep.3 Part 1 | He Locked In Their Next Date Before This One Ended", "@DuanJuShiJie"),
+    ep("hfUBRV_diAI", "MBTI Love House Ep.3 Part 2 | Sunrise or Sunset? Her Question Was a Trap", "@DuanJuShiJie"),
+    ep("gg525CESy-o", "MBTI Love House Ep.3 Part 3 | They Bottled Their Chemistry as Perfume", "@DuanJuShiJie"),
+    ep("-WZ8fpi0LBc", "MBTI Love House Ep.3 Part 4 | She Picked the Quiet One — He Noticed Everything", "@DuanJuShiJie"),
+    ep("pVb07EA6oY4", "MBTI Love House Ep.3 Part 5 | No Date? They Rode Off Into the Sunset", "@DuanJuShiJie"),
+    ep("SeMNR8Eu_fE", "MBTI Love House Ep.3 Part 6 | A New Girl Arrives — and the Exes Send \"Gifts\"", "@DuanJuShiJie")
   ]},
   { key:"manyBoyfriends", channel:"@TwistDramaAI", tags:["romance", "exes", "mafia", "comedy", "twist"], eps:[
     ep("T4xbq45qY0E", "One Girl, Too Many Boyfriends Ep.2 | Her Second Boyfriend Is Her Boss"),
@@ -1993,7 +2003,7 @@ zh: {
   t8d:"约 $0.62 / 集，比单买省 37%，够追完一整部", tmd:"无限看 + 全部提示词包，随时取消",
   openRecharge:"打开充值 / VIP 面板", claimVip:"已是 VIP？用付款邮箱领取",
   fine1:"<b>付费怎么接的：</b>三档都走原来的 Stripe Payment Links——1 币 $0.99（带本集 ID）、8 币 $4.99、VIP $8.99/月。点购买真实跳转 Stripe，本页不模拟到账；付款后用付款邮箱绑定 / 恢复权益。提示词包不再单卖，VIP 专享，在领取页下载。",
-  fine2:"<b>内容和语言：</b>162 集全部是 @promptkami、@promptkamiAI 与 @TwistDramaAI 已上架的真实 YouTube Shorts，嵌 youtube-nocookie 播放，网站不存视频。带提示词包的剧右侧有「提示词」按钮。网站界面提供中文 / English / 日本語 / 한국어 / Español（墨西哥）五种语言：首次打开按系统/浏览器语言自动识别，手动切换后记住选择，之后优先用手动选择。",
+  fine2:"<b>内容和语言：</b>172 集全部是 @promptkami、@promptkamiAI 与 @TwistDramaAI / @DuanJuShiJie 已上架的真实 YouTube Shorts，嵌 youtube-nocookie 播放，网站不存视频。带提示词包的剧右侧有「提示词」按钮。网站界面提供中文 / English / 日本語 / 한국어 / Español（墨西哥）五种语言：首次打开按系统/浏览器语言自动识别，手动切换后记住选择，之后优先用手动选择。",
   cats:{ couple:"爱情婚姻", revenge:"复仇逆袭", fantasy:"奇幻冒险", comedy:"搞笑日常", youth:"青春反转" },
   catsShort:{ couple:"爱情", revenge:"复仇", fantasy:"奇幻", comedy:"搞笑", youth:"青春" },
   series:{ ancientRomance:"古风恋爱局", ancientRomanceAI:"古风恋爱局·AI", modernRomance:"现代恋爱心机", wuxiaWorld:"武侠奇幻世界", wuxiaAI:"武侠江湖·AI", styleLab:"画风实验室", coupleDaily:"情侣日常大作战", campusDays:"校园青春日记", promptLab:"提示词实验室", coupleA:"夫妻日常大作战", coupleB:"恋爱心机局", fantasyA:"奇幻奇遇记",
@@ -2046,7 +2056,7 @@ en: {
   tagDesc:"<b>{n} dramas</b> tagged #{tag}, across genres — tap to jump.",
   tagPick:"Tap a drama to start",
   libTitle:"Library", libSub:"By genre. Pick one, then <b>swipe up/down</b> within its genre and <b>left/right</b> through episodes.",
-  libNote:"All 162 episodes are real Shorts already published on the three YouTube channels (@promptkami / @promptkamiAI / @TwistDramaAI), embedded for playback — this site stores no video. Episodes with a prompt pack show a Prompt button on the right; prompt packs are no longer sold separately — VIP only. The interface language is detected from your system on first visit; switch it anytime at the top right.",
+  libNote:"All 172 episodes are real Shorts already published on the four YouTube channels (@promptkami / @promptkamiAI / @TwistDramaAI / @DuanJuShiJie), embedded for playback — this site stores no video. Episodes with a prompt pack show a Prompt button on the right; prompt packs are no longer sold separately — VIP only. The interface language is detected from your system on first visit; switch it anytime at the top right.",
   rechargeTitle:"Top up / Go VIP",
   rechargeSub:"Every drama's <b>first {free} episodes are free</b>. Then $0.99 per episode, 8 coins for $4.99, or VIP at $8.99/mo for unlimited viewing + every prompt pack. Buy buttons open Stripe checkout; afterwards bind / restore access with your payment email.",
   walletMember:"Monthly unlimited active", walletMemberSub:"Every drama free — no more coins needed",
@@ -2088,7 +2098,7 @@ en: {
   t8d:"About $0.62 / episode, 37% less than singles — a full drama's worth", tmd:"Unlimited + every prompt pack, cancel anytime",
   openRecharge:"Open top-up / VIP panel", claimVip:"Already VIP? Claim with payment email",
   fine1:"<b>How payment works:</b> all three plans use the existing Stripe Payment Links — 1 coin $0.99 (tagged with this episode's ID), 8 coins $4.99, VIP $8.99/mo. Buy buttons really open Stripe; this page never fakes a credit. After paying, bind / restore access with your payment email. Prompt packs are no longer sold separately — VIP only, downloaded from the claim page.",
-  fine2:"<b>Content and language:</b> all 162 episodes are real YouTube Shorts from @promptkami, @promptkamiAI and @TwistDramaAI, embedded via youtube-nocookie; the site stores no video. Episodes with a prompt pack show a Prompt button on the right. The site interface comes in 中文 / English / 日本語 / 한국어 / Español (México): auto-detected from your system/browser language on first visit, and a manual choice is remembered and takes priority after that.",
+  fine2:"<b>Content and language:</b> all 172 episodes are real YouTube Shorts from @promptkami, @promptkamiAI, @TwistDramaAI and @DuanJuShiJie, embedded via youtube-nocookie; the site stores no video. Episodes with a prompt pack show a Prompt button on the right. The site interface comes in 中文 / English / 日本語 / 한국어 / Español (México): auto-detected from your system/browser language on first visit, and a manual choice is remembered and takes priority after that.",
   cats:{ couple:"Love & Marriage", revenge:"Revenge & Comeback", fantasy:"Fantasy", comedy:"Comedy & Daily Life", youth:"Youth & Twists" },
   catsShort:{ couple:"Love", revenge:"Revenge", fantasy:"Fantasy", comedy:"Comedy", youth:"Youth" },
   series:{ ancientRomance:"Ancient Romance Twists", ancientRomanceAI:"Ancient Romance Twists AI", modernRomance:"Modern Romance Games", wuxiaWorld:"Wuxia Fantasy Worlds", wuxiaAI:"Wuxia AI", styleLab:"Style Lab", coupleDaily:"Couple Daily Battles", campusDays:"Campus Days", promptLab:"Prompt Lab", coupleA:"Couple Life, Daily Battles", coupleB:"Love Games", fantasyA:"Fantasy Encounters",
@@ -2183,7 +2193,7 @@ ja: {
   t8d:"約$0.62 / 話、単品より37%お得。1作品分", tmd:"見放題＋全プロンプトパック、いつでも解約",
   openRecharge:"チャージ / VIPパネルを開く", claimVip:"VIPの方は支払い用メールで受取",
   fine1:"<b>決済の仕組み：</b>3プランとも既存のStripe Payment Linksを使います——1コイン$0.99（この話のID付き）、8コイン$4.99、VIP月額$8.99。購入ボタンで実際にStripeへ移動し、このページで付与を装うことはありません。支払い後は支払い用メールで特典を連携／復元。プロンプトパックは単品販売終了、VIP限定で受取ページからダウンロードできます。",
-  fine2:"<b>コンテンツと言語：</b>全162話は @promptkami、@promptkamiAI、@TwistDramaAI の実在YouTube Shortsを youtube-nocookie で埋め込み再生。サイトは動画を保持しません。プロンプトパック付きの話には右側に「プロンプト」ボタンが出ます。サイトの表示言語は中文 / English / 日本語 / 한국어 / Español（メキシコ）の5言語：初回はシステム／ブラウザの言語から自動判定し、手動で切り替えると選択が記憶されて優先されます。",
+  fine2:"<b>コンテンツと言語：</b>全172話は @promptkami、@promptkamiAI、@TwistDramaAI、@DuanJuShiJie の実在YouTube Shortsを youtube-nocookie で埋め込み再生。サイトは動画を保持しません。プロンプトパック付きの話には右側に「プロンプト」ボタンが出ます。サイトの表示言語は中文 / English / 日本語 / 한국어 / Español（メキシコ）の5言語：初回はシステム／ブラウザの言語から自動判定し、手動で切り替えると選択が記憶されて優先されます。",
   cats:{ couple:"恋愛と結婚", revenge:"復讐と逆転", fantasy:"ファンタジー", comedy:"コメディ日常", youth:"青春と逆転" },
   catsShort:{ couple:"恋愛", revenge:"復讐", fantasy:"幻想", comedy:"笑い", youth:"青春" },
   series:{ ancientRomance:"時代劇ロマンス", ancientRomanceAI:"時代劇ロマンスAI", modernRomance:"現代ロマンス", wuxiaWorld:"武侠ファンタジー", wuxiaAI:"武侠AI", styleLab:"画風ラボ", coupleDaily:"カップル日常", campusDays:"キャンパス青春", promptLab:"プロンプトラボ", coupleA:"夫婦の日常バトル", coupleB:"恋の駆け引き", fantasyA:"ふしぎな冒険",
@@ -2278,7 +2288,7 @@ ko: {
   t8d:"약 $0.62 / 화, 낱개보다 37% 저렴. 한 작품 분량", tmd:"무제한 + 전체 프롬프트 팩, 언제든 해지",
   openRecharge:"충전 / VIP 패널 열기", claimVip:"VIP이신가요? 결제 이메일로 수령",
   fine1:"<b>결제 방식:</b> 세 가지 모두 기존 Stripe Payment Links를 씁니다——1코인 $0.99(이 회차 ID 포함), 8코인 $4.99, VIP 월 $8.99. 구매 버튼은 실제로 Stripe로 이동하며, 이 페이지에서 지급을 흉내 내지 않습니다. 결제 후 결제 이메일로 혜택을 연결/복원하세요. 프롬프트 팩은 단품 판매 종료, VIP 전용으로 수령 페이지에서 다운로드합니다.",
-  fine2:"<b>콘텐츠와 언어:</b> 전 92화는 @promptkami, @promptkamiAI, @TwistDramaAI의 실제 YouTube Shorts를 youtube-nocookie로 임베드 재생합니다. 사이트는 영상을 저장하지 않습니다. 프롬프트 팩이 있는 회차는 오른쪽에 「프롬프트」 버튼이 나타납니다. 사이트 인터페이스는 中文 / English / 日本語 / 한국어 / Español(멕시코) 5개 언어: 첫 방문 시 시스템/브라우저 언어에서 자동 감지하고, 수동 선택은 기억되어 이후 우선 적용됩니다.",
+  fine2:"<b>콘텐츠와 언어:</b> 전 172화는 @promptkami, @promptkamiAI, @TwistDramaAI, @DuanJuShiJie의 실제 YouTube Shorts를 youtube-nocookie로 임베드 재생합니다. 사이트는 영상을 저장하지 않습니다. 프롬프트 팩이 있는 회차는 오른쪽에 「프롬프트」 버튼이 나타납니다. 사이트 인터페이스는 中文 / English / 日本語 / 한국어 / Español(멕시코) 5개 언어: 첫 방문 시 시스템/브라우저 언어에서 자동 감지하고, 수동 선택은 기억되어 이후 우선 적용됩니다.",
   cats:{ couple:"사랑과 결혼", revenge:"복수와 역전", fantasy:"판타지", comedy:"코미디 일상", youth:"청춘과 반전" },
   catsShort:{ couple:"사랑", revenge:"복수", fantasy:"판타지", comedy:"코미디", youth:"청춘" },
   series:{ ancientRomance:"고풍 로맨스", ancientRomanceAI:"고풍 로맨스 AI", modernRomance:"현대 로맨스", wuxiaWorld:"무협 판타지", wuxiaAI:"무협 AI", styleLab:"화풍 연구소", coupleDaily:"커플 일상", campusDays:"캠퍼스 청춘", promptLab:"프롬프트 랩", coupleA:"부부의 일상 대작전", coupleB:"연애 심리전", fantasyA:"판타지 모험",
@@ -2373,7 +2383,7 @@ es: {
   t8d:"Unos $0.62 / episodio, 37% menos que suelto — un drama completo", tmd:"Ilimitado + todos los packs, cancela cuando quieras",
   openRecharge:"Abrir panel de recarga / VIP", claimVip:"¿Ya eres VIP? Reclama con tu correo de pago",
   fine1:"<b>Cómo funciona el pago:</b> los tres planes usan los Stripe Payment Links existentes — 1 moneda $0.99 (con el ID de este episodio), 8 monedas $4.99, VIP $8.99/mes. Los botones abren Stripe de verdad; esta página nunca finge un abono. Después de pagar, vincula / recupera tu acceso con tu correo de pago. Los packs de prompts ya no se venden por separado: solo VIP, desde la página de reclamo.",
-  fine2:"<b>Contenido e idioma:</b> los 162 episodios son Shorts reales de YouTube de @promptkami, @promptkamiAI y @TwistDramaAI, incrustados vía youtube-nocookie; el sitio no guarda video. Los episodios con pack de prompts muestran un botón Prompt a la derecha. La interfaz del sitio está en 中文 / English / 日本語 / 한국어 / Español (México): se detecta del idioma de tu sistema/navegador en la primera visita y una elección manual se recuerda y tiene prioridad después.",
+  fine2:"<b>Contenido e idioma:</b> los 172 episodios son Shorts reales de YouTube de @promptkami, @promptkamiAI, @TwistDramaAI y @DuanJuShiJie, incrustados vía youtube-nocookie; el sitio no guarda video. Los episodios con pack de prompts muestran un botón Prompt a la derecha. La interfaz del sitio está en 中文 / English / 日本語 / 한국어 / Español (México): se detecta del idioma de tu sistema/navegador en la primera visita y una elección manual se recuerda y tiene prioridad después.",
   cats:{ couple:"Amor y matrimonio", revenge:"Venganza y revancha", fantasy:"Fantasía", comedy:"Comedia diaria", youth:"Juventud y giros" },
   catsShort:{ couple:"Amor", revenge:"Venganza", fantasy:"Fantasía", comedy:"Comedia", youth:"Juventud" },
   series:{ ancientRomance:"Romance de época", ancientRomanceAI:"Romance de época AI", modernRomance:"Romance moderno", wuxiaWorld:"Mundos wuxia", wuxiaAI:"Wuxia IA", styleLab:"Laboratorio de estilo", coupleDaily:"Batallas de pareja", campusDays:"Días de campus", promptLab:"Laboratorio de prompts", coupleA:"Vida en pareja", coupleB:"Juegos de amor", fantasyA:"Aventuras fantásticas",
