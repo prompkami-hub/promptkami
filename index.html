@@ -1624,7 +1624,24 @@
   </aside>
 </div>
 
+<script defer src="bb-metrics.js"></script>
 <script>
+/* Optional telemetry stays independent of the player and sign-in. */
+var bbQueue = [];
+function bbMetric(type, video, value, duration){
+  try {
+    if (window.bbReport) window.bbReport(type, video, value, duration);
+    else if (bbQueue.length < 24) bbQueue.push([type, video, value, duration]);
+  } catch (ignore) {}
+}
+function bbPlayerState(e){
+  if (!curVid) return;
+  try {
+    var data = e.target.getVideoData && e.target.getVideoData();
+    if (data && data.video_id && data.video_id !== curVid) return;
+    bbMetric("state", curVid, e.data, ytDur || (e.data === 0 && e.target.getDuration()));
+  } catch (ignore) {}
+}
 /* ================= 后端接口（Google Sheet + Apps Script） =================
    部署后把 Apps Script Web App 地址填到这里，例如
    var API_URL = "https://script.google.com/macros/s/XXXX/exec";
@@ -3158,6 +3175,7 @@ function onPlayerPlaying(){
 }
 function onPlayerEnded(){ playing = false; autoAdvance(); }
 function switchVideo(id){
+  bbMetric("load", id);
   /* 同一播放器内切集：先露出播放器（可见才准自动播），loadVideoById 本身
      带自动播，再同步补 playVideo。调用方保证在手势内同步调用。 */
   curVid = id; pendingVid = id;
@@ -3204,6 +3222,7 @@ function createApiPlayer(id){
         if (soundOn && audioAuthorized) setTimeout(tryUnmute, 400);
       },
       onStateChange: function(e){
+        bbPlayerState(e);
         if (e.data === 1) onPlayerPlaying();              /* PLAYING */
         else if (e.data === 2){ paused = true; playing = false; } /* PAUSED */
         else if (e.data === 0) onPlayerEnded();           /* ENDED 连播 */
@@ -3212,7 +3231,7 @@ function createApiPlayer(id){
           if (!isLocked(S) && !userPaused) ytCmd("playVideo");
         }
       },
-      onError: function(){ showYtFallback(); }
+      onError: function(){ bbMetric("error", curVid); showYtFallback(); }
     }
   });
 }
@@ -3251,6 +3270,7 @@ function mountPlayer(id){
     if (id !== curVid) switchVideo(id);
     return;
   }
+  bbMetric("load", id);
   curVid = id; pendingVid = id;
   paused = true; playing = false; ytDur = 0; ytCur = 0;
   ytMode = "loading";
@@ -3279,6 +3299,14 @@ window.addEventListener("message", function(e){
   var d = e.data;
   if (typeof d === "string"){ try { d = JSON.parse(d); } catch(err){ return; } }
   if (!d || !d.event) return;
+  if (curVid && ytFrame && e.source === ytFrame.contentWindow){
+    if (d.event === "onStateChange") bbMetric("state", curVid, d.info, ytDur);
+    if (d.event === "onError") bbMetric("error", curVid);
+    if ((d.event === "infoDelivery" || d.event === "initialDelivery") && d.info &&
+        (!d.info.videoData || !d.info.videoData.video_id || d.info.videoData.video_id === curVid)){
+      bbMetric("state", curVid, d.info.playerState, d.info.duration || ytDur);
+    }
+  }
   playerReady = true; frameLoaded = true;
   hideYtFallback();
   if (d.event === "onReady"){
@@ -3308,6 +3336,7 @@ function loadCurrentVideo(st){
   var target = st || S;
   hideFlash(); syncYtLinks(target); userPaused = false; hideBigPlay();
   if (isLocked(target)){
+    bbMetric("load", "");
     switchSeq++; /* 取消看门狗，付费集不催播 */
     pendingVid = epOf(target).id; curVid = null;
     ytCmd("pauseVideo"); paused = true; playing = false; hideYtFallback();
@@ -3962,6 +3991,7 @@ function verifyLoginCode(){
     auth = { email:loginState.email, vip:false, coins:0, expires:null,
              token:null, serverCoins:null, unlocked:[] };
     applyEntitlement(normEntitlement(data), false);
+    if (authConfirmed) bbMetric("login", "");
     closeSheet();
     toast(vipActive() ? t("loginOkVip", { date:fmtExpires() })
       : auth.coins > 0 ? t("loginOkCoins", { coins:auth.coins }) : t("loginOk"));
